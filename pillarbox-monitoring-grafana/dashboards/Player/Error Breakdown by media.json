@@ -3397,14 +3397,403 @@
       "type": "table"
     },
     {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "fegaynyd0mz9cc"
+      },
+      "description": "Errors per viewer in each slice of the video (same slices as the audience strip; same error filter as the rest of the dashboard). Green = no errors, yellow -> orange -> red = higher error rate (scale set by the worst slice after 0:00 with at least 10 viewers). Grey = no viewers. Most errors happen at 0:00 while loading, so the first slice is usually red. Viewers are counted over each heartbeat's 30 s window, like the audience strip. Live streams are excluded.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#808080",
+            "mode": "fixed"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 90,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 0,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "errors"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Errors"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": false,
+                  "viz": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "error_rate"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Errors per viewer"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": false,
+                  "viz": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "viewers"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Viewers"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": false,
+                  "viz": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "heat"
+            },
+            "properties": [
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#2e8e52",
+                      "value": 0
+                    },
+                    {
+                      "color": "#42914d",
+                      "value": 0.0417
+                    },
+                    {
+                      "color": "#569449",
+                      "value": 0.0833
+                    },
+                    {
+                      "color": "#6a9744",
+                      "value": 0.125
+                    },
+                    {
+                      "color": "#7e9a40",
+                      "value": 0.1667
+                    },
+                    {
+                      "color": "#919d3b",
+                      "value": 0.2083
+                    },
+                    {
+                      "color": "#a5a036",
+                      "value": 0.25
+                    },
+                    {
+                      "color": "#b9a332",
+                      "value": 0.2917
+                    },
+                    {
+                      "color": "#cda62d",
+                      "value": 0.3333
+                    },
+                    {
+                      "color": "#cea02d",
+                      "value": 0.375
+                    },
+                    {
+                      "color": "#d09a2d",
+                      "value": 0.4167
+                    },
+                    {
+                      "color": "#d1932d",
+                      "value": 0.4583
+                    },
+                    {
+                      "color": "#d28d2e",
+                      "value": 0.5
+                    },
+                    {
+                      "color": "#d3872e",
+                      "value": 0.5417
+                    },
+                    {
+                      "color": "#d4802e",
+                      "value": 0.5833
+                    },
+                    {
+                      "color": "#d67a2e",
+                      "value": 0.625
+                    },
+                    {
+                      "color": "#d7742e",
+                      "value": 0.6667
+                    },
+                    {
+                      "color": "#d46c2f",
+                      "value": 0.7083
+                    },
+                    {
+                      "color": "#d1642f",
+                      "value": 0.75
+                    },
+                    {
+                      "color": "#ce5d30",
+                      "value": 0.7917
+                    },
+                    {
+                      "color": "#ca5530",
+                      "value": 0.8333
+                    },
+                    {
+                      "color": "#c74d31",
+                      "value": 0.875
+                    },
+                    {
+                      "color": "#c44632",
+                      "value": 0.9167
+                    },
+                    {
+                      "color": "#c13e32",
+                      "value": 0.9583
+                    },
+                    {
+                      "color": "#be3633",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "color": "#5a5a5a",
+                        "index": 0
+                      }
+                    },
+                    "type": "special"
+                  }
+                ]
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": true,
+                  "viz": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "band"
+            },
+            "properties": [
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": true,
+                  "viz": false
+                }
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "left"
+              },
+              {
+                "id": "custom.axisWidth",
+                "value": 24
+              },
+              {
+                "id": "custom.axisGridShow",
+                "value": false
+              },
+              {
+                "id": "custom.axisBorderShow",
+                "value": false
+              },
+              {
+                "id": "custom.axisColorMode",
+                "value": "series"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "transparent",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 61
+      },
+      "id": 51,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 1,
+        "colorByField": "heat",
+        "fullHighlight": true,
+        "groupWidth": 1,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "orientation": "vertical",
+        "showValue": "never",
+        "stacking": "none",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "none"
+        },
+        "xField": "time",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 100
+      },
+      "pluginVersion": "13.2.2",
+      "targets": [
+        {
+          "columns": [],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "fegaynyd0mz9cc"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $slices := $filter(aggregations.timeline.buckets, function($v, $i) { $i < 200 });\n  $step := $count($slices) > 1 ? $slices[1].key - $slices[0].key : 30000;\n  $k := $max([1, $round(30000 / $step)]);\n  $window := function($arr, $i) { $sum($filter($arr, function($v, $j) { $j >= $i and $j < $i + $k })) };\n  $raw := [$slices.watching.viewers.value];\n  $viewers := $map($slices, function($b, $i) { $window($raw, $i) });\n  $rates := $map($slices, function($b, $i) { $viewers[$i] > 0 ? $b.errors.doc_count / $viewers[$i] : -1 });\n  $rest := $filter($rates, function($r, $i) { $i > 0 and $viewers[$i] >= 10 });\n  $cap := $count($rest) > 0 ? $max($rest) : 0;\n  $map($slices, function($b, $i) { (\n    $s := $floor($b.key / 1000);\n    $r := $rates[$i];\n    {\n      \"time\": ($s >= 3600 ? $string($floor($s / 3600)) & \":\" & $pad($string($floor(($s % 3600) / 60)), -2, \"0\") : $string($floor($s / 60)))\n              & \":\" & $pad($string($s % 60), -2, \"0\"),\n      \"errors\": $b.errors.doc_count,\n      \"viewers\": $viewers[$i],\n      \"error_rate\": $r < 0 ? null : $r,\n      \"heat\": $r < 0 ? null : ($cap > 0 ? $min([1, $r / $cap]) : 0),\n      \"band\": 1\n    }\n  ) })\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"term\": { \"session.media.id\": \"${media_id}\" } },\n    { \"wildcard\": { \"session.player.platform\": \"${platform}\" } },\n    { \"terms\": { \"event_name\": [\"HEARTBEAT\", \"STOP\", \"ERROR\"] } },\n    { \"range\": { \"data.position\": { \"gte\": 0 } } }\n  ],\n  \"must_not\": [ { \"term\": { \"data.stream_type\": \"Live\" } } ] } },\n  \"aggs\": {\n    \"timeline\": {\n      \"histogram\": { \"field\": \"data.position\", \"interval\": ${timeline_step}, \"min_doc_count\": 0 },\n      \"aggs\": {\n        \"watching\": {\n          \"filter\": { \"terms\": { \"event_name\": [\"HEARTBEAT\", \"STOP\"] } },\n          \"aggs\": { \"viewers\": { \"cardinality\": { \"field\": \"session_id\" } } }\n        },\n        \"errors\": {\n          \"filter\": { \"bool\": {\n            \"filter\": [\n              { \"term\": { \"event_name\": \"ERROR\" } },\n              { \"term\": { \"data.business_error\": false } }\n            ],\n            \"must_not\": [\n              { \"terms\": { \"data.error_type\": [\"DRM_NOT_SUPPORTED\", \"CONNECTION_ERROR\"] } }\n            ]\n          } }\n        }\n      }\n    }\n  }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Errors along the video",
+      "type": "barchart"
+    },
+    {
       "collapsed": false,
       "gridPos": {
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 61
+        "y": 69
       },
-      "id": 47,
+      "id": 52,
       "title": "Metrics",
       "type": "row"
     },
@@ -3552,7 +3941,7 @@
         "h": 10,
         "w": 12,
         "x": 0,
-        "y": 62
+        "y": 70
       },
       "id": 40,
       "options": {
@@ -3684,7 +4073,7 @@
         "h": 10,
         "w": 12,
         "x": 12,
-        "y": 62
+        "y": 70
       },
       "id": 41,
       "options": {
@@ -3809,7 +4198,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 72
+        "y": 80
       },
       "id": 30,
       "options": {
@@ -3932,7 +4321,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 72
+        "y": 80
       },
       "id": 28,
       "options": {
@@ -4054,7 +4443,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 72
+        "y": 80
       },
       "id": 29,
       "options": {
@@ -4108,6 +4497,352 @@
       ],
       "title": "Median Stall Count",
       "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "fegaynyd0mz9cc"
+      },
+      "description": "Distinct sessions per slice of the video (200 slices up to the 99th percentile of positions). Grey = nobody, blue = few viewers, green = most viewers (scale set by the busiest slice after 0:00). Each heartbeat covers the 30 s of video before it, so viewers are counted over that window (removes 30 s striping on short videos). Live streams are excluded.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#808080",
+            "mode": "fixed"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 90,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 0,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "viewers"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Viewers"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": false,
+                  "viz": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "heat"
+            },
+            "properties": [
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#253c75",
+                      "value": 0
+                    },
+                    {
+                      "color": "#26407e",
+                      "value": 0.0417
+                    },
+                    {
+                      "color": "#284586",
+                      "value": 0.0833
+                    },
+                    {
+                      "color": "#294a8f",
+                      "value": 0.125
+                    },
+                    {
+                      "color": "#2a4e98",
+                      "value": 0.1667
+                    },
+                    {
+                      "color": "#2c52a0",
+                      "value": 0.2083
+                    },
+                    {
+                      "color": "#2d57a9",
+                      "value": 0.25
+                    },
+                    {
+                      "color": "#2f5cb1",
+                      "value": 0.2917
+                    },
+                    {
+                      "color": "#3060ba",
+                      "value": 0.3333
+                    },
+                    {
+                      "color": "#2e67b8",
+                      "value": 0.375
+                    },
+                    {
+                      "color": "#2c6fb6",
+                      "value": 0.4167
+                    },
+                    {
+                      "color": "#2b76b4",
+                      "value": 0.4583
+                    },
+                    {
+                      "color": "#297eb2",
+                      "value": 0.5
+                    },
+                    {
+                      "color": "#2785b0",
+                      "value": 0.5417
+                    },
+                    {
+                      "color": "#268cae",
+                      "value": 0.5833
+                    },
+                    {
+                      "color": "#2494ac",
+                      "value": 0.625
+                    },
+                    {
+                      "color": "#229baa",
+                      "value": 0.6667
+                    },
+                    {
+                      "color": "#249ba0",
+                      "value": 0.7083
+                    },
+                    {
+                      "color": "#269a95",
+                      "value": 0.75
+                    },
+                    {
+                      "color": "#289a8a",
+                      "value": 0.7917
+                    },
+                    {
+                      "color": "#2a9a80",
+                      "value": 0.8333
+                    },
+                    {
+                      "color": "#2c9976",
+                      "value": 0.875
+                    },
+                    {
+                      "color": "#2e996b",
+                      "value": 0.9167
+                    },
+                    {
+                      "color": "#309860",
+                      "value": 0.9583
+                    },
+                    {
+                      "color": "#329856",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "0": {
+                        "color": "#5a5a5a",
+                        "index": 0
+                      }
+                    },
+                    "type": "value"
+                  },
+                  {
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "color": "#5a5a5a",
+                        "index": 1
+                      }
+                    },
+                    "type": "special"
+                  }
+                ]
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": true,
+                  "viz": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "band"
+            },
+            "properties": [
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": true,
+                  "viz": false
+                }
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "left"
+              },
+              {
+                "id": "custom.axisWidth",
+                "value": 24
+              },
+              {
+                "id": "custom.axisGridShow",
+                "value": false
+              },
+              {
+                "id": "custom.axisBorderShow",
+                "value": false
+              },
+              {
+                "id": "custom.axisColorMode",
+                "value": "series"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "transparent",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 88
+      },
+      "id": 50,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 1,
+        "colorByField": "heat",
+        "fullHighlight": true,
+        "groupWidth": 1,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "orientation": "vertical",
+        "showValue": "never",
+        "stacking": "none",
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "none"
+        },
+        "xField": "time",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 100
+      },
+      "pluginVersion": "13.2.2",
+      "targets": [
+        {
+          "columns": [],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "fegaynyd0mz9cc"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $slices := $filter(aggregations.timeline.buckets, function($v, $i) { $i < 200 });\n  $step := $count($slices) > 1 ? $slices[1].key - $slices[0].key : 30000;\n  $k := $max([1, $round(30000 / $step)]);\n  $window := function($arr, $i) { $sum($filter($arr, function($v, $j) { $j >= $i and $j < $i + $k })) };\n  $raw := [$slices.viewers.value];\n  $viewers := $map($slices, function($b, $i) { $window($raw, $i) });\n  $rest := $filter($viewers, function($v, $i) { $i > 0 });\n  $cap := $count($rest) > 0 ? $max($rest) : $max($viewers);\n  $map($slices, function($b, $i) { (\n    $s := $floor($b.key / 1000);\n    $v := $viewers[$i];\n    {\n      \"time\": ($s >= 3600 ? $string($floor($s / 3600)) & \":\" & $pad($string($floor(($s % 3600) / 60)), -2, \"0\") : $string($floor($s / 60)))\n              & \":\" & $pad($string($s % 60), -2, \"0\"),\n      \"viewers\": $v,\n      \"heat\": $cap > 0 ? $min([1, $v / $cap]) : 0,\n      \"band\": 1\n    }\n  ) })\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"term\": { \"session.media.id\": \"${media_id}\" } },\n    { \"wildcard\": { \"session.player.platform\": \"${platform}\" } },\n    { \"terms\": { \"event_name\": [\"HEARTBEAT\", \"STOP\"] } },\n    { \"range\": { \"data.position\": { \"gte\": 0 } } }\n  ],\n  \"must_not\": [ { \"term\": { \"data.stream_type\": \"Live\" } } ] } },\n  \"aggs\": {\n    \"timeline\": {\n      \"histogram\": { \"field\": \"data.position\", \"interval\": ${timeline_step}, \"min_doc_count\": 0 },\n      \"aggs\": { \"viewers\": { \"cardinality\": { \"field\": \"session_id\" } } }\n    }\n  }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Audience along the video",
+      "type": "barchart"
     }
   ],
   "preload": false,
@@ -4315,6 +5050,53 @@
         "skipUrlSync": false,
         "sort": 0,
         "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "1584",
+          "value": "1584"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "fegaynyd0mz9cc"
+        },
+        "definition": "",
+        "description": "99th percentile of positions reached in the video / 100. Used as the slice size of the audience timeline.",
+        "hide": 2,
+        "includeAll": false,
+        "label": "Timeline step (ms)",
+        "multi": false,
+        "name": "timeline_step",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "$string($max([1000, $ceil(aggregations.p99.values.`99.0` / 200)]))",
+            "source": "url",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 0,\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"term\": { \"session.media.id\": \"${media_id}\" } },\n    { \"terms\": { \"event_name\": [\"HEARTBEAT\", \"STOP\"] } },\n    { \"range\": { \"data.position\": { \"gte\": 0 } } }\n  ],\n  \"must_not\": [ { \"term\": { \"data.stream_type\": \"Live\" } } ] } },\n  \"aggs\": { \"p99\": { \"percentiles\": { \"field\": \"data.position\", \"percents\": [99] } } }\n}",
+              "method": "POST"
+            }
+          },
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
       }
     ]
   },
@@ -4339,5 +5121,5 @@
   "timezone": "browser",
   "title": "Error Breakdown by media",
   "uid": "ae4i3rgkvpdkwd",
-  "version": 81
+  "version": 90
 }

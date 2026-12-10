@@ -1,59 +1,4 @@
 # -----------------------------------
-# Security Group for Dispatch ALB
-# -----------------------------------
-
-resource "aws_security_group" "dispatch_alb_sg" {
-  name   = "dispatch-alb-sg"
-  vpc_id = data.aws_vpc.main_vpc.id
-
-  # Allow HTTP access from the internet
-  ingress {
-    description = "Allow HTTP access from the internet"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # Allow HTTPS access from the internet
-  ingress {
-    description = "Allow HTTPS access from the internet"
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # Allow all outbound traffic
-  egress {
-    description = "Allow all outbound traffic"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  tags = {
-    Name = "dispatch-alb-sg"
-  }
-}
-
-# -----------------------------------
-# Application Load Balancer for Dispatch
-# -----------------------------------
-
-resource "aws_alb" "dispatch_alb" {
-  name                             = "dispatch-alb"
-  subnets                          = data.aws_subnets.public_subnets.ids
-  security_groups                  = [aws_security_group.dispatch_alb_sg.id]
-  enable_cross_zone_load_balancing = true
-
-  tags = {
-    Name = "dispatch-alb"
-  }
-}
-
-# -----------------------------------
 # Target Group for Dispatch
 # -----------------------------------
 
@@ -108,8 +53,8 @@ resource "aws_route53_record" "dispatch_alb_dns" {
   type     = "A"
 
   alias {
-    name                   = aws_alb.dispatch_alb.dns_name
-    zone_id                = aws_alb.dispatch_alb.zone_id
+    name                   = aws_alb.shared_alb.dns_name
+    zone_id                = aws_alb.shared_alb.zone_id
     evaluate_target_health = true
   }
 }
@@ -134,61 +79,23 @@ resource "aws_route53_record" "dispatch_cert_validation" {
 }
 
 # -----------------------------------
-# ALB Listeners for Dispatch
+# Shared ALB Rule for Dispatch
 # -----------------------------------
-
-# HTTP Listener to redirect traffic to HTTPS
-resource "aws_alb_listener" "dispatch_http_listener" {
-  load_balancer_arn = aws_alb.dispatch_alb.arn
-  port              = 80
-  protocol          = "HTTP"
-
-  default_action {
-    type = "redirect"
-    redirect {
-      protocol    = "HTTPS"
-      port        = "443"
-      status_code = "HTTP_301" # Permanent redirect
-    }
-  }
-
-  tags = {
-    Name = "dispatch-http-listener"
-  }
-}
-
-# HTTPS Listener for the ALB
-resource "aws_alb_listener" "dispatch_listener" {
-  load_balancer_arn = aws_alb.dispatch_alb.arn
-  port              = 443
-  protocol          = "HTTPS"
-
-  ssl_policy      = "ELBSecurityPolicy-2016-08"
-  certificate_arn = aws_acm_certificate.dispatch_certificate.arn
-
-  # Default action returns 403 Forbidden for unmatched requests
-  default_action {
-    type = "fixed-response"
-    fixed_response {
-      content_type = "text/plain"
-      message_body = "403 Forbidden"
-      status_code  = "403"
-    }
-  }
-
-  tags = {
-    Name = "dispatch-https-listener"
-  }
-}
 
 # Listener Rule to forward requests to the API
 resource "aws_alb_listener_rule" "allow_api_rule" {
-  listener_arn = aws_alb_listener.dispatch_listener.arn
+  listener_arn = aws_alb_listener.shared_https_listener.arn
   priority     = 100
 
   action {
     type             = "forward"
     target_group_arn = aws_alb_target_group.dispatch_alb_tg.arn
+  }
+
+  condition {
+    host_header {
+      values = [local.dispatch.domain_name]
+    }
   }
 
   condition {
@@ -261,6 +168,12 @@ resource "aws_ecs_task_definition" "dispatch_task" {
   execution_role_arn       = aws_iam_role.ecs_task_execution_role.arn
   task_role_arn            = aws_iam_role.ecs_task_role.arn
 
+  # Graviton is about 20% cheaper than x86 on Fargate: the image must be published for linux/arm64
+  runtime_platform {
+    operating_system_family = "LINUX"
+    cpu_architecture        = "ARM64"
+  }
+
   # Container definition for the dispatch service
   container_definitions = jsonencode([
     {
@@ -312,10 +225,12 @@ resource "aws_ecs_service" "dispatch_service" {
   desired_count   = 1
   launch_type     = "FARGATE"
 
-  # Network configuration for Fargate tasks
+  # Public subnet with a public IP to reach ECR, CloudWatch Logs and SSM without VPC endpoints;
+  # the security group only accepts traffic from inside the VPC
   network_configuration {
-    subnets         = [data.aws_subnets.private_subnets.ids[0]]
-    security_groups = [aws_security_group.dispatch_task_sg.id]
+    subnets          = [data.aws_subnet.public_subnet.id]
+    security_groups  = [aws_security_group.dispatch_task_sg.id]
+    assign_public_ip = true
   }
 
   # Load balancer integration with the ALB target group
@@ -330,7 +245,7 @@ resource "aws_ecs_service" "dispatch_service" {
     registry_arn = aws_service_discovery_service.dispatch_service_discovery.arn
   }
 
-  depends_on = [aws_alb_listener.dispatch_listener]
+  depends_on = [aws_alb_listener_rule.allow_api_rule]
 }
 
 # -----------------------------------

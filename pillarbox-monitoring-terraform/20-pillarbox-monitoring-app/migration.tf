@@ -3,9 +3,7 @@
 # -----------------------------------
 #
 # The bastion and the VPC endpoints are now owned by 12-pillarbox-monitoring-shared.
-# The removed blocks drop them from this state without destroying them, and the
-# import blocks adopt the endpoint ingress rules that used to be inline on
-# vpc-endpoints-sg (creating them again would fail as duplicates).
+# The removed blocks drop them from this state without destroying them.
 #
 # Delete this file once `terraform apply` has run in both the dev and prod workspaces.
 
@@ -65,12 +63,29 @@ removed {
   }
 }
 
-import {
-  for_each = {
-    dispatch = aws_security_group.dispatch_task_sg.id
-    transfer = aws_security_group.transfer_task_sg.id
-  }
+# -----------------------------------
+# One-time migration to the shared load balancer
+# -----------------------------------
+#
+# The dispatch load balancer became the shared one (alb.tf): these blocks keep
+# it instead of replacing it. Delete them with the rest of this file.
 
-  to = aws_security_group_rule.allow_to_shared_endpoints[each.key]
-  id = "${data.aws_security_group.vpc_endpoints_sg.id}_ingress_tcp_443_443_${each.value}"
+moved {
+  from = aws_security_group.dispatch_alb_sg
+  to   = aws_security_group.shared_alb_sg
+}
+
+moved {
+  from = aws_alb.dispatch_alb
+  to   = aws_alb.shared_alb
+}
+
+moved {
+  from = aws_alb_listener.dispatch_http_listener
+  to   = aws_alb_listener.shared_http_listener
+}
+
+moved {
+  from = aws_alb_listener.dispatch_listener
+  to   = aws_alb_listener.shared_https_listener
 }

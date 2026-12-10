@@ -1,56 +1,22 @@
 # -----------------------------------
-# Security Group for Service ALB
+# Shared Application Load Balancer (20-pillarbox-monitoring-app)
 # -----------------------------------
+#
+# The demo backend is served by the load balancer of the monitoring stack, which
+# must be applied first. Its AWS names are those of the former dispatch one.
 
-resource "aws_security_group" "demo_backend_alb_sg" {
-  name   = "demo-backend-alb-sg"
-  vpc_id = data.aws_vpc.main_vpc.id
-
-  # Allow HTTP access from the internet
-  ingress {
-    description = "Allow HTTP access from the internet"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # Allow HTTPS access from the internet
-  ingress {
-    description = "Allow HTTPS access from the internet"
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # Allow all outbound traffic
-  egress {
-    description = "Allow all outbound traffic"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  tags = {
-    Name = "demo-backend-alb-sg"
-  }
+data "aws_lb" "shared_alb" {
+  name = "dispatch-alb"
 }
 
-# -----------------------------------
-# Application Load Balancer for Demo Backend
-# -----------------------------------
+data "aws_lb_listener" "shared_https_listener" {
+  load_balancer_arn = data.aws_lb.shared_alb.arn
+  port              = 443
+}
 
-resource "aws_alb" "demo_backend_alb" {
-  name                             = "demo-backend-alb"
-  subnets                          = data.aws_subnets.public_subnets.ids
-  security_groups                  = [aws_security_group.demo_backend_alb_sg.id]
-  enable_cross_zone_load_balancing = true
-
-  tags = {
-    Name = "demo-backend-alb"
-  }
+data "aws_security_group" "shared_alb_sg" {
+  name   = "dispatch-alb-sg"
+  vpc_id = data.aws_vpc.main_vpc.id
 }
 
 # -----------------------------------
@@ -106,8 +72,8 @@ resource "aws_route53_record" "demo_backend_alb_dns" {
   type     = "A"
 
   alias {
-    name                   = aws_alb.demo_backend_alb.dns_name
-    zone_id                = aws_alb.demo_backend_alb.zone_id
+    name                   = data.aws_lb.shared_alb.dns_name
+    zone_id                = data.aws_lb.shared_alb.zone_id
     evaluate_target_health = true
     # TODO Revert to evaluate_target_health = true
   }
@@ -139,45 +105,33 @@ resource "aws_acm_certificate_validation" "demo_backend_certificate" {
 }
 
 # -----------------------------------
-# ALB Listeners for Demo Backend
+# Shared ALB Rule for Demo Backend
 # -----------------------------------
 
-# HTTP Listener to redirect traffic to HTTPS
-resource "aws_alb_listener" "demo_backend_http_listener" {
-  load_balancer_arn = aws_alb.demo_backend_alb.arn
-  port              = 80
-  protocol          = "HTTP"
-
-  default_action {
-    type = "redirect"
-    redirect {
-      protocol    = "HTTPS"
-      port        = "443"
-      status_code = "HTTP_301" # Permanent redirect
-    }
-  }
-
-  tags = {
-    Name = "demo-backend-http-listener"
-  }
+# Serve the demo backend certificate on the shared HTTPS listener (SNI)
+resource "aws_lb_listener_certificate" "demo_backend_certificate" {
+  listener_arn    = data.aws_lb_listener.shared_https_listener.arn
+  certificate_arn = aws_acm_certificate_validation.demo_backend_certificate.certificate_arn
 }
 
-# HTTPS Listener for the ALB
-resource "aws_alb_listener" "demo_backend_listener" {
-  load_balancer_arn = aws_alb.demo_backend_alb.arn
-  port              = 443
-  protocol          = "HTTPS"
+# Forward the demo backend domain to its target group
+resource "aws_alb_listener_rule" "demo_backend_rule" {
+  listener_arn = data.aws_lb_listener.shared_https_listener.arn
+  priority     = 400
 
-  ssl_policy      = "ELBSecurityPolicy-2016-08"
-  certificate_arn = aws_acm_certificate_validation.demo_backend_certificate.certificate_arn
-
-  default_action {
+  action {
     type             = "forward"
     target_group_arn = aws_alb_target_group.demo_backend_alb_tg.arn
   }
 
+  condition {
+    host_header {
+      values = [local.demo-backend.domain_name]
+    }
+  }
+
   tags = {
-    Name = "demo-backend-https-listener"
+    Name = "demo-backend-https-rule"
   }
 }
 
@@ -197,7 +151,7 @@ resource "aws_security_group" "demo_backend_task_sg" {
     from_port       = 8080
     to_port         = 8080
     protocol        = "tcp"
-    security_groups = [aws_security_group.demo_backend_alb_sg.id]
+    security_groups = [data.aws_security_group.shared_alb_sg.id]
   }
 
   # Allow all outbound traffic
@@ -239,6 +193,12 @@ resource "aws_ecs_task_definition" "demo_backend_task" {
   memory                   = local.demo-backend.task.memory
   execution_role_arn       = aws_iam_role.demo_backend_ecs_task_execution_role.arn
   task_role_arn            = aws_iam_role.demo_backend_ecs_task_role.arn
+
+  # Graviton is about 20% cheaper than x86 on Fargate: the image must be published for linux/arm64
+  runtime_platform {
+    operating_system_family = "LINUX"
+    cpu_architecture        = "ARM64"
+  }
 
   # Container definition for the demo backend service
   container_definitions = jsonencode([
@@ -315,7 +275,7 @@ resource "aws_ecs_service" "demo_backend_service" {
 
   # Network configuration for Fargate tasks
   network_configuration {
-    subnets          = [data.aws_subnets.public_subnets.ids[0]]
+    subnets          = [data.aws_subnet.public_subnet.id]
     security_groups  = [aws_security_group.demo_backend_task_sg.id]
     assign_public_ip = true
   }
@@ -327,7 +287,7 @@ resource "aws_ecs_service" "demo_backend_service" {
     container_port   = 8080
   }
 
-  depends_on = [aws_alb_listener.demo_backend_listener]
+  depends_on = [aws_alb_listener_rule.demo_backend_rule]
 }
 
 

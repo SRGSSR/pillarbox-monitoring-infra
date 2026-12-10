@@ -1,59 +1,4 @@
 # -----------------------------------
-# Security Group for Grafana ALB
-# -----------------------------------
-
-resource "aws_security_group" "grafana_alb_sg" {
-  name   = "grafana-alb-sg"
-  vpc_id = data.aws_vpc.main_vpc.id
-
-  # Allow HTTP access from the internet
-  ingress {
-    description = "Allow HTTP access from the internet"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # Allow HTTPS access from the internet
-  ingress {
-    description = "Allow HTTPS access from the internet"
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"] # Adjust CIDR block to restrict access
-  }
-
-  # Allow all outbound traffic
-  egress {
-    description = "Allow all outbound traffic"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  tags = {
-    Name = "grafana-alb-sg"
-  }
-}
-
-# -----------------------------------
-# Application Load Balancer for Grafana
-# -----------------------------------
-
-resource "aws_alb" "grafana_alb" {
-  name                             = "grafana-alb"
-  subnets                          = data.aws_subnets.public_subnets.ids
-  security_groups                  = [aws_security_group.grafana_alb_sg.id]
-  enable_cross_zone_load_balancing = true
-
-  tags = {
-    Name = "grafana-alb"
-  }
-}
-
-# -----------------------------------
 # Target Group for Grafana
 # -----------------------------------
 
@@ -114,8 +59,8 @@ resource "aws_route53_record" "grafana_alb_dns" {
   type     = "A"
 
   alias {
-    name                   = aws_alb.grafana_alb.dns_name
-    zone_id                = aws_alb.grafana_alb.zone_id
+    name                   = aws_alb.shared_alb.dns_name
+    zone_id                = aws_alb.shared_alb.zone_id
     evaluate_target_health = true
   }
 }
@@ -140,45 +85,33 @@ resource "aws_route53_record" "grafana_cert_validation" {
 }
 
 # -----------------------------------
-# ALB Listeners for Grafana
+# Shared ALB Rule for Grafana
 # -----------------------------------
 
-# HTTP Listener to redirect traffic to HTTPS
-resource "aws_alb_listener" "grafana_http_listener" {
-  load_balancer_arn = aws_alb.grafana_alb.arn
-  port              = 80
-  protocol          = "HTTP"
-
-  default_action {
-    type = "redirect"
-    redirect {
-      protocol    = "HTTPS"
-      port        = "443"
-      status_code = "HTTP_301" # Permanent redirect
-    }
-  }
-
-  tags = {
-    Name = "grafana-http-listener"
-  }
+# Serve the Grafana certificate on the shared HTTPS listener (SNI)
+resource "aws_lb_listener_certificate" "grafana_certificate" {
+  listener_arn    = aws_alb_listener.shared_https_listener.arn
+  certificate_arn = aws_acm_certificate.grafana_certificate.arn
 }
 
-# HTTPS Listener for the ALB
-resource "aws_alb_listener" "grafana_listener" {
-  load_balancer_arn = aws_alb.grafana_alb.arn
-  port              = 443
-  protocol          = "HTTPS"
+# Forward the Grafana domain to its target group
+resource "aws_alb_listener_rule" "grafana_rule" {
+  listener_arn = aws_alb_listener.shared_https_listener.arn
+  priority     = 200
 
-  ssl_policy      = "ELBSecurityPolicy-2016-08"
-  certificate_arn = aws_acm_certificate.grafana_certificate.arn
-
-  default_action {
+  action {
     type             = "forward"
     target_group_arn = aws_alb_target_group.grafana_alb_tg.arn
   }
 
+  condition {
+    host_header {
+      values = [local.grafana.domain_name]
+    }
+  }
+
   tags = {
-    Name = "grafana-https-listener"
+    Name = "grafana-https-rule"
   }
 }
 
@@ -230,7 +163,7 @@ resource "aws_security_group" "grafana_sg" {
 resource "aws_instance" "grafana" {
   ami                         = local.grafana.ami
   instance_type               = local.grafana.instance_type
-  subnet_id                   = data.aws_subnets.public_subnets.ids[0]
+  subnet_id                   = data.aws_subnet.public_subnet.id
   vpc_security_group_ids      = [aws_security_group.grafana_sg.id]
   associate_public_ip_address = true
   iam_instance_profile        = aws_iam_instance_profile.grafana_instance_profile.name

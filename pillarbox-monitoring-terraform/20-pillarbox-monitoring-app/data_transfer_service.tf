@@ -46,6 +46,12 @@ resource "aws_ecs_task_definition" "transfer_task" {
   execution_role_arn       = aws_iam_role.ecs_task_execution_role.arn
   task_role_arn            = aws_iam_role.ecs_task_role.arn
 
+  # Graviton is about 20% cheaper than x86 on Fargate: the image must be published for linux/arm64
+  runtime_platform {
+    operating_system_family = "LINUX"
+    cpu_architecture        = "ARM64"
+  }
+
   # Define the container and its configuration
   container_definitions = jsonencode([
     merge(
@@ -123,10 +129,12 @@ resource "aws_ecs_service" "transfer_service" {
   desired_count   = 1
   launch_type     = "FARGATE"
 
-  # Network configuration, attaching the service to private subnets and security group
+  # Public subnet with a public IP to reach ECR, CloudWatch Logs and SSM without VPC endpoints;
+  # the security group accepts no inbound traffic
   network_configuration {
-    subnets         = [data.aws_subnets.private_subnets.ids[0]]
-    security_groups = [aws_security_group.transfer_task_sg.id]
+    subnets          = [data.aws_subnet.public_subnet.id]
+    security_groups  = [aws_security_group.transfer_task_sg.id]
+    assign_public_ip = true
   }
 
   tags = {

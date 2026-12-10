@@ -31,16 +31,9 @@ data "aws_security_group" "migration_bastion_sg" {
   vpc_id = data.aws_vpc.main_vpc.id
 }
 
-data "aws_security_group" "migration_vpc_endpoints_sg" {
-  name   = "vpc-endpoints-sg"
-  vpc_id = data.aws_vpc.main_vpc.id
-}
-
-data "aws_vpc_endpoint" "migration_endpoints" {
-  for_each = toset(["ecr.api", "ecr.dkr", "logs", "ssm", "s3"])
-
+data "aws_vpc_endpoint" "migration_s3" {
   vpc_id       = data.aws_vpc.main_vpc.id
-  service_name = "com.amazonaws.${data.aws_region.current.name}.${each.key}"
+  service_name = "com.amazonaws.${data.aws_region.current.name}.s3"
 }
 
 import {
@@ -59,31 +52,6 @@ import {
 }
 
 import {
-  to = aws_security_group.vpc_endpoints_sg
-  id = data.aws_security_group.migration_vpc_endpoints_sg.id
-}
-
-import {
-  to = aws_vpc_endpoint.ecr_api
-  id = data.aws_vpc_endpoint.migration_endpoints["ecr.api"].id
-}
-
-import {
-  to = aws_vpc_endpoint.ecr_dkr
-  id = data.aws_vpc_endpoint.migration_endpoints["ecr.dkr"].id
-}
-
-import {
-  to = aws_vpc_endpoint.cloudwatch_logs
-  id = data.aws_vpc_endpoint.migration_endpoints["logs"].id
-}
-
-import {
-  to = aws_vpc_endpoint.ssm
-  id = data.aws_vpc_endpoint.migration_endpoints["ssm"].id
-}
-
-import {
   to = aws_vpc_endpoint.s3
-  id = data.aws_vpc_endpoint.migration_endpoints["s3"].id
+  id = data.aws_vpc_endpoint.migration_s3.id
 }

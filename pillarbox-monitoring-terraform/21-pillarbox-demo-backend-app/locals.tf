@@ -1,7 +1,8 @@
 locals {
-  account_id = var.account_ids[terraform.workspace]
-  vpc_id     = var.vpc_ids[terraform.workspace]
-  is_prod    = terraform.workspace == "prod"
+  account_id        = var.account_ids[terraform.workspace]
+  vpc_id            = var.vpc_ids[terraform.workspace]
+  availability_zone = var.availability_zones[terraform.workspace]
+  is_prod           = terraform.workspace == "prod"
 
   auth_issuer             = var.auth_issuer[terraform.workspace]
   auth_client_id          = var.auth_client_id[terraform.workspace]

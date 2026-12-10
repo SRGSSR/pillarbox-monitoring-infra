@@ -52,7 +52,7 @@ resource "aws_security_group" "opensearch_sg" {
 resource "aws_instance" "opensearch" {
   ami                         = local.opensearch.ami
   instance_type               = local.opensearch.instance_type
-  subnet_id                   = data.aws_subnets.public_subnets.ids[0]
+  subnet_id                   = data.aws_subnet.public_subnet.id
   vpc_security_group_ids      = [aws_security_group.opensearch_sg.id]
   key_name                    = "bastion-keypair"
   ebs_optimized               = true

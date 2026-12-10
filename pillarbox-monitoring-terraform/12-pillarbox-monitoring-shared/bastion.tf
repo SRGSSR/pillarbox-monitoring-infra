@@ -34,7 +34,7 @@ resource "aws_security_group" "bastion_sg" {
 resource "aws_instance" "bastion" {
   ami                         = local.bastion.ami
   instance_type               = local.bastion.instance_type
-  subnet_id                   = data.aws_subnets.public_subnets.ids[0]
+  subnet_id                   = data.aws_subnet.public_subnet.id
   key_name                    = "bastion-keypair"
   vpc_security_group_ids      = [aws_security_group.bastion_sg.id]
   associate_public_ip_address = true

@@ -71,27 +71,19 @@ data "aws_subnets" "public_subnets" {
   }
 }
 
-# Retrieve private subnets based on VPC and tags
-data "aws_subnets" "private_subnets" {
-  filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.main_vpc.id]
-  }
+# Public subnet of the availability zone that hosts the single-AZ workloads
+data "aws_subnet" "public_subnet" {
+  vpc_id            = data.aws_vpc.main_vpc.id
+  availability_zone = local.availability_zone
 
   tags = {
-    Name = "*private*"
+    Name = "*public*"
   }
 }
 
 # Retrieve the shared Bastion security group (12-pillarbox-monitoring-shared)
 data "aws_security_group" "bastion_sg" {
   name   = "bastion-sg"
-  vpc_id = data.aws_vpc.main_vpc.id
-}
-
-# Retrieve the shared VPC endpoints security group (12-pillarbox-monitoring-shared)
-data "aws_security_group" "vpc_endpoints_sg" {
-  name   = "vpc-endpoints-sg"
   vpc_id = data.aws_vpc.main_vpc.id
 }
 
@@ -117,29 +109,4 @@ resource "aws_service_discovery_private_dns_namespace" "service_discovery_namesp
 # Create ECS Cluster
 resource "aws_ecs_cluster" "ecs_cluster" {
   name = local.ecs_cluster_name
-}
-
-# -----------------------------------
-# Shared VPC Endpoints Access
-# -----------------------------------
-
-# Allow the tasks of this stack to reach ECR/Logs/SSM via the shared endpoints
-resource "aws_security_group_rule" "allow_to_shared_endpoints" {
-  for_each = merge(
-    {
-      dispatch = aws_security_group.dispatch_task_sg.id
-      transfer = aws_security_group.transfer_task_sg.id
-    },
-    # Reads its admin password through the SSM endpoint (prod only)
-    { for id in aws_security_group.quanthea_sg[*].id : "quanthea" => id },
-  )
-
-  type        = "ingress"
-  description = "Allow Nodes to pull images from ECR via VPC endpoints"
-  from_port   = 443
-  to_port     = 443
-  protocol    = "tcp"
-
-  security_group_id        = data.aws_security_group.vpc_endpoints_sg.id
-  source_security_group_id = each.value
 }

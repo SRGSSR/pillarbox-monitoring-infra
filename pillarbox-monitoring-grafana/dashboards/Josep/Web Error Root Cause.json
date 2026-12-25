@@ -254,8 +254,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "description": "Both web players side by side (ignores the Player filter). Parallel dips = shared cause (stream/CDN/IL); a dip in only one = that player.",
       "fieldConfig": {
@@ -1229,8 +1229,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "description": "data.error_type / sessions per bucket (includes the error types excluded from success rate, for context).",
       "fieldConfig": {
@@ -1714,8 +1714,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "description": "Top 8 browsers (ignores the Browser filter). A browser far below the others points to browser/DRM support, not the stream.",
       "fieldConfig": {
@@ -2542,8 +2542,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "description": "Top 10 Letterbox web versions. If all versions dip together, the drop is not version-specific.",
       "fieldConfig": {
@@ -2740,8 +2740,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "description": "Top 10 Pillarbox web versions. If all versions dip together, the drop is not version-specific.",
       "fieldConfig": {

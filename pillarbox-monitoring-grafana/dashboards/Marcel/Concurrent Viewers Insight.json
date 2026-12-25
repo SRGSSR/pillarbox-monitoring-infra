@@ -17,10 +17,94 @@
   },
   "editable": true,
   "fiscalYearStartMonth": 0,
-  "graphTooltip": 0,
+  "graphTooltip": 2,
   "id": 2808861472514048,
   "liveNow": false,
   "panels": [
+    {
+      "datasource": {
+        "type": "grafana-opensearch-datasource",
+        "uid": "fef4oi750u39cd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        }
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 11,
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": true
+      },
+      "pluginVersion": "13.2.2",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "session.media.origin",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "grafana-opensearch-datasource",
+            "uid": "fef4oi750u39cd"
+          },
+          "format": "table",
+          "luceneQueryType": "Metric",
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "session.media.id:$media_id\nAND session.media.bu:$bu\nAND session.media.type:$mediatype",
+          "queryType": "lucene",
+          "refId": "A",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "New panel",
+      "type": "table"
+    },
     {
       "datasource": {
         "type": "grafana-opensearch-datasource",
@@ -84,7 +168,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 0
+        "y": 5
       },
       "id": 4,
       "options": {
@@ -141,13 +225,13 @@
               "type": "cardinality"
             }
           ],
-          "query": "event_name:HEARTBEAT\nAND session.media.bu:$bu\nAND session.media.type:$mediatype\nAND data.stream_type:$stream_type",
+          "query": "event_name:HEARTBEAT\nAND session.media.bu:$bu\nAND session.media.type:$mediatype\nAND data.stream_type:$stream_type\nAND session.media.id:$media_id",
           "queryType": "lucene",
           "refId": "A",
           "timeField": "@timestamp"
         }
       ],
-      "title": "Concurrent Viewers",
+      "title": "Concurrent Viewers (Unique Heartbeats)",
       "type": "timeseries"
     },
     {
@@ -213,7 +297,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 9
+        "y": 14
       },
       "id": 5,
       "options": {
@@ -270,7 +354,7 @@
               "type": "cardinality"
             }
           ],
-          "query": "event_name:START\nAND session.media.bu:$bu\nAND session.media.type:$mediatype",
+          "query": "event_name:START\nAND session.media.bu:$bu\nAND session.media.type:$mediatype\nAND session.media.id:$media_id",
           "queryType": "lucene",
           "refId": "A",
           "timeField": "@timestamp"
@@ -342,7 +426,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 18
+        "y": 23
       },
       "id": 7,
       "options": {
@@ -399,7 +483,7 @@
               "type": "cardinality"
             }
           ],
-          "query": "event_name:STOP\nAND session.media.bu:$bu\nAND session.media.type:$mediatype\nAND data.stream_type:$stream_type",
+          "query": "event_name:STOP\nAND session.media.bu:$bu\nAND session.media.type:$mediatype\nAND data.stream_type:$stream_type\nAND session.media.id:$media_id",
           "queryType": "lucene",
           "refId": "A",
           "timeField": "@timestamp"
@@ -471,7 +555,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 27
+        "y": 32
       },
       "id": 6,
       "options": {
@@ -527,7 +611,7 @@
               "type": "count"
             }
           ],
-          "query": "event_name:ERROR\nAND session.media.bu:$bu\nAND session.media.type:$mediatype",
+          "query": "event_name:ERROR\nAND session.media.bu:$bu\nAND session.media.type:$mediatype\nAND session.media.id:$media_id",
           "queryType": "lucene",
           "refId": "A",
           "timeField": "@timestamp"
@@ -562,7 +646,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 36
+        "y": 41
       },
       "id": 8,
       "options": {
@@ -772,7 +856,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 45
+        "y": 50
       },
       "id": 9,
       "options": {
@@ -1010,7 +1094,7 @@
         "h": 9,
         "w": 24,
         "x": 0,
-        "y": 54
+        "y": 59
       },
       "id": 10,
       "options": {
@@ -1139,7 +1223,7 @@
         "h": 12,
         "w": 24,
         "x": 0,
-        "y": 63
+        "y": 68
       },
       "id": 1,
       "options": {
@@ -1264,6 +1348,32 @@
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
+      },
+      {
+        "allValue": "*",
+        "allowCustomValue": false,
+        "current": {
+          "text": "urn:swisstxt:video:srf:1854604",
+          "value": "urn:swisstxt:video:srf:1854604"
+        },
+        "datasource": {
+          "type": "grafana-opensearch-datasource",
+          "uid": "fef4oi750u39cd"
+        },
+        "definition": "{\"find\": \"terms\", \"field\": \"session.media.id\", \"query\": \"session.media.bu:$bu AND session.media.type:$mediatype AND data.stream_type:$stream_type\", \"orderBy\": \"doc_count\", \"size\":\"10\"}",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Media ID",
+        "multi": true,
+        "name": "media_id",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"session.media.id\", \"query\": \"session.media.bu:$bu AND session.media.type:$mediatype AND data.stream_type:$stream_type\", \"orderBy\": \"doc_count\", \"size\":\"10\"}",
+        "refresh": 1,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
       }
     ]
   },
@@ -1288,5 +1398,5 @@
   "timezone": "browser",
   "title": "Concurrent Viewers Insight",
   "uid": "ma25x29",
-  "version": 50
+  "version": 61
 }

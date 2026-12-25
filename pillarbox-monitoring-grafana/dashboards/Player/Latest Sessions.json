@@ -1,0 +1,2179 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 24,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "external link",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [
+        "pillarbox"
+      ],
+      "targetBlank": false,
+      "title": "Navigate to",
+      "tooltip": "",
+      "type": "dashboards",
+      "url": ""
+    }
+  ],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cepet3yzpalfke"
+      },
+      "description": "Always lists every platform, whatever is selected in Platform. Old sessions sent as \"android\" in lowercase are left out. Click one to select it. Devices and IPs are approximate. Load time is the median. Success rate leaves out blocked content, DRM_NOT_SUPPORTED and CONNECTION_ERROR.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "platform"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Platform"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 100
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Show this platform only",
+                    "url": "/d/bdq5sq0nz5pmod/latest-sessions?var-platform=${__value.raw}&${show:queryparam}&${bu:queryparam}&${type:queryparam}&${search:queryparam}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sessions"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Sessions"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "devices"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Devices"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ips"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "IPs"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "success"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Success rate"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 115
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": 0
+                    },
+                    {
+                      "color": "green",
+                      "value": 0.95
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "errors"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Errors"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "blocked"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Blocked"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": 0
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "load"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Load time"
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "blue",
+                      "value": 0
+                    },
+                    {
+                      "color": "green",
+                      "value": 500
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 1000
+                    },
+                    {
+                      "color": "orange",
+                      "value": 2000
+                    },
+                    {
+                      "color": "red",
+                      "value": 5000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "version"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Main player version"
+              },
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": false,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Sessions"
+          }
+        ],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "platform",
+              "text": "platform",
+              "type": "string"
+            },
+            {
+              "selector": "sessions",
+              "text": "sessions",
+              "type": "number"
+            },
+            {
+              "selector": "devices",
+              "text": "devices",
+              "type": "number"
+            },
+            {
+              "selector": "ips",
+              "text": "ips",
+              "type": "number"
+            },
+            {
+              "selector": "success",
+              "text": "success",
+              "type": "number"
+            },
+            {
+              "selector": "errors",
+              "text": "errors",
+              "type": "number"
+            },
+            {
+              "selector": "blocked",
+              "text": "blocked",
+              "type": "number"
+            },
+            {
+              "selector": "load",
+              "text": "load",
+              "type": "number"
+            },
+            {
+              "selector": "version",
+              "text": "version",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$map([aggregations.platforms.buckets], function($b) { (\n  $n := $b.starts.doc_count;\n  $v := $b.start.version.buckets[0];\n  {\n    \"platform\": $b.key,\n    \"sessions\": $n,\n    \"devices\": $b.devices.value,\n    \"ips\": $b.ips.value,\n    \"success\": $n > 0 ? $max([0, 1 - $b.counted.doc_count / $n]) : null,\n    \"errors\": $b.errors.doc_count,\n    \"blocked\": $b.blocked.doc_count,\n    \"load\": $exists($b.start.load.values.\"50.0\") ? $b.start.load.values.\"50.0\" : null,\n    \"version\": $exists($v) ? $v.key & \" (\" & $string($round($v.doc_count / $n * 100)) & \"%)\" : null\n  }\n) })",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"aggs\": {\n    \"platforms\": {\n      \"terms\": { \"field\": \"session.player.platform\", \"size\": 10, \"exclude\": [\"android\"] },\n      \"aggs\": {\n        \"starts\": { \"filter\": { \"term\": { \"event_name\": \"START\" } } },\n        \"errors\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": false } } ] } } },\n        \"blocked\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } } },\n        \"counted\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": false } } ], \"must_not\": [ { \"terms\": { \"data.error_type\": [\"DRM_NOT_SUPPORTED\", \"CONNECTION_ERROR\"] } } ] } } },\n        \"devices\": { \"cardinality\": { \"field\": \"session.device.id\" } },\n        \"ips\": { \"cardinality\": { \"field\": \"user_ip\" } },\n        \"start\": { \"filter\": { \"term\": { \"event_name\": \"START\" } }, \"aggs\": {\n          \"load\": { \"percentiles\": { \"field\": \"session.qoe_timings.total\", \"percents\": [50] } },\n          \"version\": { \"terms\": { \"field\": \"session.player.version\", \"size\": 1 } }\n        } }\n      }\n    }\n  },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"terms\": { \"event_name\": [\"START\", \"ERROR\"] } },\n    { \"query_string\": { \"query\": \"session.media.bu:${bu} AND session.media.type:${type}\" } },\n    { \"multi_match\": { \"query\": \"${search}\", \"fields\": [\"user_ip\", \"session.device.id\", \"session_id\", \"session.media.id\"], \"analyzer\": \"whitespace\", \"zero_terms_query\": \"all\" } }\n  ] } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Platforms",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "blocked": 6,
+              "devices": 2,
+              "errors": 5,
+              "ips": 3,
+              "load": 7,
+              "platform": 0,
+              "sessions": 1,
+              "success": 4,
+              "version": 8
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cepet3yzpalfke"
+      },
+      "description": "The 100 IPs with the most sessions, plus the 50 with the most errors and blocks. Click a column header to sort. The Show filter does not apply here.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ip"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "IP"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 130
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "IP breakdown",
+                    "url": "/d/eec91oj0mcirka/ip-breakdown?var-user_ip=${__value.raw}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "platform"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Platforms"
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sessions"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Sessions"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "devices"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Devices"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "errors"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Errors"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 65
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "blocked"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Blocked"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 75
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": 0
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 5
+      },
+      "id": 2,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": true,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Sessions"
+          }
+        ],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "ip",
+              "text": "ip",
+              "type": "string"
+            },
+            {
+              "selector": "devices",
+              "text": "devices",
+              "type": "number"
+            },
+            {
+              "selector": "platform",
+              "text": "platform",
+              "type": "string"
+            },
+            {
+              "selector": "sessions",
+              "text": "sessions",
+              "type": "number"
+            },
+            {
+              "selector": "errors",
+              "text": "errors",
+              "type": "number"
+            },
+            {
+              "selector": "blocked",
+              "text": "blocked",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $str := function($v) { $exists($v) and $v != null ? $string($v) : \"\" };\n  $busy := [aggregations.busy.buckets];\n  $keys := [$busy.key];\n  $all := $append($busy, $filter([aggregations.failing.buckets], function($b) { $b.failed.doc_count > 0 and $not($b.key in $keys) }));\n  $map([$all], function($b) {\n    {\n      \"ip\": $b.key,\n      \"devices\": $b.devices.value,\n      \"platform\": $join([$b.platforms.buckets.key], \", \"),\n      \"sessions\": $b.starts.doc_count,\n      \"errors\": $b.errors.doc_count,\n      \"blocked\": $b.blocked.doc_count\n    }\n  })\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"aggs\": {\n    \"busy\": {\n      \"terms\": { \"field\": \"user_ip\", \"size\": 100, \"order\": { \"starts\": \"desc\" } },\n      \"aggs\": {\n        \"starts\": { \"filter\": { \"term\": { \"event_name\": \"START\" } } },\n        \"errors\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": false } } ] } } },\n        \"blocked\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } } },\n        \"failed\": { \"filter\": { \"term\": { \"event_name\": \"ERROR\" } } },\n        \"devices\": { \"cardinality\": { \"field\": \"session.device.id\" } },\n        \"platforms\": { \"terms\": { \"field\": \"session.player.platform\", \"size\": 3 } }\n      }\n    },\n    \"failing\": {\n      \"terms\": { \"field\": \"user_ip\", \"size\": 50, \"order\": { \"failed\": \"desc\" } },\n      \"aggs\": {\n        \"starts\": { \"filter\": { \"term\": { \"event_name\": \"START\" } } },\n        \"errors\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": false } } ] } } },\n        \"blocked\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } } },\n        \"failed\": { \"filter\": { \"term\": { \"event_name\": \"ERROR\" } } },\n        \"devices\": { \"cardinality\": { \"field\": \"session.device.id\" } },\n        \"platforms\": { \"terms\": { \"field\": \"session.player.platform\", \"size\": 3 } }\n      }\n    }\n  },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"terms\": { \"event_name\": [\"START\", \"ERROR\"] } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform}\" } },\n    { \"query_string\": { \"query\": \"session.media.bu:${bu} AND session.media.type:${type}\" } },\n    { \"multi_match\": { \"query\": \"${search}\", \"fields\": [\"user_ip\", \"session.device.id\", \"session_id\", \"session.media.id\"], \"analyzer\": \"whitespace\", \"zero_terms_query\": \"all\" } }\n  ] } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Busiest IPs",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "blocked": 5,
+              "devices": 3,
+              "errors": 4,
+              "ip": 0,
+              "platform": 1,
+              "sessions": 2
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cepet3yzpalfke"
+      },
+      "description": "The 100 devices with the most sessions, plus the 50 with the most errors and blocks. Click a column header to sort. The Show filter does not apply here.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "device_id"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Device ID"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 110
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Device breakdown",
+                    "url": "/d/celn8pqg1yuioe/device-id-breakdown?var-device_id=${__value.raw}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "model"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Model or type"
+              },
+              {
+                "id": "custom.width",
+                "value": 115
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "platform"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Platform"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sessions"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Sessions"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ips"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "IPs"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 50
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "errors"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Errors"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 65
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "blocked"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Blocked"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 75
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": 0
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 5
+      },
+      "id": 3,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": true,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Sessions"
+          }
+        ],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "device_id",
+              "text": "device_id",
+              "type": "string"
+            },
+            {
+              "selector": "ips",
+              "text": "ips",
+              "type": "number"
+            },
+            {
+              "selector": "model",
+              "text": "model",
+              "type": "string"
+            },
+            {
+              "selector": "platform",
+              "text": "platform",
+              "type": "string"
+            },
+            {
+              "selector": "sessions",
+              "text": "sessions",
+              "type": "number"
+            },
+            {
+              "selector": "errors",
+              "text": "errors",
+              "type": "number"
+            },
+            {
+              "selector": "blocked",
+              "text": "blocked",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $str := function($v) { $exists($v) and $v != null ? $string($v) : \"\" };\n  $busy := [aggregations.busy.buckets];\n  $keys := [$busy.key];\n  $all := $append($busy, $filter([aggregations.failing.buckets], function($b) { $b.failed.doc_count > 0 and $not($b.key in $keys) }));\n  $map([$all], function($b) {\n    {\n      \"device_id\": $b.key,\n      \"ips\": $b.ips.value,\n      \"model\": (\n        $d := $b.info.hits.hits[0]._source.session.device;\n        $str($d.model) != \"\" ? $d.model : $str($d.type) != \"\" ? $d.type : null\n      ),\n      \"platform\": $join([$b.platforms.buckets.key], \", \"),\n      \"sessions\": $b.starts.doc_count,\n      \"errors\": $b.errors.doc_count,\n      \"blocked\": $b.blocked.doc_count\n    }\n  })\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"aggs\": {\n    \"busy\": {\n      \"terms\": { \"field\": \"session.device.id\", \"size\": 100, \"order\": { \"starts\": \"desc\" } },\n      \"aggs\": {\n        \"starts\": { \"filter\": { \"term\": { \"event_name\": \"START\" } } },\n        \"errors\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": false } } ] } } },\n        \"blocked\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } } },\n        \"failed\": { \"filter\": { \"term\": { \"event_name\": \"ERROR\" } } },\n        \"ips\": { \"cardinality\": { \"field\": \"user_ip\" } },\n        \"platforms\": { \"terms\": { \"field\": \"session.player.platform\", \"size\": 3 } },\n        \"info\": { \"top_hits\": { \"size\": 1, \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ], \"_source\": [\"session.device\"] } }\n      }\n    },\n    \"failing\": {\n      \"terms\": { \"field\": \"session.device.id\", \"size\": 50, \"order\": { \"failed\": \"desc\" } },\n      \"aggs\": {\n        \"starts\": { \"filter\": { \"term\": { \"event_name\": \"START\" } } },\n        \"errors\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": false } } ] } } },\n        \"blocked\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } } },\n        \"failed\": { \"filter\": { \"term\": { \"event_name\": \"ERROR\" } } },\n        \"ips\": { \"cardinality\": { \"field\": \"user_ip\" } },\n        \"platforms\": { \"terms\": { \"field\": \"session.player.platform\", \"size\": 3 } },\n        \"info\": { \"top_hits\": { \"size\": 1, \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ], \"_source\": [\"session.device\"] } }\n      }\n    }\n  },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"terms\": { \"event_name\": [\"START\", \"ERROR\"] } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform}\" } },\n    { \"query_string\": { \"query\": \"session.media.bu:${bu} AND session.media.type:${type}\" } },\n    { \"multi_match\": { \"query\": \"${search}\", \"fields\": [\"user_ip\", \"session.device.id\", \"session_id\", \"session.media.id\"], \"analyzer\": \"whitespace\", \"zero_terms_query\": \"all\" } }\n  ] } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Busiest devices",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "blocked": 6,
+              "device_id": 0,
+              "errors": 5,
+              "ips": 4,
+              "model": 1,
+              "platform": 2,
+              "sessions": 3
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "mixed",
+        "uid": "-- Mixed --"
+      },
+      "description": "The 200 most recently active sessions matching every filter at the top. Outcome uses the same rules as the session breakdown. Played shows a dash when the player sent no duration or an impossible one (over 7 days).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "thumbnail"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": " "
+              },
+              {
+                "id": "custom.width",
+                "value": 58
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "image"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "title"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Title"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 130
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "index": 0,
+                        "text": "Metadata unavailable"
+                      }
+                    },
+                    "type": "special"
+                  }
+                ]
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "${__value.text}",
+                    "url": "/d/ae4i3rgkvpdkwd/error-breakdown-by-media?var-media_id=${__data.fields.media_id:raw}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "media_id"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom.viz",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "session_id"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Session"
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "pattern": ".*",
+                      "result": {
+                        "index": 0,
+                        "text": "Open"
+                      }
+                    },
+                    "type": "regex"
+                  }
+                ]
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Session breakdown",
+                    "url": "/d/bdrf82ou9416ob/session-breakdown?var-session_id=${__value.raw}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "started"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Started"
+              },
+              {
+                "id": "unit",
+                "value": "time:DD.MM. HH:mm:ss"
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "player"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Player"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "outcome"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Outcome"
+              },
+              {
+                "id": "custom.width",
+                "value": 165
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "Blocked": {
+                        "color": "orange",
+                        "index": 2,
+                        "text": "Blocked"
+                      },
+                      "Ended normally": {
+                        "color": "green",
+                        "index": 3,
+                        "text": "Ended normally"
+                      },
+                      "Failed during playback": {
+                        "color": "red",
+                        "index": 1,
+                        "text": "Failed during playback"
+                      },
+                      "Failed to start": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "Failed to start"
+                      },
+                      "No end event received": {
+                        "color": "#808080",
+                        "index": 5,
+                        "text": "No end event received"
+                      },
+                      "Still running": {
+                        "color": "blue",
+                        "index": 4,
+                        "text": "Still running"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reason"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Reason"
+              },
+              {
+                "id": "custom.width",
+                "value": 140
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "device_id"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Device ID"
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Device breakdown",
+                    "url": "/d/celn8pqg1yuioe/device-id-breakdown?var-device_id=${__value.raw}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ip"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "IP"
+              },
+              {
+                "id": "custom.width",
+                "value": 115
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "IP breakdown",
+                    "url": "/d/eec91oj0mcirka/ip-breakdown?var-user_ip=${__value.raw}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "played"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Played"
+              },
+              {
+                "id": "unit",
+                "value": "dtdhms"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "stalls"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Stalls"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 60
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "load"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Load"
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "custom.width",
+                "value": 75
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "blue",
+                      "value": 0
+                    },
+                    {
+                      "color": "green",
+                      "value": 500
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 1000
+                    },
+                    {
+                      "color": "orange",
+                      "value": 2000
+                    },
+                    {
+                      "color": "red",
+                      "value": 5000
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 16,
+        "w": 24,
+        "x": 0,
+        "y": 15
+      },
+      "id": 4,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": true,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Started"
+          }
+        ],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "media_id",
+              "text": "media_id",
+              "type": "string"
+            },
+            {
+              "selector": "started",
+              "text": "started",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "player",
+              "text": "player",
+              "type": "string"
+            },
+            {
+              "selector": "outcome",
+              "text": "outcome",
+              "type": "string"
+            },
+            {
+              "selector": "reason",
+              "text": "reason",
+              "type": "string"
+            },
+            {
+              "selector": "device_id",
+              "text": "device_id",
+              "type": "string"
+            },
+            {
+              "selector": "ip",
+              "text": "ip",
+              "type": "string"
+            },
+            {
+              "selector": "played",
+              "text": "played",
+              "type": "number"
+            },
+            {
+              "selector": "stalls",
+              "text": "stalls",
+              "type": "number"
+            },
+            {
+              "selector": "load",
+              "text": "load",
+              "type": "number"
+            },
+            {
+              "selector": "session_id",
+              "text": "session_id",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "fegaynyd0mz9cc"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $str := function($v) { $exists($v) and $v != null ? $string($v) : \"\" };\n  $map([aggregations.sessions.buckets], function($b) { (\n    $err := $b.error.last.hits.hits[0]._source.data;\n    $s := $b.info.hits.hits[0]._source.session;\n    $d := $b.status.last.hits.hits[0]._source.data;\n    $or := function($v) { $exists($v) ? $v : null };\n    {\n      \"media_id\": $exists($s.media.id) ? $s.media.id : \"\",\n      \"started\": $b.first.value,\n      \"outcome\": $exists($err) ? ($err.business_error = true ? \"Blocked\" : ($b.beats.doc_count > 0 ? \"Failed during playback\" : \"Failed to start\"))\n      : $b.stops.doc_count > 0 ? \"Ended normally\"\n      : $millis() - $b.last.value < 180000 ? \"Still running\" : \"No end event received\",\n      \"reason\": $exists($err) ? ($err.business_error = true ? $or($err.block_reason) : $or($err.error_type)) : null,\n      \"played\": $exists($d.playback_duration) and $d.playback_duration >= 0 and $d.playback_duration < 604800000 ? $d.playback_duration / 1000 : null,\n      \"load\": $or($s.qoe_timings.total),\n      \"stalls\": $or($d.stall.count),\n      \"player\": $trim($str($s.player.platform) & \" \" & $str($s.player.version)),\n      \"device_id\": $str($s.device.id),\n      \"ip\": $str($b.info.hits.hits[0]._source.user_ip),\n      \"session_id\": $b.key\n    }\n  ) })\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"aggs\": {\n    \"sessions\": {\n      \"terms\": { \"field\": \"session_id\", \"size\": 200, \"order\": { \"last\": \"desc\" } },\n      \"aggs\": {\n        \"first\": { \"min\": { \"field\": \"@timestamp\" } },\n        \"last\": { \"max\": { \"field\": \"@timestamp\" } },\n        \"beats\": { \"filter\": { \"term\": { \"event_name\": \"HEARTBEAT\" } } },\n        \"stops\": { \"filter\": { \"term\": { \"event_name\": \"STOP\" } } },\n        \"info\": { \"top_hits\": { \"size\": 1, \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ], \"_source\": [\"user_ip\", \"session.media.id\", \"session.qoe_timings.total\", \"session.device.id\", \"session.player.platform\", \"session.player.version\"] } },\n        \"error\": { \"filter\": { \"term\": { \"event_name\": \"ERROR\" } }, \"aggs\": { \"last\": { \"top_hits\": { \"size\": 1, \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ], \"_source\": [\"data.business_error\", \"data.block_reason\", \"data.error_type\"] } } } },\n        \"status\": { \"filter\": { \"terms\": { \"event_name\": [\"HEARTBEAT\", \"STOP\"] } }, \"aggs\": { \"last\": { \"top_hits\": { \"size\": 1, \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ], \"_source\": [\"data.playback_duration\", \"data.stall\", \"data.frame_drops\"] } } } }\n      }\n    }\n  },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"terms\": { \"session_id\": [\"${session_ids}\"] } }\n  ] } }\n}",
+            "method": "POST"
+          }
+        },
+        {
+          "columns": [
+            {
+              "selector": "urn",
+              "text": "media_id",
+              "type": "string"
+            },
+            {
+              "selector": "title",
+              "text": "title",
+              "type": "string"
+            },
+            {
+              "selector": "imageUrl",
+              "text": "thumbnail",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cef4oofzuaayof"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "pagination_max_pages": 5,
+          "pagination_mode": "list",
+          "pagination_param_list_field_name": "urns",
+          "pagination_param_list_field_type": "replace",
+          "pagination_param_list_value": "${media_batches}",
+          "parser": "backend",
+          "refId": "metadata",
+          "root_selector": "mediaList",
+          "source": "url",
+          "type": "json",
+          "url": "/integrationlayer/2.0/mediaList/byUrns?urns=${__pagination.urns}",
+          "url_options": {
+            "data": "",
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Latest sessions",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "filterByValue",
+          "options": {
+            "filters": [
+              {
+                "config": {
+                  "id": "isNotNull",
+                  "options": {}
+                },
+                "fieldName": "session_id"
+              }
+            ],
+            "match": "all",
+            "type": "include"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "device_id": 6,
+              "ip": 7,
+              "load": 10,
+              "media_id": 12,
+              "outcome": 4,
+              "played": 8,
+              "player": 3,
+              "reason": 5,
+              "session_id": 11,
+              "stalls": 9,
+              "started": 2,
+              "thumbnail": 0,
+              "title": 1
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cepet3yzpalfke"
+      },
+      "description": "Sessions started, by platform. The Show filter does not apply here.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 1,
+            "barWidthFactor": 0.9,
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 0,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "showValues": false,
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "web"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Web"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#5794F2",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "apple"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Apple"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#B7B7B7",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "android"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Android"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#73BF69",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 31
+      },
+      "id": 5,
+      "options": {
+        "annotations": {
+          "clustering": -1,
+          "multiLane": false
+        },
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "enableFacetedFilter": false,
+          "overflow": "ellipsis",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "web",
+              "text": "web",
+              "type": "number"
+            },
+            {
+              "selector": "apple",
+              "text": "apple",
+              "type": "number"
+            },
+            {
+              "selector": "android",
+              "text": "android",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$map([aggregations.time.buckets], function($b) {\n  { \"time\": $b.key, \"web\": $b.web.doc_count, \"apple\": $b.apple.doc_count, \"android\": $b.android.doc_count }\n})",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"aggs\": {\n    \"time\": {\n      \"auto_date_histogram\": { \"field\": \"@timestamp\", \"buckets\": 60 },\n      \"aggs\": {\n        \"android\": { \"filter\": { \"term\": { \"session.player.platform\": \"Android\" } } },\n        \"apple\": { \"filter\": { \"term\": { \"session.player.platform\": \"Apple\" } } },\n        \"web\": { \"filter\": { \"term\": { \"session.player.platform\": \"Web\" } } }\n      }\n    }\n  },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"term\": { \"event_name\": \"START\" } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform}\" } },\n    { \"query_string\": { \"query\": \"session.media.bu:${bu} AND session.media.type:${type}\" } },\n    { \"multi_match\": { \"query\": \"${search}\", \"fields\": [\"user_ip\", \"session.device.id\", \"session_id\", \"session.media.id\"], \"analyzer\": \"whitespace\", \"zero_terms_query\": \"all\" } }\n  ] } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Sessions over time",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "android": 3,
+              "apple": 2,
+              "time": 0,
+              "web": 1
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "timeseries"
+    }
+  ],
+  "preload": false,
+  "refresh": "",
+  "schemaVersion": 42,
+  "tags": [
+    "pillarbox",
+    "sessions"
+  ],
+  "templating": {
+    "list": [
+      {
+        "allValue": "*",
+        "allowCustomValue": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "description": "Filter by player platform.",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Platform",
+        "multi": false,
+        "name": "platform",
+        "options": [],
+        "query": "Android, Apple, Web",
+        "skipUrlSync": false,
+        "type": "custom",
+        "valuesFormat": "csv"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "Played over 5 seconds",
+          "value": "event_name:(HEARTBEAT OR STOP) AND data.playback_duration:[5000 TO 604799999]"
+        },
+        "description": "Which sessions to list in Latest sessions.",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Show",
+        "multi": false,
+        "name": "show",
+        "options": [],
+        "query": "All sessions : event_name:START, Played over 5 seconds : event_name:(HEARTBEAT OR STOP) AND data.playback_duration:[5000 TO 604799999], Played over 1 minute : event_name:(HEARTBEAT OR STOP) AND data.playback_duration:[60000 TO 604799999], Played over 1 hour : event_name:(HEARTBEAT OR STOP) AND data.playback_duration:[3600000 TO 604799999], Errors : event_name:ERROR AND data.business_error:false, Blocked : event_name:ERROR AND data.business_error:true, Slow start (over 5 s) : event_name:START AND session.qoe_timings.total:>5000, Stalled 3 times or more : event_name:HEARTBEAT AND data.stall.count:>=3",
+        "skipUrlSync": false,
+        "type": "custom",
+        "valuesFormat": "csv"
+      },
+      {
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "description": "Paste an IP, device id, session id or media URN. Exact match. Separate several with a space.",
+        "hide": 0,
+        "label": "Search",
+        "name": "search",
+        "query": "",
+        "skipUrlSync": false,
+        "type": "textbox"
+      },
+      {
+        "allValue": "*",
+        "allowCustomValue": false,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "hide": 0,
+        "includeAll": true,
+        "label": "Business Unit",
+        "multi": false,
+        "name": "bu",
+        "options": [],
+        "query": "srf, rts, rsi, rtr, swi, playsuisse",
+        "skipUrlSync": false,
+        "type": "custom",
+        "valuesFormat": "csv"
+      },
+      {
+        "allValue": "*",
+        "allowCustomValue": false,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "hide": 0,
+        "includeAll": true,
+        "label": "Type",
+        "multi": false,
+        "name": "type",
+        "options": [],
+        "query": "audio, video",
+        "skipUrlSync": false,
+        "type": "custom",
+        "valuesFormat": "csv"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "f4f4f713-d2d9-40de-8866-0905665470ea\",\"b4baa06a-dae6-475f-980d-2fc0cde9f862\",\"f176a073-16b8-4eae-81cc-f9b89bf23524\",\"b559f5cc-047c-4897-bfc3-e03515f51a08\",\"70ae3948-f91a-4e8e-a2d8-3526532a7a87\",\"c5f12d79-5056-4dc7-bc30-4fe7800b956f\",\"09e1d75c-f96f-432d-8ef3-904b4b3a0d77\",\"6e323ef7-6d36-462d-a7fb-c927d69a1c64\",\"1e462688-ac11-4f75-a577-a84c3cb2a42d\",\"f4c2208a-0c5a-4aa8-801e-7e19e8570fa0\",\"d39f0208-be91-4560-9635-2860adb12886\",\"bbf3a03d-ddeb-45bd-a90e-578afe5580ab\",\"f41fd42d-8747-41a7-b7b0-fed212c17e7e\",\"30cb2fa3-f2d4-4ed6-bcb3-1655e9428c78\",\"0fcd8e96-bea6-4664-8002-095b2ebbe7a0\",\"33ea7c35-e4b7-4911-9d8b-fb04eb11cd91\",\"a1da011e-deed-4946-aeb4-b203e95985a0\",\"226cda33-abc1-4b13-90c8-1ce49863c702\",\"d40fc440-015b-4af4-8901-8cf0cb775e26\",\"9bfcfd87-4fb7-48a3-b564-33821037e616\",\"d78cc986-d2fe-44af-a04f-37dfa8978fb0\",\"281e1ef4-07ae-47bb-95e5-eb1c175b8823\",\"48aaa73c-5f95-491c-acf0-00ae5dbfae9f\",\"98fa8c2a-04eb-4711-848f-a0f0d979fd76\",\"6451ee2f-5337-46cf-8a2f-bacf7cf5f7d9\",\"d4f568f6-452b-4e62-9be8-5ce0583cf872\",\"e0dc4878-7438-4e34-9d7e-a8859cc03522\",\"deac212e-440b-4dea-a2dd-251d91f48877\",\"c4312bf8-e71f-427c-8d51-ddf7b01b064d\",\"6b01fec1-8d17-450f-aa29-4e412e62eef4\",\"87b7e4e8-76c8-4dea-a1e4-f9b917503ff6\",\"820d868b-3e06-4f4f-ba61-59e5617625f1\",\"cba4c9d3-7fb7-4e1e-9991-494b8648db6f\",\"e7275c24-3229-420b-b0ba-a372b4a5a32b\",\"9ed06614-1656-4b82-94e8-1191d5adc9a4\",\"af748253-f7c1-47b4-a869-f718f4989820\",\"048716d2-3cb2-4f78-acd9-7ca9f91303fb\",\"37d37401-110c-4c5f-870b-329c249d7325\",\"610ad576-af24-4f4d-beb3-998707b97a0b\",\"77c61703-dca0-4d6b-9ecc-fa7a6f52bd04\",\"a3b656da-a19f-44d1-a557-66adcc2d8739\",\"665c6aeb-e397-4d43-b56c-82a65f868255\",\"4c3df83d-b7ff-4095-a358-0d68aae5d0b7\",\"a35475f6-c04d-4d2d-b599-66ace6281efc\",\"efe765ae-2df8-49ab-89ed-78dd276676e8\",\"659d7b18-8da1-4dd2-aa08-7899bf37f4ef\",\"566d68d1-55b1-491d-a691-3045c609ad56\",\"9280da16-5dcd-46e9-ab18-427198445c9a\",\"4f95ef65-da60-4767-a2ee-c2d1d4bbf083\",\"3195f7c3-eb69-4d62-a28b-b4b155b70617\",\"a15b3225-cb18-49f3-8a00-539260a2c229\",\"014a1c8c-911f-4cfe-b9dd-66d5f9b79952\",\"36f21a3f-d9e5-47db-877d-45b7bd862fa4\",\"de9b2803-ed65-43eb-bf7f-aa474f26bd97\",\"477e8680-6660-41d2-88ea-95c3d5548513\",\"cecdbda1-ba0c-48fd-aa29-cb7edf94c100\",\"fb220209-1659-4381-ae16-3a74ed639fab\",\"fe9f28fc-5d55-4049-9aa0-bad5e3da7114\",\"679f1c8e-991e-4298-9cac-aff765177374\",\"42a3f5e7-b270-43bc-b443-9bd3c26a5af9\",\"81263a4c-a424-45f8-b52b-752b46604ff5\",\"e994f74b-7609-4bb2-a515-8a11f7639be6\",\"8b9d16e0-7574-4e33-b1e0-27e9f349da20\",\"85fcce45-6a20-4ed7-aaaf-524e56787775\",\"9cadcfb8-fd6a-466a-a4bd-608cff85eb65\",\"15787c41-e13c-4709-851e-fbf98692e773\",\"f1036fd9-f410-44cd-af7f-ba3cb89094bc\",\"4f67592e-3b10-40e7-b91c-0bc93da74873\",\"dadb86bb-f068-400a-9976-f7b2fb87b7e3\",\"5c3a2a0c-5236-4827-b80d-47c344902861\",\"f60398d2-5245-4466-93a7-814e01b44413\",\"581d5639-dea2-45e3-9c54-b450668b9140\",\"a684fa4d-c416-46a6-bc7b-3c7f75c5fdfa\",\"d3ed292a-738c-42b0-8c8f-2762ce45b240\",\"07ac3af4-b388-45b9-97b8-2e499802cae8\",\"1c1aa050-223e-4ecf-af8f-fd57b33af9df\",\"5dec72fa-461e-416d-9c28-d6709aafdd9a\",\"f7276374-524f-46c2-a092-04ac09cbd559\",\"5a9f6dd6-8b23-441e-8251-27f44a91fbbc\",\"dc4ebf87-832f-4d18-8f67-cb78f9a54ff6\",\"578b5dfc-993e-4687-9809-f69285be15f9\",\"c33aca94-a480-4b7b-8418-984eb048ebe7\",\"6cafbc57-d7e2-4ce8-9127-e65f3b312099\",\"43434716-62bb-4470-910f-c9dbf7ccd753\",\"e843d5ef-85c0-437d-b593-1470ffb03fc7\",\"4540849a-b19c-4125-ba55-f2cc131a179d\",\"9575f41d-c47f-45ad-b612-213cc194ef0d\",\"ec4bb79e-4bf9-4fda-84b2-7ce7c4799c28\",\"1dc9d410-5496-4979-95ed-a7d6849a31b5\",\"3acf035e-2f86-43fc-bfaa-0b78328164df\",\"54b2ea79-8737-4965-8a52-f8e7ca6bb77e\",\"13ae855a-dca0-4626-a0c2-4705820fbbb3\",\"938d9cbf-c740-4f8a-a144-5b449d58208f\",\"4096e499-50a4-455c-9055-8b939106b55a\",\"70f931b2-3fd0-4694-bd70-03c63834c008\",\"f8b351b4-29fa-4826-9390-8a87230d5d99\",\"b2b8c6fe-d8f4-433f-9d5c-d63bb22864a1\",\"c45668bf-1949-4e73-aafc-6201c6bc2783\",\"5588ff74-efda-4db1-9dbe-d0320b2cd9d4\",\"3e3963f4-d08d-4ca2-9038-02f73a0dc163\",\"2067a845-74d3-4d62-a52f-591683060128\",\"b4b0bbd3-d4d1-4ef9-bf6e-50ed70702c06\",\"f3af51a7-dcf7-4df2-a1f9-e5544f689301\",\"f2812283-f482-4b09-85d1-684dbc1cf951\",\"0683dcf8-681f-4ac0-9b77-ee7818c02eec\",\"a0fc3612-055e-4c9b-92f8-d932947bb8eb\",\"99b4cf4c-6128-46c1-8f7a-2bd273368aba\",\"e05051c4-0af3-49a4-a16f-79f474e0cf19\",\"1866d8ee-ee64-46f3-9439-619df4482c94\",\"e95bf778-bcbb-41c7-836b-0926ee8be7d6\",\"febaa525-59a1-4b1f-a367-446a90dfd92b\",\"1c265929-99e4-42cc-be4c-efdf4afae45a\",\"b912d0e1-b7dc-46ec-99b2-81ed5824e4f3\",\"934b6f08-d0a0-456d-907b-93596622ad1e\",\"e855fdee-92c4-4424-984b-fbc8971f8dd7\",\"d230ef9d-437d-4d07-a2ea-11039a7fd4c6\",\"207325dc-1fbb-455a-af65-6379ecaed802\",\"46cd6aa2-aad9-45e0-9294-e94255c9f537\",\"4a57b5c7-da98-428a-81e9-11c2a15dfb89\",\"f9d10d47-1573-488b-a8b6-6086331a91e0\",\"520a0a1b-96fa-4563-be63-aa38b4d5f970\",\"69687a04-6390-41cd-80b4-7980950f24bb\",\"87b93d04-fac4-483b-b9b8-10eac8a863dd\",\"120e0561-0b77-4f35-874c-38fa1f7ffdc4\",\"15cbffd3-d612-4f63-ad5e-92a89c40718e\",\"3e289674-4d8a-47fc-aa8a-3c4f85f0dcd3\",\"7494a636-0251-4680-a300-ffb99e835ad0\",\"13405fba-bd36-4177-8ffa-e8e4d2e04752\",\"9cd0d8bd-32b5-4b3e-a4ee-289430380f91\",\"9cb5213f-99b7-4126-8843-29278831a453\",\"0bfe8413-e4cd-4199-9473-35c0d9a00346\",\"34ea0e42-6c0c-46e0-8e7a-bb36f2b7d785\",\"8708a631-8bef-44b4-8aeb-df7c96bd1bb9\",\"5c581557-bd50-4697-b9fc-09e6dbc6a928\",\"a2a68e82-5b2e-4f6a-a47c-34c2e429ba98\",\"44ff4d7e-0df4-4e75-ac08-6eea24a6c2f9\",\"9aa59c7f-d73c-4e6b-a7d2-7a3de5e147c4\",\"f4237010-2288-4b3a-ad95-4c3acb15852f\",\"cd75afd0-4866-426f-9071-6f63923fba3c\",\"576aefe5-1917-4e01-85c2-2e538bd8847c\",\"362b5f0f-5b06-4ae8-8216-5d774a66a807\",\"8b4cfd03-e862-4a46-8a5e-4d7f0b70ae3f\",\"ce9663ee-a97e-4f11-8395-58beb1fc8191\",\"3daded09-77da-4dc4-9518-cce27bd09e79\",\"987eb731-6ec7-403e-a7a8-3b84d3483775\",\"568bb01f-7a28-4d5b-bff7-322d2e7a8785\",\"287fcf0a-8cd6-417c-b383-765fee0b7665\",\"875f2d7e-92bd-432a-a827-803c9c7ec4c8\",\"176f668c-57d5-4d57-97da-9d25d37a4b5e\",\"7769f3e6-1348-43c0-8f05-d75e37541235\",\"8882c74c-a2a6-4361-81f1-450fd6ee3031\",\"0836a757-1907-4ef8-bd81-d5d4e3f56ca2\",\"8cf52d55-a0e1-44c1-b58c-b18510026dc9\",\"24a193f7-aadb-464b-a0b6-cb23818e6ad0\",\"094e6fc5-218a-43a8-9c2d-4832fb045c4f\",\"030d2592-16fc-407d-8077-49133b476c13\",\"c9d57173-4f64-4bf4-935c-052549c3c92b\",\"6cfb054e-a5db-4946-a052-857351b3ff45\",\"4422f6cb-488e-4c05-b440-6e6da4efbbff\",\"3fd86fcd-0447-4b57-850a-12ec7e761f8a\",\"7e9d3c76-15e4-412c-922d-3a34cb5e8d18\",\"87738cec-9443-4299-804c-2993fddb4fdb\",\"fbf13a1c-860c-4e84-a2cf-c03daa0cf27a\",\"6d54c945-5e93-4f83-9d03-b29a0ffe361f\",\"07ff2674-406b-4ed2-a1f9-abeb0910d42e\",\"988cb60c-2189-47ee-b166-4c5bfa6096a3\",\"ff569703-125b-43e2-8651-d25cd4f644cb\",\"23253608-1ad3-4a99-8354-a050845b9ae6\",\"345aa325-ad45-4b32-b052-df7fdebc08fd\",\"f36cc24d-1767-42c4-9a28-8b4af8ee029d\",\"b536373c-e5fc-44a0-9568-c4e07c221e38\",\"0090bb4d-142e-4088-8a5c-c5367be71784\",\"6b5f66e6-97fa-4a2e-952a-5f47001b1474\",\"b31effd9-0719-4129-b0ad-cafaf4039a41\",\"61532af6-7e17-4f61-8541-e45aaa3579a9\",\"b6196b0f-f683-4a26-9fdb-7e8b3bbfca39\",\"c1fba1e6-a96f-47db-9512-735e5eb63ec8\",\"e7edcb43-42c0-423d-905c-1a4d3a66aaf5\",\"1cda601c-d0b6-4dcc-b7b1-535c514ac73a\",\"5ed923f5-c93c-44fe-be9a-6965ae433ae2\",\"d48094e6-fb1f-4454-9961-f134be4bb2e3\",\"3a0d1f03-cd4e-4e2a-a717-cd2de3d57185\",\"4e515766-40f1-4590-a15c-cba93cb558e3\",\"e7409267-58a7-45ff-b972-aac68ef3b2ae\",\"33bd9647-11d3-442e-8101-b7eb8145d8cf\",\"b08bb144-4eb6-4256-b465-ad11bc09df94\",\"1403160b-224b-4c19-b75d-c5301b95e2fe\",\"66288074-ac12-491f-ba0f-c605991c563f\",\"db08a367-8eb6-49f3-b812-9986642a0069\",\"fbb9ffcb-146b-4c60-8eca-d3362460d814\",\"46e48bbc-488e-45b2-869f-cb455f2c75c0\",\"6de10851-d809-42a5-aeb1-d4044b852c53\",\"f7961163-1f9f-4102-aa1c-c67e77b2adad\",\"41c8927b-31f7-454e-87a6-f7c3f96d6e68\",\"9ce69c35-0ad3-424f-b123-d78786cb0c44\",\"dd783df5-fa2d-444d-9d3c-18bea6f7e14c\",\"b8caec79-583f-4492-b400-6980a3d7f0bc\",\"0ec85fad-86da-4cf7-8bc3-3fd034b5af22\",\"f359c718-31ea-497c-9468-25131920c9cf\",\"21d28fbf-bb02-4f2a-8df5-6c1201242750",
+          "value": "f4f4f713-d2d9-40de-8866-0905665470ea\",\"b4baa06a-dae6-475f-980d-2fc0cde9f862\",\"f176a073-16b8-4eae-81cc-f9b89bf23524\",\"b559f5cc-047c-4897-bfc3-e03515f51a08\",\"70ae3948-f91a-4e8e-a2d8-3526532a7a87\",\"c5f12d79-5056-4dc7-bc30-4fe7800b956f\",\"09e1d75c-f96f-432d-8ef3-904b4b3a0d77\",\"6e323ef7-6d36-462d-a7fb-c927d69a1c64\",\"1e462688-ac11-4f75-a577-a84c3cb2a42d\",\"f4c2208a-0c5a-4aa8-801e-7e19e8570fa0\",\"d39f0208-be91-4560-9635-2860adb12886\",\"bbf3a03d-ddeb-45bd-a90e-578afe5580ab\",\"f41fd42d-8747-41a7-b7b0-fed212c17e7e\",\"30cb2fa3-f2d4-4ed6-bcb3-1655e9428c78\",\"0fcd8e96-bea6-4664-8002-095b2ebbe7a0\",\"33ea7c35-e4b7-4911-9d8b-fb04eb11cd91\",\"a1da011e-deed-4946-aeb4-b203e95985a0\",\"226cda33-abc1-4b13-90c8-1ce49863c702\",\"d40fc440-015b-4af4-8901-8cf0cb775e26\",\"9bfcfd87-4fb7-48a3-b564-33821037e616\",\"d78cc986-d2fe-44af-a04f-37dfa8978fb0\",\"281e1ef4-07ae-47bb-95e5-eb1c175b8823\",\"48aaa73c-5f95-491c-acf0-00ae5dbfae9f\",\"98fa8c2a-04eb-4711-848f-a0f0d979fd76\",\"6451ee2f-5337-46cf-8a2f-bacf7cf5f7d9\",\"d4f568f6-452b-4e62-9be8-5ce0583cf872\",\"e0dc4878-7438-4e34-9d7e-a8859cc03522\",\"deac212e-440b-4dea-a2dd-251d91f48877\",\"c4312bf8-e71f-427c-8d51-ddf7b01b064d\",\"6b01fec1-8d17-450f-aa29-4e412e62eef4\",\"87b7e4e8-76c8-4dea-a1e4-f9b917503ff6\",\"820d868b-3e06-4f4f-ba61-59e5617625f1\",\"cba4c9d3-7fb7-4e1e-9991-494b8648db6f\",\"e7275c24-3229-420b-b0ba-a372b4a5a32b\",\"9ed06614-1656-4b82-94e8-1191d5adc9a4\",\"af748253-f7c1-47b4-a869-f718f4989820\",\"048716d2-3cb2-4f78-acd9-7ca9f91303fb\",\"37d37401-110c-4c5f-870b-329c249d7325\",\"610ad576-af24-4f4d-beb3-998707b97a0b\",\"77c61703-dca0-4d6b-9ecc-fa7a6f52bd04\",\"a3b656da-a19f-44d1-a557-66adcc2d8739\",\"665c6aeb-e397-4d43-b56c-82a65f868255\",\"4c3df83d-b7ff-4095-a358-0d68aae5d0b7\",\"a35475f6-c04d-4d2d-b599-66ace6281efc\",\"efe765ae-2df8-49ab-89ed-78dd276676e8\",\"659d7b18-8da1-4dd2-aa08-7899bf37f4ef\",\"566d68d1-55b1-491d-a691-3045c609ad56\",\"9280da16-5dcd-46e9-ab18-427198445c9a\",\"4f95ef65-da60-4767-a2ee-c2d1d4bbf083\",\"3195f7c3-eb69-4d62-a28b-b4b155b70617\",\"a15b3225-cb18-49f3-8a00-539260a2c229\",\"014a1c8c-911f-4cfe-b9dd-66d5f9b79952\",\"36f21a3f-d9e5-47db-877d-45b7bd862fa4\",\"de9b2803-ed65-43eb-bf7f-aa474f26bd97\",\"477e8680-6660-41d2-88ea-95c3d5548513\",\"cecdbda1-ba0c-48fd-aa29-cb7edf94c100\",\"fb220209-1659-4381-ae16-3a74ed639fab\",\"fe9f28fc-5d55-4049-9aa0-bad5e3da7114\",\"679f1c8e-991e-4298-9cac-aff765177374\",\"42a3f5e7-b270-43bc-b443-9bd3c26a5af9\",\"81263a4c-a424-45f8-b52b-752b46604ff5\",\"e994f74b-7609-4bb2-a515-8a11f7639be6\",\"8b9d16e0-7574-4e33-b1e0-27e9f349da20\",\"85fcce45-6a20-4ed7-aaaf-524e56787775\",\"9cadcfb8-fd6a-466a-a4bd-608cff85eb65\",\"15787c41-e13c-4709-851e-fbf98692e773\",\"f1036fd9-f410-44cd-af7f-ba3cb89094bc\",\"4f67592e-3b10-40e7-b91c-0bc93da74873\",\"dadb86bb-f068-400a-9976-f7b2fb87b7e3\",\"5c3a2a0c-5236-4827-b80d-47c344902861\",\"f60398d2-5245-4466-93a7-814e01b44413\",\"581d5639-dea2-45e3-9c54-b450668b9140\",\"a684fa4d-c416-46a6-bc7b-3c7f75c5fdfa\",\"d3ed292a-738c-42b0-8c8f-2762ce45b240\",\"07ac3af4-b388-45b9-97b8-2e499802cae8\",\"1c1aa050-223e-4ecf-af8f-fd57b33af9df\",\"5dec72fa-461e-416d-9c28-d6709aafdd9a\",\"f7276374-524f-46c2-a092-04ac09cbd559\",\"5a9f6dd6-8b23-441e-8251-27f44a91fbbc\",\"dc4ebf87-832f-4d18-8f67-cb78f9a54ff6\",\"578b5dfc-993e-4687-9809-f69285be15f9\",\"c33aca94-a480-4b7b-8418-984eb048ebe7\",\"6cafbc57-d7e2-4ce8-9127-e65f3b312099\",\"43434716-62bb-4470-910f-c9dbf7ccd753\",\"e843d5ef-85c0-437d-b593-1470ffb03fc7\",\"4540849a-b19c-4125-ba55-f2cc131a179d\",\"9575f41d-c47f-45ad-b612-213cc194ef0d\",\"ec4bb79e-4bf9-4fda-84b2-7ce7c4799c28\",\"1dc9d410-5496-4979-95ed-a7d6849a31b5\",\"3acf035e-2f86-43fc-bfaa-0b78328164df\",\"54b2ea79-8737-4965-8a52-f8e7ca6bb77e\",\"13ae855a-dca0-4626-a0c2-4705820fbbb3\",\"938d9cbf-c740-4f8a-a144-5b449d58208f\",\"4096e499-50a4-455c-9055-8b939106b55a\",\"70f931b2-3fd0-4694-bd70-03c63834c008\",\"f8b351b4-29fa-4826-9390-8a87230d5d99\",\"b2b8c6fe-d8f4-433f-9d5c-d63bb22864a1\",\"c45668bf-1949-4e73-aafc-6201c6bc2783\",\"5588ff74-efda-4db1-9dbe-d0320b2cd9d4\",\"3e3963f4-d08d-4ca2-9038-02f73a0dc163\",\"2067a845-74d3-4d62-a52f-591683060128\",\"b4b0bbd3-d4d1-4ef9-bf6e-50ed70702c06\",\"f3af51a7-dcf7-4df2-a1f9-e5544f689301\",\"f2812283-f482-4b09-85d1-684dbc1cf951\",\"0683dcf8-681f-4ac0-9b77-ee7818c02eec\",\"a0fc3612-055e-4c9b-92f8-d932947bb8eb\",\"99b4cf4c-6128-46c1-8f7a-2bd273368aba\",\"e05051c4-0af3-49a4-a16f-79f474e0cf19\",\"1866d8ee-ee64-46f3-9439-619df4482c94\",\"e95bf778-bcbb-41c7-836b-0926ee8be7d6\",\"febaa525-59a1-4b1f-a367-446a90dfd92b\",\"1c265929-99e4-42cc-be4c-efdf4afae45a\",\"b912d0e1-b7dc-46ec-99b2-81ed5824e4f3\",\"934b6f08-d0a0-456d-907b-93596622ad1e\",\"e855fdee-92c4-4424-984b-fbc8971f8dd7\",\"d230ef9d-437d-4d07-a2ea-11039a7fd4c6\",\"207325dc-1fbb-455a-af65-6379ecaed802\",\"46cd6aa2-aad9-45e0-9294-e94255c9f537\",\"4a57b5c7-da98-428a-81e9-11c2a15dfb89\",\"f9d10d47-1573-488b-a8b6-6086331a91e0\",\"520a0a1b-96fa-4563-be63-aa38b4d5f970\",\"69687a04-6390-41cd-80b4-7980950f24bb\",\"87b93d04-fac4-483b-b9b8-10eac8a863dd\",\"120e0561-0b77-4f35-874c-38fa1f7ffdc4\",\"15cbffd3-d612-4f63-ad5e-92a89c40718e\",\"3e289674-4d8a-47fc-aa8a-3c4f85f0dcd3\",\"7494a636-0251-4680-a300-ffb99e835ad0\",\"13405fba-bd36-4177-8ffa-e8e4d2e04752\",\"9cd0d8bd-32b5-4b3e-a4ee-289430380f91\",\"9cb5213f-99b7-4126-8843-29278831a453\",\"0bfe8413-e4cd-4199-9473-35c0d9a00346\",\"34ea0e42-6c0c-46e0-8e7a-bb36f2b7d785\",\"8708a631-8bef-44b4-8aeb-df7c96bd1bb9\",\"5c581557-bd50-4697-b9fc-09e6dbc6a928\",\"a2a68e82-5b2e-4f6a-a47c-34c2e429ba98\",\"44ff4d7e-0df4-4e75-ac08-6eea24a6c2f9\",\"9aa59c7f-d73c-4e6b-a7d2-7a3de5e147c4\",\"f4237010-2288-4b3a-ad95-4c3acb15852f\",\"cd75afd0-4866-426f-9071-6f63923fba3c\",\"576aefe5-1917-4e01-85c2-2e538bd8847c\",\"362b5f0f-5b06-4ae8-8216-5d774a66a807\",\"8b4cfd03-e862-4a46-8a5e-4d7f0b70ae3f\",\"ce9663ee-a97e-4f11-8395-58beb1fc8191\",\"3daded09-77da-4dc4-9518-cce27bd09e79\",\"987eb731-6ec7-403e-a7a8-3b84d3483775\",\"568bb01f-7a28-4d5b-bff7-322d2e7a8785\",\"287fcf0a-8cd6-417c-b383-765fee0b7665\",\"875f2d7e-92bd-432a-a827-803c9c7ec4c8\",\"176f668c-57d5-4d57-97da-9d25d37a4b5e\",\"7769f3e6-1348-43c0-8f05-d75e37541235\",\"8882c74c-a2a6-4361-81f1-450fd6ee3031\",\"0836a757-1907-4ef8-bd81-d5d4e3f56ca2\",\"8cf52d55-a0e1-44c1-b58c-b18510026dc9\",\"24a193f7-aadb-464b-a0b6-cb23818e6ad0\",\"094e6fc5-218a-43a8-9c2d-4832fb045c4f\",\"030d2592-16fc-407d-8077-49133b476c13\",\"c9d57173-4f64-4bf4-935c-052549c3c92b\",\"6cfb054e-a5db-4946-a052-857351b3ff45\",\"4422f6cb-488e-4c05-b440-6e6da4efbbff\",\"3fd86fcd-0447-4b57-850a-12ec7e761f8a\",\"7e9d3c76-15e4-412c-922d-3a34cb5e8d18\",\"87738cec-9443-4299-804c-2993fddb4fdb\",\"fbf13a1c-860c-4e84-a2cf-c03daa0cf27a\",\"6d54c945-5e93-4f83-9d03-b29a0ffe361f\",\"07ff2674-406b-4ed2-a1f9-abeb0910d42e\",\"988cb60c-2189-47ee-b166-4c5bfa6096a3\",\"ff569703-125b-43e2-8651-d25cd4f644cb\",\"23253608-1ad3-4a99-8354-a050845b9ae6\",\"345aa325-ad45-4b32-b052-df7fdebc08fd\",\"f36cc24d-1767-42c4-9a28-8b4af8ee029d\",\"b536373c-e5fc-44a0-9568-c4e07c221e38\",\"0090bb4d-142e-4088-8a5c-c5367be71784\",\"6b5f66e6-97fa-4a2e-952a-5f47001b1474\",\"b31effd9-0719-4129-b0ad-cafaf4039a41\",\"61532af6-7e17-4f61-8541-e45aaa3579a9\",\"b6196b0f-f683-4a26-9fdb-7e8b3bbfca39\",\"c1fba1e6-a96f-47db-9512-735e5eb63ec8\",\"e7edcb43-42c0-423d-905c-1a4d3a66aaf5\",\"1cda601c-d0b6-4dcc-b7b1-535c514ac73a\",\"5ed923f5-c93c-44fe-be9a-6965ae433ae2\",\"d48094e6-fb1f-4454-9961-f134be4bb2e3\",\"3a0d1f03-cd4e-4e2a-a717-cd2de3d57185\",\"4e515766-40f1-4590-a15c-cba93cb558e3\",\"e7409267-58a7-45ff-b972-aac68ef3b2ae\",\"33bd9647-11d3-442e-8101-b7eb8145d8cf\",\"b08bb144-4eb6-4256-b465-ad11bc09df94\",\"1403160b-224b-4c19-b75d-c5301b95e2fe\",\"66288074-ac12-491f-ba0f-c605991c563f\",\"db08a367-8eb6-49f3-b812-9986642a0069\",\"fbb9ffcb-146b-4c60-8eca-d3362460d814\",\"46e48bbc-488e-45b2-869f-cb455f2c75c0\",\"6de10851-d809-42a5-aeb1-d4044b852c53\",\"f7961163-1f9f-4102-aa1c-c67e77b2adad\",\"41c8927b-31f7-454e-87a6-f7c3f96d6e68\",\"9ce69c35-0ad3-424f-b123-d78786cb0c44\",\"dd783df5-fa2d-444d-9d3c-18bea6f7e14c\",\"b8caec79-583f-4492-b400-6980a3d7f0bc\",\"0ec85fad-86da-4cf7-8bc3-3fd034b5af22\",\"f359c718-31ea-497c-9468-25131920c9cf\",\"21d28fbf-bb02-4f2a-8df5-6c1201242750"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "fegaynyd0mz9cc"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "session_ids",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "(\n  $ids := [hits.hits._source.session_id];\n  $count($ids) > 0 ? $join($ids, \"\\\",\\\"\") : \"none\"\n)",
+            "source": "url",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 200,\n  \"track_total_hits\": false,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"collapse\": { \"field\": \"session_id\" },\n  \"_source\": [\"session_id\"],\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"query_string\": { \"query\": \"${show}\" } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform}\" } },\n    { \"query_string\": { \"query\": \"session.media.bu:${bu} AND session.media.type:${type}\" } },\n    { \"multi_match\": { \"query\": \"${search}\", \"fields\": [\"user_ip\", \"session.device.id\", \"session_id\", \"session.media.id\"], \"analyzer\": \"whitespace\", \"zero_terms_query\": \"all\" } }\n  ] } }\n}",
+              "headers": [],
+              "method": "POST"
+            }
+          },
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": true,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "urn:rts:video:ffd21ec3-9174-3755-ae83-bd33b9155065%2Curn:srf:video:68cab0ca-dc6f-46de-ab44-e79d1d59488f%2Curn:srf:audio:0962a08a-3fc9-4674-a124-227a9f355364%2Curn:srf:video:ce875e17-7ca0-4d2b-9de7-a42fefe65d38%2Curn:rts:video:8a52a3ce-abda-35ba-aefa-c688627ce1b7%2Curn:srf:video:c49c1d64-9f60-0001-1c36-43c288c01a10%2Curn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651%2Curn:srf:video:45324291-0b33-4d10-8e40-85fb0be6d458%2Curn:rsi:video:4159423%2Curn:rts:video:9f89a7c2-3ebf-392e-9f7d-e884ce7aa125%2Curn:srf:video:5545470c-c78b-4c00-b899-929d719c62b0%2Curn:rsi:audio:livestream_ReteTre%2Curn:rsi:video:4186529%2Curn:srf:video:5b90d1fb-477b-4d98-86a6-82921a4bb0ea%2Curn:srf:audio:a9c5c070-8899-46c7-ac27-f04f1be902fd%2Curn:srf:video:973440d3-60a5-4ddf-ae83-2c77815a32a1%2Curn:srf:audio:bcb1e468-9c98-3d62-adee-ad9471364cbb%2Curn:rsi:video:3195441%2Curn:rts:video:74969914-4d2c-39ea-aa7c-041211ad19bc%2Curn:rts:video:8c4647e9-2abc-34d5-9634-ead8bcb7eabb%2Curn:srf:video:7cfc8b44-f87b-488f-8692-5875c76bbcc8%2Curn:srf:video:dada19cf-2efe-4cae-8139-8ca9d2a34607%2Curn:srf:video:0ec340e9-839a-4b4e-b048-122ddcfc0858%2Curn:rts:video:47d11860-b2d8-32af-89ed-b23fa86880e2%2Curn:srf:video:dc218f57-a7fb-4bb9-aae2-fa8806e71fc8%2Curn:rtr:audio:a029e818-77a5-4c2e-ad70-d573bb865e31%2Curn:srf:audio:66815fe2-9008-4853-80a5-f9caaffdf3a9%2Curn:rsi:video:livestream_La2%2Curn:srf:video:9ef9b312-323f-49dc-ad1e-098a5c4e6fe3%2Curn:swisstxt:video:srf:1854652%2Curn:srf:video:3f5b44e9-6821-45a6-acd6-7317fdd0ac77%2Curn:rts:video:5829142%2Curn:srf:video:50bc0669-9547-4750-b456-7ca69dd6cc63%2Curn:srf:video:c050119a-7fee-4ec1-bec1-b966bf625e95%2Curn:srf:audio:ee1fb348-2b6a-4958-9aac-ec6c87e190da%2Curn:srf:video:0929e480-9ae6-4c34-a457-d6586783982e%2Curn:rts:video:8d89b012-c0b5-3f66-813f-270e9f87be19%2Curn:srf:audio:e7cc65f8-a62e-339d-a14c-0b1d14decdf3%2Curn:srf:video:01ad89d7-355a-44c7-9ead-f5a9cbde6f4e%2Curn:rts:video:60ee7ee3-593f-37e8-90d1-8641c96ba42a%2Curn:rts:audio:621541c5-267c-370a-8783-b2af25a82b23%2Curn:srf:video:f0f118e6-ea0e-40ab-91e8-6d67599f0b45%2Curn:rts:audio:3262363%2Curn:rio:video:4755996:main%2Curn:srf:video:9708a7fe-0d76-405b-a71f-5b14092913d6%2Curn:srf:audio:69e8ac16-4327-4af4-b873-fd5cd6e895a7%2Curn:rts:video:3608517%2Curn:srf:audio:4f2c4d4a-03d6-4916-9060-412e0abdc88d%2Curn:srf:video:8ad54946-9bdc-4fc0-964b-46763a26ff03%2Curn:rts:video:92e616a5-a3a7-39fc-bf67-20660ccea9c1,urn:rts:video:123534fc-75a4-3da5-918e-d9fad7287fa7%2Curn:rts:audio:1f8a4bb9-b2a6-39ba-a7c2-be525fdad987%2Curn:srf:audio:dd0fa1ba-4ff6-4e1a-ab74-d7e49057d96f%2Curn:srf:audio:c8537421-c9c5-4461-9c9c-c15816458b46%2Curn:rts:audio:3262364%2Curn:rts:video:0b22f024-29ef-303d-9651-b914d3c6b883%2Curn:rts:video:9ac1e679-1157-31d5-9054-1479a731d5b5%2Curn:srf:video:6076f7ad-1752-484a-9aaf-8df5478f2a18%2Curn:rts:video:ad7ef14d-e778-31a1-a7ff-0d1c0fd20f3e%2Curn:srf:video:90feed37-3607-4275-92ab-c66ffaaa8523%2Curn:srf:audio:25738b4d-2e1c-3278-9a38-a0bf6c246679%2Curn:rts:video:a4ce3542-b880-3de8-9778-5191abc4302e%2Curn:rts:video:6ccb26a0-565d-389f-bb14-34d982a2fa82%2Curn:srf:audio:89fa98cb-0605-39f9-9f64-137bc9aac353%2Curn:rts:video:3608506%2Curn:rts:video:93e81485-d0c0-3fca-994f-387cb9065c1f%2Curn:srf:video:31bb9a2c-f574-402a-8c89-da86bcb8db06%2Curn:rts:video:6aadefbf-a102-375c-b98f-9319ee67ce72%2Curn:rsi:video:4299139%2Curn:rts:video:e58d9e9b-a488-38b8-9e7d-3bce4dbe9011%2Curn:srf:video:07b4c137-dd22-4080-b6fb-aac3eced5b8d%2Curn:srf:audio:29bf2f8b-87e1-4656-9041-d69827923487%2Curn:srf:video:bbcf8fab-2c83-4ab4-b4a9-98e4a764a1cb%2Curn:srf:video:923e240e-72b0-4aec-b686-5f296afb4d8e%2Curn:srf:video:972b2dbd-3958-43b7-8c15-e92f56c8d734%2Curn:srf:video:77eb9f44-712c-4da6-82dc-063c8e5f3cc7%2Curn:srf:video:d788ffb4-71da-467b-9b2f-5313fb789694%2Curn:rts:video:4c72dea1-ce90-3adb-b275-30d0400c3155%2Curn:rts:audio:f20760d8-2593-39aa-b406-58d307c6bd1e%2Curn:srf:ssatr:audio:rsc-de%2Curn:srf:video:9b6da98e-1e11-47e0-8689-cd733bef0dca%2Curn:srf:audio:800addb3-d5ae-3f8f-aa86-9195e1e01f65%2Curn:srf:video:2523a724-c639-4159-9121-481cf9ffa37a%2Curn:rts:ssatr:audio:rsc-fr%2Curn:rts:ssatr:audio:rsp%2Curn:rsi:video:4299052%2Curn:rts:video:4effd2de-7321-3b1b-935f-83dabb528f6f%2Curn:rts:video:f762840c-fd00-3d21-b964-3f64a8bd7b0d%2Curn:rsi:ssatr:audio:rsj%2Curn:srf:audio:5d5dafd2-a1cd-3c05-92d6-6e3446b54dd9%2Curn:srf:video:3c233a14-4366-4be3-b7f8-85a9959174b3%2Curn:rts:video:539307aa-d586-390f-aaf9-22ebf8fc94cd%2Curn:rts:video:a4d1cda4-6849-31d3-a151-7f2d7531805f%2Curn:srf:video:9def36a7-14ef-48e2-bb33-8e44beb533db%2Curn:srf:video:60aceec5-fe35-48af-ab45-70651ef6b0a0%2Curn:srf:video:28b47040-bf79-4113-9057-d7a71dd641e4%2Curn:srf:video:66aff884-acae-4377-8d9d-cb2f4fa28d56%2Curn:srf:video:fc563df6-543b-4eb7-8241-f3bb733c5cb8%2Curn:srf:video:e72248da-80d9-430c-8580-8f78e5feaf88%2Curn:srf:video:9260742e-773f-4791-acc7-7cbf3eb4b519,urn:srf:video:ae22edd6-dcfd-4cb3-8b4c-dd60b1146fda%2Curn:srf:video:389a2a97-de0a-4436-afe9-cf1224b20787%2Curn:srf:video:6cf50468-fa2b-4ab9-89df-19281068a992%2Curn:srf:video:229f028c-72c1-47fd-8f14-0037f2eff441%2Curn:srf:video:03eb60a1-5e0f-4514-b704-07582328c423%2Curn:srf:video:d87fa186-04b8-4980-a475-7414b3e0fba0%2Curn:rts:video:830303f7-ff18-328a-b66f-aca5dd1a2edf%2Curn:rts:video:e5049b69-3dcb-37bc-9aa4-50a320d1dcb2%2Curn:rts:video:9398072%2Curn:srf:video:0da639c7-edd6-4cac-a923-94905c29cd6d%2Curn:rsi:video:4300140%2Curn:srf:audio:5e266ba0-f769-4d6d-bd41-e01f188dd106",
+          "value": "urn:rts:video:ffd21ec3-9174-3755-ae83-bd33b9155065%2Curn:srf:video:68cab0ca-dc6f-46de-ab44-e79d1d59488f%2Curn:srf:audio:0962a08a-3fc9-4674-a124-227a9f355364%2Curn:srf:video:ce875e17-7ca0-4d2b-9de7-a42fefe65d38%2Curn:rts:video:8a52a3ce-abda-35ba-aefa-c688627ce1b7%2Curn:srf:video:c49c1d64-9f60-0001-1c36-43c288c01a10%2Curn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651%2Curn:srf:video:45324291-0b33-4d10-8e40-85fb0be6d458%2Curn:rsi:video:4159423%2Curn:rts:video:9f89a7c2-3ebf-392e-9f7d-e884ce7aa125%2Curn:srf:video:5545470c-c78b-4c00-b899-929d719c62b0%2Curn:rsi:audio:livestream_ReteTre%2Curn:rsi:video:4186529%2Curn:srf:video:5b90d1fb-477b-4d98-86a6-82921a4bb0ea%2Curn:srf:audio:a9c5c070-8899-46c7-ac27-f04f1be902fd%2Curn:srf:video:973440d3-60a5-4ddf-ae83-2c77815a32a1%2Curn:srf:audio:bcb1e468-9c98-3d62-adee-ad9471364cbb%2Curn:rsi:video:3195441%2Curn:rts:video:74969914-4d2c-39ea-aa7c-041211ad19bc%2Curn:rts:video:8c4647e9-2abc-34d5-9634-ead8bcb7eabb%2Curn:srf:video:7cfc8b44-f87b-488f-8692-5875c76bbcc8%2Curn:srf:video:dada19cf-2efe-4cae-8139-8ca9d2a34607%2Curn:srf:video:0ec340e9-839a-4b4e-b048-122ddcfc0858%2Curn:rts:video:47d11860-b2d8-32af-89ed-b23fa86880e2%2Curn:srf:video:dc218f57-a7fb-4bb9-aae2-fa8806e71fc8%2Curn:rtr:audio:a029e818-77a5-4c2e-ad70-d573bb865e31%2Curn:srf:audio:66815fe2-9008-4853-80a5-f9caaffdf3a9%2Curn:rsi:video:livestream_La2%2Curn:srf:video:9ef9b312-323f-49dc-ad1e-098a5c4e6fe3%2Curn:swisstxt:video:srf:1854652%2Curn:srf:video:3f5b44e9-6821-45a6-acd6-7317fdd0ac77%2Curn:rts:video:5829142%2Curn:srf:video:50bc0669-9547-4750-b456-7ca69dd6cc63%2Curn:srf:video:c050119a-7fee-4ec1-bec1-b966bf625e95%2Curn:srf:audio:ee1fb348-2b6a-4958-9aac-ec6c87e190da%2Curn:srf:video:0929e480-9ae6-4c34-a457-d6586783982e%2Curn:rts:video:8d89b012-c0b5-3f66-813f-270e9f87be19%2Curn:srf:audio:e7cc65f8-a62e-339d-a14c-0b1d14decdf3%2Curn:srf:video:01ad89d7-355a-44c7-9ead-f5a9cbde6f4e%2Curn:rts:video:60ee7ee3-593f-37e8-90d1-8641c96ba42a%2Curn:rts:audio:621541c5-267c-370a-8783-b2af25a82b23%2Curn:srf:video:f0f118e6-ea0e-40ab-91e8-6d67599f0b45%2Curn:rts:audio:3262363%2Curn:rio:video:4755996:main%2Curn:srf:video:9708a7fe-0d76-405b-a71f-5b14092913d6%2Curn:srf:audio:69e8ac16-4327-4af4-b873-fd5cd6e895a7%2Curn:rts:video:3608517%2Curn:srf:audio:4f2c4d4a-03d6-4916-9060-412e0abdc88d%2Curn:srf:video:8ad54946-9bdc-4fc0-964b-46763a26ff03%2Curn:rts:video:92e616a5-a3a7-39fc-bf67-20660ccea9c1,urn:rts:video:123534fc-75a4-3da5-918e-d9fad7287fa7%2Curn:rts:audio:1f8a4bb9-b2a6-39ba-a7c2-be525fdad987%2Curn:srf:audio:dd0fa1ba-4ff6-4e1a-ab74-d7e49057d96f%2Curn:srf:audio:c8537421-c9c5-4461-9c9c-c15816458b46%2Curn:rts:audio:3262364%2Curn:rts:video:0b22f024-29ef-303d-9651-b914d3c6b883%2Curn:rts:video:9ac1e679-1157-31d5-9054-1479a731d5b5%2Curn:srf:video:6076f7ad-1752-484a-9aaf-8df5478f2a18%2Curn:rts:video:ad7ef14d-e778-31a1-a7ff-0d1c0fd20f3e%2Curn:srf:video:90feed37-3607-4275-92ab-c66ffaaa8523%2Curn:srf:audio:25738b4d-2e1c-3278-9a38-a0bf6c246679%2Curn:rts:video:a4ce3542-b880-3de8-9778-5191abc4302e%2Curn:rts:video:6ccb26a0-565d-389f-bb14-34d982a2fa82%2Curn:srf:audio:89fa98cb-0605-39f9-9f64-137bc9aac353%2Curn:rts:video:3608506%2Curn:rts:video:93e81485-d0c0-3fca-994f-387cb9065c1f%2Curn:srf:video:31bb9a2c-f574-402a-8c89-da86bcb8db06%2Curn:rts:video:6aadefbf-a102-375c-b98f-9319ee67ce72%2Curn:rsi:video:4299139%2Curn:rts:video:e58d9e9b-a488-38b8-9e7d-3bce4dbe9011%2Curn:srf:video:07b4c137-dd22-4080-b6fb-aac3eced5b8d%2Curn:srf:audio:29bf2f8b-87e1-4656-9041-d69827923487%2Curn:srf:video:bbcf8fab-2c83-4ab4-b4a9-98e4a764a1cb%2Curn:srf:video:923e240e-72b0-4aec-b686-5f296afb4d8e%2Curn:srf:video:972b2dbd-3958-43b7-8c15-e92f56c8d734%2Curn:srf:video:77eb9f44-712c-4da6-82dc-063c8e5f3cc7%2Curn:srf:video:d788ffb4-71da-467b-9b2f-5313fb789694%2Curn:rts:video:4c72dea1-ce90-3adb-b275-30d0400c3155%2Curn:rts:audio:f20760d8-2593-39aa-b406-58d307c6bd1e%2Curn:srf:ssatr:audio:rsc-de%2Curn:srf:video:9b6da98e-1e11-47e0-8689-cd733bef0dca%2Curn:srf:audio:800addb3-d5ae-3f8f-aa86-9195e1e01f65%2Curn:srf:video:2523a724-c639-4159-9121-481cf9ffa37a%2Curn:rts:ssatr:audio:rsc-fr%2Curn:rts:ssatr:audio:rsp%2Curn:rsi:video:4299052%2Curn:rts:video:4effd2de-7321-3b1b-935f-83dabb528f6f%2Curn:rts:video:f762840c-fd00-3d21-b964-3f64a8bd7b0d%2Curn:rsi:ssatr:audio:rsj%2Curn:srf:audio:5d5dafd2-a1cd-3c05-92d6-6e3446b54dd9%2Curn:srf:video:3c233a14-4366-4be3-b7f8-85a9959174b3%2Curn:rts:video:539307aa-d586-390f-aaf9-22ebf8fc94cd%2Curn:rts:video:a4d1cda4-6849-31d3-a151-7f2d7531805f%2Curn:srf:video:9def36a7-14ef-48e2-bb33-8e44beb533db%2Curn:srf:video:60aceec5-fe35-48af-ab45-70651ef6b0a0%2Curn:srf:video:28b47040-bf79-4113-9057-d7a71dd641e4%2Curn:srf:video:66aff884-acae-4377-8d9d-cb2f4fa28d56%2Curn:srf:video:fc563df6-543b-4eb7-8241-f3bb733c5cb8%2Curn:srf:video:e72248da-80d9-430c-8580-8f78e5feaf88%2Curn:srf:video:9260742e-773f-4791-acc7-7cbf3eb4b519,urn:srf:video:ae22edd6-dcfd-4cb3-8b4c-dd60b1146fda%2Curn:srf:video:389a2a97-de0a-4436-afe9-cf1224b20787%2Curn:srf:video:6cf50468-fa2b-4ab9-89df-19281068a992%2Curn:srf:video:229f028c-72c1-47fd-8f14-0037f2eff441%2Curn:srf:video:03eb60a1-5e0f-4514-b704-07582328c423%2Curn:srf:video:d87fa186-04b8-4980-a475-7414b3e0fba0%2Curn:rts:video:830303f7-ff18-328a-b66f-aca5dd1a2edf%2Curn:rts:video:e5049b69-3dcb-37bc-9aa4-50a320d1dcb2%2Curn:rts:video:9398072%2Curn:srf:video:0da639c7-edd6-4cac-a923-94905c29cd6d%2Curn:rsi:video:4300140%2Curn:srf:audio:5e266ba0-f769-4d6d-bd41-e01f188dd106"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "fegaynyd0mz9cc"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "media_batches",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "(\n  $urns := $filter([aggregations.media.buckets.key], function($id) { $substring($id, 0, 4) = \"urn:\" });\n  $batches := $map([0..4], function($n) { $join($urns[[($n * 50)..($n * 50 + 49)]], \"%2C\") });\n  $list := $join($filter($batches, function($b) { $length($b) > 0 }), \",\");\n  $length($list) > 0 ? $list : \"urn:none\"\n)",
+            "source": "url",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 0,\n  \"aggs\": { \"media\": { \"terms\": { \"field\": \"session.media.id\", \"size\": 250, \"order\": { \"last\": \"desc\" } }, \"aggs\": { \"last\": { \"max\": { \"field\": \"@timestamp\" } } } } },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"terms\": { \"session_id\": [\"${session_ids}\"] } }\n  ] } }\n}",
+              "headers": [],
+              "method": "POST"
+            }
+          },
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": true,
+        "sort": 0,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-3h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "10s",
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h",
+      "1d"
+    ]
+  },
+  "timezone": "Europe/Zurich",
+  "title": "Latest Sessions",
+  "uid": "bdq5sq0nz5pmod",
+  "version": 20
+}

@@ -177,9 +177,11 @@
         "cellHeight": "md",
         "enablePagination": false,
         "showHeader": true,
-        "sortBy": []
+        "showRowNumbers": false,
+        "sortBy": [],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [
@@ -313,7 +315,7 @@
         "sparkline": false,
         "textMode": "value"
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "playing",
@@ -458,8 +460,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "fieldConfig": {
         "defaults": {
@@ -604,7 +606,7 @@
           "enableFacetedFilter": false,
           "overflow": "ellipsis",
           "placement": "right",
-          "showLegend": true
+          "showLegend": false
         },
         "tooltip": {
           "hideZeros": false,
@@ -612,7 +614,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "datasource": {
@@ -924,7 +926,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "",
@@ -1145,14 +1147,16 @@
         "enablePagination": true,
         "frameIndex": 1,
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [
           {
             "desc": true,
             "displayName": "Sessions"
           }
-        ]
+        ],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [],
@@ -1255,7 +1259,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "Sessions",
@@ -1562,7 +1566,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "",
@@ -1601,8 +1605,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "fieldConfig": {
         "defaults": {
@@ -1825,7 +1829,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "error",
@@ -2098,14 +2102,16 @@
         "enablePagination": true,
         "frameIndex": 1,
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [
           {
             "desc": true,
             "displayName": "Sessions"
           }
-        ]
+        ],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [],
@@ -2352,14 +2358,16 @@
         "cellHeight": "sm",
         "enablePagination": true,
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [
           {
             "desc": true,
             "displayName": "Sessions"
           }
-        ]
+        ],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [
@@ -2633,14 +2641,16 @@
         "cellHeight": "sm",
         "enablePagination": true,
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [
           {
             "desc": true,
             "displayName": "Sessions"
           }
-        ]
+        ],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [
@@ -2914,14 +2924,16 @@
         "cellHeight": "sm",
         "enablePagination": true,
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [
           {
             "desc": true,
             "displayName": "Sessions"
           }
-        ]
+        ],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [
@@ -3202,9 +3214,11 @@
         "cellHeight": "sm",
         "enablePagination": true,
         "showHeader": true,
-        "sortBy": []
+        "showRowNumbers": false,
+        "sortBy": [],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "",
@@ -3757,7 +3771,7 @@
         "xTickLabelRotation": 0,
         "xTickLabelSpacing": 100
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [],
@@ -3963,7 +3977,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "",
@@ -4100,7 +4114,7 @@
         "xTickLabelRotation": 0,
         "xTickLabelSpacing": 100
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "",
@@ -4221,7 +4235,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "Average stall duration",
@@ -4344,7 +4358,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "Average stall duration",
@@ -4466,7 +4480,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "Average stall count",
@@ -4816,7 +4830,7 @@
         "xTickLabelRotation": 0,
         "xTickLabelSpacing": 100
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [],
@@ -5121,5 +5135,5 @@
   "timezone": "browser",
   "title": "Error Breakdown by media",
   "uid": "ae4i3rgkvpdkwd",
-  "version": 90
+  "version": 91
 }

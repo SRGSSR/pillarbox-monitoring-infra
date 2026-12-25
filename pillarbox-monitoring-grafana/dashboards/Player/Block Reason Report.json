@@ -45,117 +45,267 @@
   "panels": [
     {
       "datasource": {
-        "type": "grafana-opensearch-datasource",
-        "uid": "deoqp3q289nnkd"
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cepet3yzpalfke"
       },
+      "description": "Block rate is blocked attempts divided by sessions. Media, devices and IPs are approximate for large numbers.",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "thresholds"
+            "fixedColor": "text",
+            "mode": "fixed"
           },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
+                "color": "text",
                 "value": 0
               }
             ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sessions"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Sessions"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              }
+            ]
           },
-          "unit": "short"
-        }
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "blocked"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Blocked"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rate"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Block rate"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 0.1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "media"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Media blocked"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "devices"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Devices blocked"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ips"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "IPs blocked"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 10,
-        "w": 5,
+        "h": 3,
+        "w": 24,
         "x": 0,
         "y": 0
       },
-      "id": 5,
+      "id": 1,
       "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "horizontal",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "sum"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
+        "cellHeight": "sm",
+        "enablePagination": false,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.1.1",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
-          "alias": "Total",
-          "bucketAggs": [
+          "columns": [
             {
-              "field": "@timestamp",
-              "id": "2",
-              "settings": {
-                "interval": "$interval"
-              },
-              "type": "date_histogram"
+              "selector": "sessions",
+              "text": "sessions",
+              "type": "number"
+            },
+            {
+              "selector": "blocked",
+              "text": "blocked",
+              "type": "number"
+            },
+            {
+              "selector": "rate",
+              "text": "rate",
+              "type": "number"
+            },
+            {
+              "selector": "media",
+              "text": "media",
+              "type": "number"
+            },
+            {
+              "selector": "devices",
+              "text": "devices",
+              "type": "number"
+            },
+            {
+              "selector": "ips",
+              "text": "ips",
+              "type": "number"
             }
           ],
           "datasource": {
-            "type": "grafana-opensearch-datasource",
-            "uid": "deoqp3q289nnkd"
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
           },
+          "filters": [],
           "format": "table",
-          "metrics": [
-            {
-              "id": "1",
-              "type": "count"
-            }
-          ],
-          "query": "event_name:START\nAND session.media.bu:${bu}\nAND session.media.type:${type}\nAND session.media.swisstxt:${swisstxt:raw}\nAND session.player.platform:${platform}",
-          "queryType": "lucene",
-          "refId": "B",
-          "timeField": "@timestamp"
-        },
-        {
-          "alias": "Blocked",
-          "bucketAggs": [
-            {
-              "field": "@timestamp",
-              "id": "2",
-              "settings": {
-                "interval": "$interval"
-              },
-              "type": "date_histogram"
-            }
-          ],
-          "datasource": {
-            "type": "grafana-opensearch-datasource",
-            "uid": "deoqp3q289nnkd"
-          },
-          "format": "table",
-          "metrics": [
-            {
-              "id": "1",
-              "type": "count"
-            }
-          ],
-          "query": "event_name:ERROR\nAND data.business_error:true\nAND session.media.bu:${bu}\nAND session.media.type:${type}\nAND session.media.swisstxt:${swisstxt:raw}\nAND session.player.platform:${platform}",
-          "queryType": "lucene",
+          "global_query_id": "",
+          "parser": "backend",
           "refId": "A",
-          "timeField": "@timestamp"
+          "root_selector": "(\n  $b := aggregations;\n  $n := $b.starts.doc_count;\n  { \"sessions\": $n, \"blocked\": $b.blocked.doc_count, \"rate\": $n > 0 ? $b.blocked.doc_count / $n : null, \"media\": $b.blocked.media.value, \"devices\": $b.blocked.devices.value, \"ips\": $b.blocked.ips.value }\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"aggs\": {\n    \"starts\": { \"filter\": { \"term\": { \"event_name\": \"START\" } } },\n    \"blocked\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } }, \"aggs\": { \"media\": { \"cardinality\": { \"field\": \"session.media.id\" } }, \"devices\": { \"cardinality\": { \"field\": \"session.device.id\" } }, \"ips\": { \"cardinality\": { \"field\": \"user_ip\" } } } }\n  },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform} AND session.media.bu:${bu} AND session.media.type:${type} AND session.media.swisstxt:${swisstxt:raw}\" } },\n    { \"terms\": { \"event_name\": [\"START\", \"ERROR\"] } }\n  ] } }\n}",
+            "method": "POST"
+          }
         }
       ],
       "title": "",
-      "type": "stat"
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "blocked": 1,
+              "devices": 4,
+              "ips": 5,
+              "media": 3,
+              "rate": 2,
+              "sessions": 0
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
+      "description": "Blocked attempts divided by sessions, by reason, stacked.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -215,51 +365,6 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "AGERATING12"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "purple",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "AGERATING18"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "purple",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "ENDDATE"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "red",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
               "options": "GEOBLOCK"
             },
             "properties": [
@@ -275,13 +380,43 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "LEGAL"
+              "options": "VPNORPROXYDETECTED"
             },
             "properties": [
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "blue",
+                  "fixedColor": "purple",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AGERATING12"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#5AC8C2",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AGERATING18"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#2A8C86",
                   "mode": "fixed"
                 }
               }
@@ -305,13 +440,13 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "UNKNOWN"
+              "options": "ENDDATE"
             },
             "properties": [
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "text",
+                  "fixedColor": "red",
                   "mode": "fixed"
                 }
               }
@@ -320,13 +455,13 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "VPNORPROXYDETECTED"
+              "options": "LEGAL"
             },
             "properties": [
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "green",
+                  "fixedColor": "blue",
                   "mode": "fixed"
                 }
               }
@@ -341,7 +476,37 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#242424",
+                  "fixedColor": "#8E8E8E",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "JOURNALISTIC"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#FF85B3",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "UNKNOWN"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "text",
                   "mode": "fixed"
                 }
               }
@@ -351,9 +516,9 @@
       },
       "gridPos": {
         "h": 10,
-        "w": 19,
-        "x": 5,
-        "y": 0
+        "w": 15,
+        "x": 0,
+        "y": 3
       },
       "id": 2,
       "options": {
@@ -375,7 +540,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.1.1",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "",
@@ -473,284 +638,10 @@
     },
     {
       "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
-        "uid": "cepet3yzpalfke"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "filterable": false,
-            "footer": {
-              "reducers": []
-            },
-            "inspect": false
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "media_id"
-            },
-            "properties": [
-              {
-                "id": "links",
-                "value": [
-                  {
-                    "targetBlank": true,
-                    "title": "See Error Breakdown ",
-                    "url": "/d/bec87qxee87wgd/block-reason-breakdown-by-media?var-media_id=${__value.raw}&from=${__from}&to=${__to}&var-interval=${interval}&var-platform=${platform}"
-                  }
-                ]
-              },
-              {
-                "id": "custom.filterable",
-                "value": true
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/.*/"
-            },
-            "properties": [
-              {
-                "id": "filterable",
-                "value": null
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "sessions"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "errors"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "error_rate"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "percentunit"
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-text"
-                }
-              },
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "red",
-                      "value": 0.1
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "demo"
-            },
-            "properties": [
-              {
-                "id": "links",
-                "value": [
-                  {
-                    "targetBlank": true,
-                    "title": "",
-                    "url": "https://demo.pillarbox.ch/?src=${__value.raw}&type=srgssr%2Furn"
-                  }
-                ]
-              },
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "options": {
-                      "pattern": ".*",
-                      "result": {
-                        "index": 0,
-                        "text": "Play media"
-                      }
-                    },
-                    "type": "regex"
-                  }
-                ]
-              },
-              {
-                "id": "custom.width",
-                "value": 110
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byType",
-              "options": "number"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 90
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 11,
-        "w": 13,
-        "x": 0,
-        "y": 10
-      },
-      "id": 9,
-      "options": {
-        "cellHeight": "sm",
-        "enablePagination": true,
-        "showHeader": true,
-        "sortBy": [
-          {
-            "desc": true,
-            "displayName": "Sessions"
-          }
-        ]
-      },
-      "pluginVersion": "13.1.1",
-      "targets": [
-        {
-          "columns": [
-            {
-              "selector": "key",
-              "text": "media_id",
-              "type": "string"
-            },
-            {
-              "selector": "error_rate.value",
-              "text": "error_rate",
-              "type": "number"
-            },
-            {
-              "selector": "starts.doc_count",
-              "text": "sessions",
-              "type": "number"
-            },
-            {
-              "selector": "errors.doc_count",
-              "text": "errors",
-              "type": "number"
-            },
-            {
-              "selector": "key",
-              "text": "demo",
-              "type": "string"
-            }
-          ],
-          "datasource": {
-            "type": "yesoreyeram-infinity-datasource",
-            "uid": "cepet3yzpalfke"
-          },
-          "filters": [],
-          "format": "table",
-          "global_query_id": "",
-          "parser": "backend",
-          "refId": "A",
-          "root_selector": "aggregations.by_media_id.buckets",
-          "source": "url",
-          "type": "json",
-          "url": "",
-          "url_options": {
-            "body_content_type": "application/json",
-            "body_type": "raw",
-            "data": "{\n  \"size\": 0,\n  \"query\": {\n    \"bool\": {\n      \"filter\": [\n        {\n          \"range\": {\n            \"@timestamp\": {\n              \"gte\": \"${__from}\",\n              \"lte\": \"${__to}\"\n            }\n          }\n        },\n        { \"wildcard\": { \"session.player.platform\": \"${platform}\" } },\n        { \"wildcard\": { \"session.media.bu\": \"${bu}\" } },\n        { \"wildcard\": { \"session.media.type\": \"${type}\" } },\n        {\n          \"query_string\": {\n            \"query\": \"session.media.swisstxt:${swisstxt:raw}\"\n          }\n        },\n        { \"terms\": { \"event_name\": [\"ERROR\", \"START\"] } }\n      ]\n    }\n  },\n  \"aggs\": {\n    \"by_media_id\": {\n      \"terms\": {\n        \"field\": \"session.media.id\",\n        \"size\": 500,\n        \"order\": { \"errors\": \"desc\" }\n      },\n      \"aggs\": {\n        \"errors\": {\n          \"filter\": {\n            \"bool\": {\n              \"filter\": [\n                { \"term\": { \"event_name\": \"ERROR\" } },\n                { \"term\": { \"data.business_error\": true } }\n              ]\n            }\n          }\n        },\n        \"starts\": {\n          \"filter\": {\n            \"bool\": {\n              \"must\": [\n                { \"term\": { \"event_name\": \"START\" } }\n              ]\n            }\n          }\n        },\n        \"error_rate\": {\n          \"bucket_script\": {\n            \"buckets_path\": {\n              \"err\": \"errors>_count\",\n              \"sess\": \"starts>_count\"\n            },\n            \"script\": \"params.sess > 0 ? params.err / params.sess : 0\"\n          }\n        }\n      }\n    }\n  }\n}",
-            "method": "POST"
-          }
-        }
-      ],
-      "title": "Most blocked media",
-      "transformations": [
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "demo": true
-            },
-            "includeByName": {},
-            "indexByName": {
-              "demo": 1,
-              "error_rate": 5,
-              "errors": 2,
-              "media_id": 0,
-              "p50": 4,
-              "sessions": 3
-            },
-            "renameByName": {
-              "demo": "Demo",
-              "error_rate": "Block Rate",
-              "errors": "Blocked",
-              "media_id": "Media",
-              "p50": "Load Time",
-              "sessions": "Sessions"
-            }
-          }
-        }
-      ],
-      "type": "table"
-    },
-    {
-      "datasource": {
         "type": "grafana-opensearch-datasource",
         "uid": "deoqp3q289nnkd"
       },
-      "description": "The breakdown of blocking reasons for the selected period.",
+      "description": "Blocked attempts by reason.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -770,51 +661,6 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "AGERATING18"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "purple",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "UNKNOWN"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "text",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "AGERATING12"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "purple",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
               "options": "GEOBLOCK"
             },
             "properties": [
@@ -830,13 +676,43 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "ENDDATE"
+              "options": "VPNORPROXYDETECTED"
             },
             "properties": [
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "red",
+                  "fixedColor": "purple",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AGERATING12"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#5AC8C2",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "AGERATING18"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#2A8C86",
                   "mode": "fixed"
                 }
               }
@@ -852,6 +728,21 @@
                 "id": "color",
                 "value": {
                   "fixedColor": "yellow",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ENDDATE"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "red",
                   "mode": "fixed"
                 }
               }
@@ -881,33 +772,38 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#242424",
+                  "fixedColor": "#8E8E8E",
                   "mode": "fixed"
                 }
               }
             ]
           },
           {
-            "__systemRef": "hideSeriesFrom",
             "matcher": {
-              "id": "byNames",
-              "options": {
-                "mode": "exclude",
-                "names": [
-                  "Count",
-                  "VPNORPROXYDETECTED"
-                ],
-                "prefix": "All except:",
-                "readOnly": true
-              }
+              "id": "byName",
+              "options": "JOURNALISTIC"
             },
             "properties": [
               {
-                "id": "custom.hideFrom",
+                "id": "color",
                 "value": {
-                  "legend": false,
-                  "tooltip": true,
-                  "viz": true
+                  "fixedColor": "#FF85B3",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "UNKNOWN"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "text",
+                  "mode": "fixed"
                 }
               }
             ]
@@ -915,23 +811,22 @@
         ]
       },
       "gridPos": {
-        "h": 11,
-        "w": 11,
-        "x": 13,
-        "y": 10
+        "h": 10,
+        "w": 9,
+        "x": 15,
+        "y": 3
       },
-      "id": 6,
+      "id": 3,
       "options": {
         "displayLabels": [],
         "legend": {
           "calcs": [],
-          "displayMode": "table",
+          "displayMode": "list",
           "overflow": "ellipsis",
-          "placement": "right",
+          "placement": "bottom",
           "showLegend": true,
           "values": [
-            "percent",
-            "value"
+            "percent"
           ]
         },
         "pieType": "donut",
@@ -949,7 +844,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.1.1",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "",
@@ -983,7 +878,7 @@
           "timeField": "@timestamp"
         }
       ],
-      "title": "Block Reason Breakdown",
+      "title": "Block reasons",
       "type": "piechart"
     },
     {
@@ -991,13 +886,15 @@
         "type": "yesoreyeram-infinity-datasource",
         "uid": "cepet3yzpalfke"
       },
+      "description": "Blocked attempts by reason. Media, devices and IPs are approximate for large numbers.",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "thresholds"
+            "fixedColor": "text",
+            "mode": "fixed"
           },
           "custom": {
-            "align": "auto",
+            "align": "left",
             "cellOptions": {
               "type": "auto"
             },
@@ -1007,11 +904,12 @@
             },
             "inspect": false
           },
+          "noValue": "–",
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "text",
                 "value": 0
               }
             ]
@@ -1021,118 +919,223 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "ip"
+              "options": "reason"
             },
             "properties": [
               {
-                "id": "links",
-                "value": [
-                  {
-                    "targetBlank": true,
-                    "title": "${__value.raw} Breakdown ",
-                    "url": "/d/eec91oj0mcirka/ip-breakdown?var-user_ip=${__value.raw}&from=${__from}&to=${__to}&var-interval=${interval}&var-platform=${platform}"
-                  }
-                ]
+                "id": "displayName",
+                "value": "Reason"
               },
               {
-                "id": "custom.filterable",
-                "value": true
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/.*/"
-            },
-            "properties": [
+                "id": "custom.width",
+                "value": 190
+              },
               {
-                "id": "filterable",
-                "value": null
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "AGERATING12": {
+                        "color": "#5AC8C2",
+                        "index": 2,
+                        "text": "AGERATING12"
+                      },
+                      "AGERATING18": {
+                        "color": "#2A8C86",
+                        "index": 3,
+                        "text": "AGERATING18"
+                      },
+                      "COMMERCIAL": {
+                        "color": "#8E8E8E",
+                        "index": 7,
+                        "text": "COMMERCIAL"
+                      },
+                      "ENDDATE": {
+                        "color": "red",
+                        "index": 5,
+                        "text": "ENDDATE"
+                      },
+                      "GEOBLOCK": {
+                        "color": "orange",
+                        "index": 0,
+                        "text": "GEOBLOCK"
+                      },
+                      "JOURNALISTIC": {
+                        "color": "#FF85B3",
+                        "index": 8,
+                        "text": "JOURNALISTIC"
+                      },
+                      "LEGAL": {
+                        "color": "blue",
+                        "index": 6,
+                        "text": "LEGAL"
+                      },
+                      "STARTDATE": {
+                        "color": "yellow",
+                        "index": 4,
+                        "text": "STARTDATE"
+                      },
+                      "UNKNOWN": {
+                        "color": "text",
+                        "index": 9,
+                        "text": "UNKNOWN"
+                      },
+                      "VPNORPROXYDETECTED": {
+                        "color": "purple",
+                        "index": 1,
+                        "text": "VPNORPROXYDETECTED"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
               }
             ]
           },
           {
             "matcher": {
               "id": "byName",
-              "options": "geoblock",
-              "scope": "series"
+              "options": "blocked"
             },
             "properties": [
+              {
+                "id": "displayName",
+                "value": "Blocked"
+              },
               {
                 "id": "unit",
-                "value": "short"
+                "value": "si:"
               }
             ]
           },
           {
             "matcher": {
               "id": "byName",
-              "options": "geoblock_rate",
-              "scope": "series"
+              "options": "share"
             },
             "properties": [
+              {
+                "id": "displayName",
+                "value": "Share"
+              },
               {
                 "id": "unit",
                 "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
               }
             ]
           },
           {
             "matcher": {
               "id": "byName",
-              "options": "sessions",
-              "scope": "series"
+              "options": "media"
             },
             "properties": [
               {
+                "id": "displayName",
+                "value": "Media"
+              },
+              {
                 "id": "unit",
-                "value": "short"
+                "value": "si:"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "devices"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Devices"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ips"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "IPs"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
               }
             ]
           }
         ]
       },
       "gridPos": {
-        "h": 12,
-        "w": 12,
+        "h": 13,
+        "w": 13,
         "x": 0,
-        "y": 21
+        "y": 13
       },
-      "id": 11,
+      "id": 4,
       "options": {
         "cellHeight": "sm",
-        "enablePagination": true,
+        "enablePagination": false,
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [
           {
             "desc": true,
-            "displayName": "Geoblocked"
+            "displayName": "Blocked"
           }
-        ]
+        ],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.1.1",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [
             {
-              "selector": "key",
-              "text": "ip",
+              "selector": "reason",
+              "text": "reason",
               "type": "string"
             },
             {
-              "selector": "geoblock.doc_count",
-              "text": "geoblock",
+              "selector": "blocked",
+              "text": "blocked",
               "type": "number"
             },
             {
-              "selector": "geoblock_rate.value",
-              "text": "geoblock_rate",
+              "selector": "share",
+              "text": "share",
               "type": "number"
             },
             {
-              "selector": "starts.doc_count",
-              "text": "sessions",
+              "selector": "media",
+              "text": "media",
+              "type": "number"
+            },
+            {
+              "selector": "devices",
+              "text": "devices",
+              "type": "number"
+            },
+            {
+              "selector": "ips",
+              "text": "ips",
               "type": "number"
             }
           ],
@@ -1145,45 +1148,34 @@
           "global_query_id": "",
           "parser": "backend",
           "refId": "A",
-          "root_selector": "aggregations.by_ip.buckets",
+          "root_selector": "(\n  $all := $sum($append([0], [aggregations.reasons.buckets.doc_count]));\n  $map([aggregations.reasons.buckets], function($b) {\n    { \"reason\": $b.key, \"blocked\": $b.doc_count, \"share\": $b.doc_count / $all, \"media\": $b.media.value, \"devices\": $b.devices.value, \"ips\": $b.ips.value }\n  })\n)",
           "source": "url",
           "type": "json",
           "url": "",
           "url_options": {
             "body_content_type": "application/json",
             "body_type": "raw",
-            "data": "{\n  \"size\": 0,\n  \"query\": {\n    \"bool\": {\n      \"filter\": [\n        { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n        { \"wildcard\": { \"session.player.platform\": \"${platform}\" } },\n        { \"wildcard\": { \"session.media.bu\": \"${bu}\" } },\n        { \"wildcard\": { \"session.media.type\": \"${type}\" } },\n        { \"query_string\": { \"query\": \"session.media.swisstxt:${swisstxt:raw}\" } },\n        { \"terms\": { \"event_name\": [\"ERROR\", \"START\"] } }\n      ]\n    }\n  },\n  \"aggs\": {\n    \"by_ip\": {\n      \"terms\": {\n        \"field\": \"user_ip\",\n        \"size\": 500,\n        \"order\": { \"geoblock\": \"desc\" }\n      },\n      \"aggs\": {\n        \"geoblock\": {\n          \"filter\": {\n            \"bool\": {\n              \"filter\": [\n                { \"term\": { \"event_name\": \"ERROR\" } },\n                { \"term\": { \"data.business_error\": true } },\n                { \"terms\": { \"data.block_reason\": [\"GEOBLOCK\"] } }\n              ]\n            }\n          }\n        },\n        \"starts\": {\n          \"filter\": {\n            \"bool\": {\n              \"must\": [\n                { \"term\": { \"event_name\": \"START\" } }\n              ]\n            }\n          }\n        },\n        \"geoblock_rate\": {\n          \"bucket_script\": {\n            \"buckets_path\": {\n              \"num\": \"geoblock>_count\",\n              \"sess\": \"starts>_count\"\n            },\n            \"script\": \"params.sess > 0 ? params.num / params.sess : 0\"\n          }\n        }\n      }\n    }\n  }\n}",
+            "data": "{\n  \"size\": 0,\n  \"aggs\": { \"reasons\": { \"terms\": { \"field\": \"data.block_reason\", \"size\": 20 }, \"aggs\": { \"media\": { \"cardinality\": { \"field\": \"session.media.id\" } }, \"devices\": { \"cardinality\": { \"field\": \"session.device.id\" } }, \"ips\": { \"cardinality\": { \"field\": \"user_ip\" } } } } },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform} AND session.media.bu:${bu} AND session.media.type:${type} AND session.media.swisstxt:${swisstxt:raw}\" } },\n    { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } }\n  ] } }\n}",
             "method": "POST"
           }
         }
       ],
-      "title": "Most geoblocked IPs",
+      "title": "By reason",
       "transformations": [
         {
           "id": "organize",
           "options": {
-            "excludeByName": {
-              "demo": true
-            },
+            "excludeByName": {},
             "includeByName": {},
             "indexByName": {
-              "geoblock": 1,
-              "geoblock_rate": 3,
-              "ip": 0,
-              "sessions": 2
+              "blocked": 1,
+              "devices": 4,
+              "ips": 5,
+              "media": 3,
+              "reason": 0,
+              "share": 2
             },
-            "renameByName": {
-              "demo": "Demo",
-              "error_rate": "Block Rate",
-              "errors": "VPN Detected",
-              "geoblock": "Geoblocked",
-              "geoblock_rate": "Geoblocked Rate",
-              "ip": "Ip",
-              "media_id": "Media",
-              "p50": "Load Time",
-              "sessions": "Sessions",
-              "vpn": "VPN Detected"
-            }
+            "renameByName": {}
           }
         }
       ],
@@ -1194,13 +1186,15 @@
         "type": "yesoreyeram-infinity-datasource",
         "uid": "cepet3yzpalfke"
       },
+      "description": "Click one to select it for the page.",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "thresholds"
+            "fixedColor": "text",
+            "mode": "fixed"
           },
           "custom": {
-            "align": "auto",
+            "align": "left",
             "cellOptions": {
               "type": "auto"
             },
@@ -1210,11 +1204,1131 @@
             },
             "inspect": false
           },
+          "noValue": "–",
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "platform"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Platform"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 95
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Show only this",
+                    "url": "/d/cec4zkjaqmdj4e/block-reason-report?var-platform=${__value.raw}&${bu:queryparam}&${type:queryparam}&${interval:queryparam}&${swisstxt:queryparam}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sessions"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Sessions"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "blocked"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Blocked"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rate"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Block rate"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 0.1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reason"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Main reason"
+              },
+              {
+                "id": "custom.width",
+                "value": 185
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "AGERATING12": {
+                        "color": "#5AC8C2",
+                        "index": 2,
+                        "text": "AGERATING12"
+                      },
+                      "AGERATING18": {
+                        "color": "#2A8C86",
+                        "index": 3,
+                        "text": "AGERATING18"
+                      },
+                      "COMMERCIAL": {
+                        "color": "#8E8E8E",
+                        "index": 7,
+                        "text": "COMMERCIAL"
+                      },
+                      "ENDDATE": {
+                        "color": "red",
+                        "index": 5,
+                        "text": "ENDDATE"
+                      },
+                      "GEOBLOCK": {
+                        "color": "orange",
+                        "index": 0,
+                        "text": "GEOBLOCK"
+                      },
+                      "JOURNALISTIC": {
+                        "color": "#FF85B3",
+                        "index": 8,
+                        "text": "JOURNALISTIC"
+                      },
+                      "LEGAL": {
+                        "color": "blue",
+                        "index": 6,
+                        "text": "LEGAL"
+                      },
+                      "STARTDATE": {
+                        "color": "yellow",
+                        "index": 4,
+                        "text": "STARTDATE"
+                      },
+                      "UNKNOWN": {
+                        "color": "text",
+                        "index": 9,
+                        "text": "UNKNOWN"
+                      },
+                      "VPNORPROXYDETECTED": {
+                        "color": "purple",
+                        "index": 1,
+                        "text": "VPNORPROXYDETECTED"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 11,
+        "x": 13,
+        "y": 13
+      },
+      "id": 5,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": false,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Blocked"
+          }
+        ],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "platform",
+              "text": "platform",
+              "type": "string"
+            },
+            {
+              "selector": "sessions",
+              "text": "sessions",
+              "type": "number"
+            },
+            {
+              "selector": "blocked",
+              "text": "blocked",
+              "type": "number"
+            },
+            {
+              "selector": "rate",
+              "text": "rate",
+              "type": "number"
+            },
+            {
+              "selector": "reason",
+              "text": "reason",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$map([aggregations.by.buckets], function($b) { (\n  $n := $b.starts.doc_count;\n  { \"platform\": $b.key, \"sessions\": $n, \"blocked\": $b.blocked.doc_count, \"rate\": $n > 0 ? $b.blocked.doc_count / $n : null, \"reason\": $exists($b.detail.reason.buckets[0]) ? $b.detail.reason.buckets[0].key : null }\n) })",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"aggs\": {\n    \"by\": {\n      \"terms\": { \"field\": \"session.player.platform\", \"size\": 10, \"exclude\": [\"android\"] },\n      \"aggs\": {\n        \"starts\": { \"filter\": { \"term\": { \"event_name\": \"START\" } } },\n        \"blocked\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } } },\n        \"detail\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } }, \"aggs\": { \"reason\": { \"terms\": { \"field\": \"data.block_reason\", \"size\": 1 } } } }\n      }\n    }\n  },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform} AND session.media.bu:${bu} AND session.media.type:${type} AND session.media.swisstxt:${swisstxt:raw}\" } },\n    { \"terms\": { \"event_name\": [\"START\", \"ERROR\"] } }\n  ] } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "By platform",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "blocked": 1,
+              "platform": 0,
+              "rate": 3,
+              "reason": 4,
+              "sessions": 2
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cepet3yzpalfke"
+      },
+      "description": "Click one to select it for the page.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "text",
+            "mode": "fixed"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "bu"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Business unit"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 95
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Show only this",
+                    "url": "/d/cec4zkjaqmdj4e/block-reason-report?var-bu=${__value.raw}&${platform:queryparam}&${type:queryparam}&${interval:queryparam}&${swisstxt:queryparam}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sessions"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Sessions"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "blocked"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Blocked"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rate"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Block rate"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 0.1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reason"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Main reason"
+              },
+              {
+                "id": "custom.width",
+                "value": 185
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "AGERATING12": {
+                        "color": "#5AC8C2",
+                        "index": 2,
+                        "text": "AGERATING12"
+                      },
+                      "AGERATING18": {
+                        "color": "#2A8C86",
+                        "index": 3,
+                        "text": "AGERATING18"
+                      },
+                      "COMMERCIAL": {
+                        "color": "#8E8E8E",
+                        "index": 7,
+                        "text": "COMMERCIAL"
+                      },
+                      "ENDDATE": {
+                        "color": "red",
+                        "index": 5,
+                        "text": "ENDDATE"
+                      },
+                      "GEOBLOCK": {
+                        "color": "orange",
+                        "index": 0,
+                        "text": "GEOBLOCK"
+                      },
+                      "JOURNALISTIC": {
+                        "color": "#FF85B3",
+                        "index": 8,
+                        "text": "JOURNALISTIC"
+                      },
+                      "LEGAL": {
+                        "color": "blue",
+                        "index": 6,
+                        "text": "LEGAL"
+                      },
+                      "STARTDATE": {
+                        "color": "yellow",
+                        "index": 4,
+                        "text": "STARTDATE"
+                      },
+                      "UNKNOWN": {
+                        "color": "text",
+                        "index": 9,
+                        "text": "UNKNOWN"
+                      },
+                      "VPNORPROXYDETECTED": {
+                        "color": "purple",
+                        "index": 1,
+                        "text": "VPNORPROXYDETECTED"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 11,
+        "x": 13,
+        "y": 18
+      },
+      "id": 6,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": false,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Blocked"
+          }
+        ],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "bu",
+              "text": "bu",
+              "type": "string"
+            },
+            {
+              "selector": "sessions",
+              "text": "sessions",
+              "type": "number"
+            },
+            {
+              "selector": "blocked",
+              "text": "blocked",
+              "type": "number"
+            },
+            {
+              "selector": "rate",
+              "text": "rate",
+              "type": "number"
+            },
+            {
+              "selector": "reason",
+              "text": "reason",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$map([aggregations.by.buckets], function($b) { (\n  $n := $b.starts.doc_count;\n  { \"bu\": $b.key, \"sessions\": $n, \"blocked\": $b.blocked.doc_count, \"rate\": $n > 0 ? $b.blocked.doc_count / $n : null, \"reason\": $exists($b.detail.reason.buckets[0]) ? $b.detail.reason.buckets[0].key : null }\n) })",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"aggs\": {\n    \"by\": {\n      \"terms\": { \"field\": \"session.media.bu\", \"size\": 10 },\n      \"aggs\": {\n        \"starts\": { \"filter\": { \"term\": { \"event_name\": \"START\" } } },\n        \"blocked\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } } },\n        \"detail\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } }, \"aggs\": { \"reason\": { \"terms\": { \"field\": \"data.block_reason\", \"size\": 1 } } } }\n      }\n    }\n  },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform} AND session.media.bu:${bu} AND session.media.type:${type} AND session.media.swisstxt:${swisstxt:raw}\" } },\n    { \"terms\": { \"event_name\": [\"START\", \"ERROR\"] } }\n  ] } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "By business unit",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "blocked": 1,
+              "bu": 0,
+              "rate": 3,
+              "reason": 4,
+              "sessions": 2
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "mixed",
+        "uid": "-- Mixed --"
+      },
+      "description": "The 100 media with the most blocked attempts. The title and the id open the block reasons of that media.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "thumbnail"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": " "
+              },
+              {
+                "id": "custom.width",
+                "value": 58
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "image"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "title"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Title"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 150
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "index": 0,
+                        "text": "Metadata unavailable"
+                      }
+                    },
+                    "type": "special"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "media_id"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Media"
+              },
+              {
+                "id": "custom.width",
+                "value": 370
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Block reasons of this media",
+                    "url": "/d/bec87qxee87wgd/block-reason-breakdown-by-media?var-media_id=${__value.raw}&${interval:queryparam}&${platform:queryparam}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "blocked"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Blocked"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sessions"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Sessions"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rate"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Block rate"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 0.1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reason"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Main reason"
+              },
+              {
+                "id": "custom.width",
+                "value": 185
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "AGERATING12": {
+                        "color": "#5AC8C2",
+                        "index": 2,
+                        "text": "AGERATING12"
+                      },
+                      "AGERATING18": {
+                        "color": "#2A8C86",
+                        "index": 3,
+                        "text": "AGERATING18"
+                      },
+                      "COMMERCIAL": {
+                        "color": "#8E8E8E",
+                        "index": 7,
+                        "text": "COMMERCIAL"
+                      },
+                      "ENDDATE": {
+                        "color": "red",
+                        "index": 5,
+                        "text": "ENDDATE"
+                      },
+                      "GEOBLOCK": {
+                        "color": "orange",
+                        "index": 0,
+                        "text": "GEOBLOCK"
+                      },
+                      "JOURNALISTIC": {
+                        "color": "#FF85B3",
+                        "index": 8,
+                        "text": "JOURNALISTIC"
+                      },
+                      "LEGAL": {
+                        "color": "blue",
+                        "index": 6,
+                        "text": "LEGAL"
+                      },
+                      "STARTDATE": {
+                        "color": "yellow",
+                        "index": 4,
+                        "text": "STARTDATE"
+                      },
+                      "UNKNOWN": {
+                        "color": "text",
+                        "index": 9,
+                        "text": "UNKNOWN"
+                      },
+                      "VPNORPROXYDETECTED": {
+                        "color": "purple",
+                        "index": 1,
+                        "text": "VPNORPROXYDETECTED"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Media",
+              "scope": "series"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 415
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 24,
+        "x": 0,
+        "y": 26
+      },
+      "id": 7,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": true,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Sessions"
+          }
+        ],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "media_id",
+              "text": "media_id",
+              "type": "string"
+            },
+            {
+              "selector": "sessions",
+              "text": "sessions",
+              "type": "number"
+            },
+            {
+              "selector": "blocked",
+              "text": "blocked",
+              "type": "number"
+            },
+            {
+              "selector": "rate",
+              "text": "rate",
+              "type": "number"
+            },
+            {
+              "selector": "reason",
+              "text": "reason",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$map([aggregations.by.buckets[blocked.doc_count > 0]], function($b) { (\n  $n := $b.starts.doc_count;\n  { \"media_id\": $b.key, \"sessions\": $n, \"blocked\": $b.blocked.doc_count, \"rate\": $n > 0 ? $b.blocked.doc_count / $n : null, \"reason\": $exists($b.detail.reason.buckets[0]) ? $b.detail.reason.buckets[0].key : null }\n) })",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"aggs\": {\n    \"by\": {\n      \"terms\": { \"field\": \"session.media.id\", \"size\": 100, \"collect_mode\": \"breadth_first\", \"order\": { \"blocked\": \"desc\" } },\n      \"aggs\": {\n        \"starts\": { \"filter\": { \"term\": { \"event_name\": \"START\" } } },\n        \"blocked\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } } },\n        \"detail\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } }, \"aggs\": { \"reason\": { \"terms\": { \"field\": \"data.block_reason\", \"size\": 1 } } } }\n      }\n    }\n  },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform} AND session.media.bu:${bu} AND session.media.type:${type} AND session.media.swisstxt:${swisstxt:raw}\" } },\n    { \"terms\": { \"event_name\": [\"START\", \"ERROR\"] } }\n  ] } }\n}",
+            "method": "POST"
+          }
+        },
+        {
+          "columns": [
+            {
+              "selector": "urn",
+              "text": "media_id",
+              "type": "string"
+            },
+            {
+              "selector": "title",
+              "text": "title",
+              "type": "string"
+            },
+            {
+              "selector": "imageUrl",
+              "text": "thumbnail",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cef4oofzuaayof"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "pagination_max_pages": 5,
+          "pagination_mode": "list",
+          "pagination_param_list_field_name": "urns",
+          "pagination_param_list_field_type": "replace",
+          "pagination_param_list_value": "${media_batches}",
+          "parser": "backend",
+          "refId": "metadata1",
+          "root_selector": "mediaList",
+          "source": "url",
+          "type": "json",
+          "url": "/integrationlayer/2.0/mediaList/byUrns?urns=${__pagination.urns}",
+          "url_options": {
+            "data": "",
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Most blocked media",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "filterByValue",
+          "options": {
+            "filters": [
+              {
+                "config": {
+                  "id": "isNotNull",
+                  "options": {}
+                },
+                "fieldName": "blocked"
+              }
+            ],
+            "match": "all",
+            "type": "include"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "blocked": 3,
+              "media_id": 2,
+              "rate": 5,
+              "reason": 6,
+              "sessions": 4,
+              "thumbnail": 0,
+              "title": 1
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cepet3yzpalfke"
+      },
+      "description": "Up to 100 IPs. Blocked and Devices only count GEOBLOCK.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
                 "value": 0
               }
             ]
@@ -1228,69 +2342,134 @@
             },
             "properties": [
               {
+                "id": "displayName",
+                "value": "IP"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 130
+              },
+              {
                 "id": "links",
                 "value": [
                   {
                     "targetBlank": true,
-                    "title": "${__value.raw} Breakdown ",
-                    "url": "/d/eec91oj0mcirka/ip-breakdown?var-user_ip=${__value.raw}&from=${__from}&to=${__to}&var-interval=${interval}&var-platform=${platform}"
+                    "title": "IP breakdown",
+                    "url": "/d/eec91oj0mcirka/ip-breakdown?var-user_ip=${__value.raw}&from=${__from}&to=${__to}"
                   }
                 ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "blocked"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Blocked"
               },
               {
-                "id": "custom.filterable",
-                "value": true
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/.*/"
-            },
-            "properties": [
+                "id": "unit",
+                "value": "si:"
+              },
               {
-                "id": "filterable",
-                "value": null
+                "id": "custom.width",
+                "value": 80
               }
             ]
           },
           {
             "matcher": {
               "id": "byName",
-              "options": "vpn",
-              "scope": "series"
+              "options": "sessions"
             },
             "properties": [
+              {
+                "id": "displayName",
+                "value": "Sessions"
+              },
               {
                 "id": "unit",
-                "value": "short"
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 85
               }
             ]
           },
           {
             "matcher": {
               "id": "byName",
-              "options": "vpn_rate",
-              "scope": "series"
+              "options": "rate"
             },
             "properties": [
+              {
+                "id": "displayName",
+                "value": "Block rate"
+              },
               {
                 "id": "unit",
                 "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 0.1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 90
               }
             ]
           },
           {
             "matcher": {
               "id": "byName",
-              "options": "sessions",
-              "scope": "series"
+              "options": "devices"
             },
             "properties": [
               {
+                "id": "displayName",
+                "value": "Devices"
+              },
+              {
                 "id": "unit",
-                "value": "short"
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           }
@@ -1299,43 +2478,50 @@
       "gridPos": {
         "h": 12,
         "w": 12,
-        "x": 12,
-        "y": 21
+        "x": 0,
+        "y": 39
       },
-      "id": 12,
+      "id": 8,
       "options": {
         "cellHeight": "sm",
         "enablePagination": true,
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [
           {
             "desc": true,
-            "displayName": "VPN Detected"
+            "displayName": "Blocked"
           }
-        ]
+        ],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.1.1",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [
             {
-              "selector": "key",
+              "selector": "ip",
               "text": "ip",
               "type": "string"
             },
             {
-              "selector": "vpn.doc_count",
-              "text": "vpn",
-              "type": "number"
-            },
-            {
-              "selector": "vpn_rate.value",
-              "text": "vpn_rate",
-              "type": "number"
-            },
-            {
-              "selector": "starts.doc_count",
+              "selector": "sessions",
               "text": "sessions",
+              "type": "number"
+            },
+            {
+              "selector": "blocked",
+              "text": "blocked",
+              "type": "number"
+            },
+            {
+              "selector": "rate",
+              "text": "rate",
+              "type": "number"
+            },
+            {
+              "selector": "devices",
+              "text": "devices",
               "type": "number"
             }
           ],
@@ -1348,46 +2534,842 @@
           "global_query_id": "",
           "parser": "backend",
           "refId": "A",
-          "root_selector": "aggregations.by_ip.buckets",
+          "root_selector": "$map([aggregations.by.buckets[blocked.doc_count > 0]], function($b) { (\n  $n := $b.starts.doc_count;\n  { \"ip\": $b.key, \"sessions\": $n, \"blocked\": $b.blocked.doc_count, \"rate\": $n > 0 ? $b.blocked.doc_count / $n : null, \"devices\": $b.detail.devices.value }\n) })",
           "source": "url",
           "type": "json",
           "url": "",
           "url_options": {
             "body_content_type": "application/json",
             "body_type": "raw",
-            "data": "{\n  \"size\": 0,\n  \"query\": {\n    \"bool\": {\n      \"filter\": [\n        { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n        { \"wildcard\": { \"session.player.platform\": \"${platform}\" } },\n        { \"wildcard\": { \"session.media.bu\": \"${bu}\" } },\n        { \"wildcard\": { \"session.media.type\": \"${type}\" } },\n        { \"query_string\": { \"query\": \"session.media.swisstxt:${swisstxt:raw}\" } },\n        { \"terms\": { \"event_name\": [\"ERROR\", \"START\"] } }\n      ]\n    }\n  },\n  \"aggs\": {\n    \"by_ip\": {\n      \"terms\": {\n        \"field\": \"user_ip\",\n        \"size\": 500,\n        \"order\": { \"vpn\": \"desc\" }\n      },\n      \"aggs\": {\n        \"vpn\": {\n          \"filter\": {\n            \"bool\": {\n              \"filter\": [\n                { \"term\": { \"event_name\": \"ERROR\" } },\n                { \"term\": { \"data.business_error\": true } },\n                { \"terms\": { \"data.block_reason\": [\"VPNORPROXYDETECTED\"] } }\n              ]\n            }\n          }\n        },\n        \"starts\": {\n          \"filter\": {\n            \"bool\": {\n              \"must\": [\n                { \"term\": { \"event_name\": \"START\" } }\n              ]\n            }\n          }\n        },\n        \"vpn_rate\": {\n          \"bucket_script\": {\n            \"buckets_path\": {\n              \"num\": \"vpn>_count\",\n              \"sess\": \"starts>_count\"\n            },\n            \"script\": \"params.sess > 0 ? params.num / params.sess : 0\"\n          }\n        }\n      }\n    }\n  }\n}",
+            "data": "{\n  \"size\": 0,\n  \"aggs\": {\n    \"by\": {\n      \"terms\": { \"field\": \"user_ip\", \"size\": 100, \"collect_mode\": \"breadth_first\", \"order\": { \"blocked\": \"desc\" } },\n      \"aggs\": {\n        \"starts\": { \"filter\": { \"term\": { \"event_name\": \"START\" } } },\n        \"blocked\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } }, { \"term\": { \"data.block_reason\": \"GEOBLOCK\" } } ] } } },\n        \"detail\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } }, { \"term\": { \"data.block_reason\": \"GEOBLOCK\" } } ] } }, \"aggs\": { \"devices\": { \"cardinality\": { \"field\": \"session.device.id\", \"precision_threshold\": 100 } } } }\n      }\n    }\n  },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform} AND session.media.bu:${bu} AND session.media.type:${type} AND session.media.swisstxt:${swisstxt:raw}\" } },\n    { \"terms\": { \"event_name\": [\"START\", \"ERROR\"] } }\n  ] } }\n}",
             "method": "POST"
           }
         }
       ],
-      "title": "Most Blocked VPN IPs",
+      "title": "Most geoblocked IPs",
       "transformations": [
         {
           "id": "organize",
           "options": {
-            "excludeByName": {
-              "demo": true
-            },
+            "excludeByName": {},
             "includeByName": {},
             "indexByName": {
+              "blocked": 1,
+              "devices": 4,
               "ip": 0,
-              "sessions": 2,
-              "vpn": 1,
-              "vpn_rate": 3
+              "rate": 3,
+              "sessions": 2
             },
-            "renameByName": {
-              "demo": "Demo",
-              "error_rate": "Block Rate",
-              "errors": "VPN Detected",
-              "geoblock": "Geoblocked",
-              "geoblock_rate": "Rate",
-              "ip": "Ip",
-              "media_id": "Media",
-              "p50": "Load Time",
-              "sessions": "Sessions",
-              "vpn": "VPN Detected",
-              "vpn_rate": "VPN Block Rate"
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cepet3yzpalfke"
+      },
+      "description": "Up to 100 IPs. Blocked and Devices only count VPNORPROXYDETECTED.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ip"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "IP"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 130
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "IP breakdown",
+                    "url": "/d/eec91oj0mcirka/ip-breakdown?var-user_ip=${__value.raw}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "blocked"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Blocked"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sessions"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Sessions"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 85
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rate"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Block rate"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 0.1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "devices"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Devices"
+              },
+              {
+                "id": "unit",
+                "value": "si:"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 39
+      },
+      "id": 9,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": true,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Blocked"
+          }
+        ],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "ip",
+              "text": "ip",
+              "type": "string"
+            },
+            {
+              "selector": "sessions",
+              "text": "sessions",
+              "type": "number"
+            },
+            {
+              "selector": "blocked",
+              "text": "blocked",
+              "type": "number"
+            },
+            {
+              "selector": "rate",
+              "text": "rate",
+              "type": "number"
+            },
+            {
+              "selector": "devices",
+              "text": "devices",
+              "type": "number"
             }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$map([aggregations.by.buckets[blocked.doc_count > 0]], function($b) { (\n  $n := $b.starts.doc_count;\n  { \"ip\": $b.key, \"sessions\": $n, \"blocked\": $b.blocked.doc_count, \"rate\": $n > 0 ? $b.blocked.doc_count / $n : null, \"devices\": $b.detail.devices.value }\n) })",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"aggs\": {\n    \"by\": {\n      \"terms\": { \"field\": \"user_ip\", \"size\": 100, \"collect_mode\": \"breadth_first\", \"order\": { \"blocked\": \"desc\" } },\n      \"aggs\": {\n        \"starts\": { \"filter\": { \"term\": { \"event_name\": \"START\" } } },\n        \"blocked\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } }, { \"term\": { \"data.block_reason\": \"VPNORPROXYDETECTED\" } } ] } } },\n        \"detail\": { \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } }, { \"term\": { \"data.block_reason\": \"VPNORPROXYDETECTED\" } } ] } }, \"aggs\": { \"devices\": { \"cardinality\": { \"field\": \"session.device.id\", \"precision_threshold\": 100 } } } }\n      }\n    }\n  },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform} AND session.media.bu:${bu} AND session.media.type:${type} AND session.media.swisstxt:${swisstxt:raw}\" } },\n    { \"terms\": { \"event_name\": [\"START\", \"ERROR\"] } }\n  ] } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Most VPN blocked IPs",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "blocked": 1,
+              "devices": 4,
+              "ip": 0,
+              "rate": 3,
+              "sessions": 2
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "mixed",
+        "uid": "-- Mixed --"
+      },
+      "description": "The 100 latest blocked attempts. Message is what the player reported, the reason is derived from it. VPN is what the player itself reports.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "thumbnail"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": " "
+              },
+              {
+                "id": "custom.width",
+                "value": 58
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "image"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "title"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Title"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 150
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "index": 0,
+                        "text": "Metadata unavailable"
+                      }
+                    },
+                    "type": "special"
+                  }
+                ]
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "${__value.text}",
+                    "url": "/d/bec87qxee87wgd/block-reason-breakdown-by-media?var-media_id=${__data.fields.media_id:raw}&${interval:queryparam}&${platform:queryparam}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "media_id"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom.viz",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "session_id"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Session"
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "pattern": ".*",
+                      "result": {
+                        "index": 0,
+                        "text": "Open"
+                      }
+                    },
+                    "type": "regex"
+                  }
+                ]
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Session breakdown",
+                    "url": "/d/bdrf82ou9416ob/session-breakdown?var-session_id=${__value.raw}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Time"
+              },
+              {
+                "id": "unit",
+                "value": "time:DD.MM. HH:mm:ss"
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reason"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Reason"
+              },
+              {
+                "id": "custom.width",
+                "value": 185
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "AGERATING12": {
+                        "color": "#5AC8C2",
+                        "index": 2,
+                        "text": "AGERATING12"
+                      },
+                      "AGERATING18": {
+                        "color": "#2A8C86",
+                        "index": 3,
+                        "text": "AGERATING18"
+                      },
+                      "COMMERCIAL": {
+                        "color": "#8E8E8E",
+                        "index": 7,
+                        "text": "COMMERCIAL"
+                      },
+                      "ENDDATE": {
+                        "color": "red",
+                        "index": 5,
+                        "text": "ENDDATE"
+                      },
+                      "GEOBLOCK": {
+                        "color": "orange",
+                        "index": 0,
+                        "text": "GEOBLOCK"
+                      },
+                      "JOURNALISTIC": {
+                        "color": "#FF85B3",
+                        "index": 8,
+                        "text": "JOURNALISTIC"
+                      },
+                      "LEGAL": {
+                        "color": "blue",
+                        "index": 6,
+                        "text": "LEGAL"
+                      },
+                      "STARTDATE": {
+                        "color": "yellow",
+                        "index": 4,
+                        "text": "STARTDATE"
+                      },
+                      "UNKNOWN": {
+                        "color": "text",
+                        "index": 9,
+                        "text": "UNKNOWN"
+                      },
+                      "VPNORPROXYDETECTED": {
+                        "color": "purple",
+                        "index": 1,
+                        "text": "VPNORPROXYDETECTED"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "message"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Message"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 150
+              },
+              {
+                "id": "custom.inspect",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "player"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Player"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "device_id"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Device ID"
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Device breakdown",
+                    "url": "/d/celn8pqg1yuioe/device-id-breakdown?var-device_id=${__value.raw}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ip"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "IP"
+              },
+              {
+                "id": "custom.width",
+                "value": 115
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "IP breakdown",
+                    "url": "/d/eec91oj0mcirka/ip-breakdown?var-user_ip=${__value.raw}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vpn"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "VPN"
+              },
+              {
+                "id": "custom.width",
+                "value": 60
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 24,
+        "x": 0,
+        "y": 51
+      },
+      "id": 10,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": true,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Time"
+          }
+        ],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "media_id",
+              "text": "media_id",
+              "type": "string"
+            },
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "reason",
+              "text": "reason",
+              "type": "string"
+            },
+            {
+              "selector": "message",
+              "text": "message",
+              "type": "string"
+            },
+            {
+              "selector": "player",
+              "text": "player",
+              "type": "string"
+            },
+            {
+              "selector": "device_id",
+              "text": "device_id",
+              "type": "string"
+            },
+            {
+              "selector": "ip",
+              "text": "ip",
+              "type": "string"
+            },
+            {
+              "selector": "vpn",
+              "text": "vpn",
+              "type": "string"
+            },
+            {
+              "selector": "session_id",
+              "text": "session_id",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $str := function($v) { $exists($v) and $v != null ? $string($v) : \"\" };\n  $map([hits.hits._source], function($e) { (\n    $d := $e.data;\n    {\n      \"media_id\": $str($e.session.media.id),\n      \"time\": $e.`@timestamp`,\n      \"reason\": $d.block_reason,\n      \"message\": $str($d.message),\n      \"player\": $trim($str($e.session.player.platform) & \" \" & $str($e.session.player.version)),\n      \"device_id\": $str($e.session.device.id),\n      \"ip\": $str($e.user_ip),\n      \"vpn\": $exists($d.vpn) and $d.vpn != null ? ($d.vpn ? \"Yes\" : \"No\") : null,\n      \"session_id\": $e.session_id\n    }\n  ) })\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 100,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"_source\": [\"@timestamp\", \"session_id\", \"user_ip\", \"session.media.id\", \"session.device.id\", \"session.player.platform\", \"session.player.version\", \"data.block_reason\", \"data.message\", \"data.vpn\"],\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform} AND session.media.bu:${bu} AND session.media.type:${type} AND session.media.swisstxt:${swisstxt:raw}\" } },\n    { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } }\n  ] } }\n}",
+            "method": "POST"
+          }
+        },
+        {
+          "columns": [
+            {
+              "selector": "urn",
+              "text": "media_id",
+              "type": "string"
+            },
+            {
+              "selector": "title",
+              "text": "title",
+              "type": "string"
+            },
+            {
+              "selector": "imageUrl",
+              "text": "thumbnail",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cef4oofzuaayof"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "pagination_max_pages": 5,
+          "pagination_mode": "list",
+          "pagination_param_list_field_name": "urns",
+          "pagination_param_list_field_type": "replace",
+          "pagination_param_list_value": "${latest_batches}",
+          "parser": "backend",
+          "refId": "metadata1",
+          "root_selector": "mediaList",
+          "source": "url",
+          "type": "json",
+          "url": "/integrationlayer/2.0/mediaList/byUrns?urns=${__pagination.urns}",
+          "url_options": {
+            "data": "",
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "Latest blocked",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "filterByValue",
+          "options": {
+            "filters": [
+              {
+                "config": {
+                  "id": "isNotNull",
+                  "options": {}
+                },
+                "fieldName": "session_id"
+              }
+            ],
+            "match": "all",
+            "type": "include"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "device_id": 6,
+              "ip": 7,
+              "media_id": 10,
+              "message": 4,
+              "player": 5,
+              "reason": 3,
+              "session_id": 9,
+              "thumbnail": 0,
+              "time": 2,
+              "title": 1,
+              "vpn": 8
+            },
+            "renameByName": {}
           }
         }
       ],
@@ -1613,6 +3595,144 @@
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "yes",
+          "value": "yes"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "fegaynyd0mz9cc"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "has_blocked",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "aggregations.blocked.doc_count > 0 ? \"yes\" : \"no\"",
+            "source": "url",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 0,\n  \"aggs\": { \"blocked\": { \"filter\": { \"term\": { \"event_name\": \"ERROR\" } } } },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform} AND session.media.bu:${bu} AND session.media.type:${type} AND session.media.swisstxt:${swisstxt:raw}\" } },\n    { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } }\n  ] } }\n}",
+              "headers": [],
+              "method": "POST"
+            }
+          },
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": true,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "urn:swisstxt:video:srf:1854651%2Curn:swisstxt:video:srf:1854652%2Curn:swisstxt:video:srf:1854436%2Curn:swisstxt:video:srf:1854437%2Curn:swisstxt:video:rts:1854652%2Curn:swisstxt:video:srf:1854435%2Curn:rts:video:8f8ba99d-3048-3947-9ae0-164b0802af2f%2Curn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651%2Curn:swisstxt:video:rts:1854651%2Curn:swisstxt:video:srf:1843951%2Curn:swisstxt:video:srf:1843956%2Curn:srf:video:c49c1d64-9f60-0001-1c36-43c288c01a10%2Curn:swisstxt:video:srf:1854175%2Curn:rts:video:3608506%2Curn:srf:video:65c0300c-eb52-424c-999a-9ab55873af21%2Curn:srf:video:01ad89d7-355a-44c7-9ead-f5a9cbde6f4e%2Curn:srf:video:a3ed250a-3ccc-42c3-90c7-0dd6cabdd8eb%2Curn:swisstxt:video:srf:1854434%2Curn:srf:video:d706a404-cd01-45aa-a991-45ed18d6975b%2Curn:swisstxt:video:rsi:1854651%2Curn:srf:video:c29a5230-8300-4f53-8d69-9d179dc21bc9%2Curn:srf:video:1d246234-d687-42f8-8bc3-003a8932efdc%2Curn:rsi:video:livestream_La1%2Curn:srf:video:31b72112-97d0-43d2-b79b-d57c28d5d841%2Curn:srf:video:e1e42619-9d93-4164-a700-6f930bcf28eb%2Curn:swisstxt:video:srf:1854623%2Curn:rts:video:3608517%2Curn:swisstxt:video:rsi:1854652%2Curn:srf:video:dada19cf-2efe-4cae-8139-8ca9d2a34607%2Curn:rsi:video:livestream_La2%2Curn:srf:video:e109a4b5-a22d-476a-ac84-1e601e5ba1a7%2Curn:srf:video:8375d2ed-8097-4537-a772-fc25fade7bee%2Curn:srf:video:4e04c8fa-054a-4786-a6b6-009bfec3df4a%2Curn:swisstxt:video:srf:1854229%2Curn:rts:video:3ae854be-9994-3f77-9bb3-c9f4f70120e4%2Curn:srf:video:c49c1d73-2f70-0001-138a-15e0c4ccd3d0%2Curn:srf:video:ecb198a8-4942-471c-882d-c4ac0d15b34f%2Curn:srf:video:b58292d1-fd33-449a-b84e-231d8027e73b%2Curn:rts:video:af6b0770-018d-397a-9c19-9b809c69cebb%2Curn:srf:video:6aaae33e-f314-442a-b6bd-0a5ceac2842b%2Curn:srf:video:be83bd3d-24d0-4132-bbe3-cb1dfdd1ca0a%2Curn:srf:video:3f5b44e9-6821-45a6-acd6-7317fdd0ac77%2Curn:srf:video:07486df0-f5fa-47b3-9665-3ff30c24b9b2%2Curn:srf:video:4a42d987-2627-4057-8cd7-df22c1cf5693%2Curn:rts:video:8a52a3ce-abda-35ba-aefa-c688627ce1b7%2Curn:rsi:video:4337671%2Curn:srf:audio:7c5b1cc7-2fba-348c-a36e-fe1d0b0969be%2Curn:srf:video:32b076b6-d8f3-4642-8561-029ccf69fc8a%2Curn:rsi:video:4337695%2Curn:srf:video:936de517-313c-4e88-a99d-7249528e745d,urn:srf:video:07b4c137-dd22-4080-b6fb-aac3eced5b8d%2Curn:swisstxt:video:srf:1854622%2Curn:rts:video:59dbe79b-4258-3650-a825-5133a75f6182%2Curn:rts:video:46dd6236-2fb6-3366-b36e-921e65591fd6%2Curn:swisstxt:video:rts:1854435%2Curn:srf:video:8d6251ba-e789-4337-adf3-f887e8f01599%2Curn:rts:video:13aff148-61c2-3d7b-844b-7b35845e7780%2Curn:rsi:video:4337680%2Curn:rsi:video:4335511%2Curn:srf:video:e0b7631a-e821-4f59-937a-1e1bef707bbb%2Curn:swisstxt:video:srf:1854644%2Curn:swisstxt:video:srf:1854643%2Curn:rts:video:33e71565-d2a6-36e0-967e-840af0837219%2Curn:rsi:video:4335574%2Curn:rts:video:1967124%2Curn:srf:video:6076f7ad-1752-484a-9aaf-8df5478f2a18%2Curn:swisstxt:video:srf:1854245%2Curn:rts:video:4a30e4d3-ade0-3c40-9469-74a52d7b27c8%2Curn:rsi:video:4335583%2Curn:srf:video:85770fa8-452f-450a-9c1e-18ccf4fd83c5%2Curn:srf:video:85f19d55-7fb5-4afc-b5b8-c6eb3a3904e6%2Curn:rsi:video:4278149%2Curn:rts:video:a3c58a6b-3b2d-3942-b25b-a67a9361b400%2Curn:rts:audio:3262320%2Curn:rsi:video:4335601%2Curn:srf:video:b887a5ff-f217-4ae3-8cf0-c73696f0a86a%2Curn:rts:video:cbd35e70-bac4-3f02-a7b2-51ab3d1f61c0%2Curn:rsi:video:4338460%2Curn:rts:video:ed3bb504-37fe-3214-8585-a4fd7bbf12e6%2Curn:rts:video:0b22f024-29ef-303d-9651-b914d3c6b883%2Curn:srf:audio:dd0fa1ba-4ff6-4e1a-ab74-d7e49057d96f%2Curn:srf:video:4accdd39-52e6-40d1-ac45-647ade32218d%2Curn:srf:video:68cab0ca-dc6f-46de-ab44-e79d1d59488f%2Curn:srf:video:cb0cef09-f090-4764-8ae0-aa9ecabb890e%2Curn:srf:video:053fab16-2a4d-44d5-ad65-97395deaf8b7%2Curn:srf:video:720c4549-89cd-451a-b936-05f9c93ce20d%2Curn:srf:video:76fc21c5-636c-4a16-8ba7-858fad0c5590%2Curn:srf:video:79c7d394-9869-43eb-88b6-802d9bae6c9f%2Curn:rsi:video:4335535%2Curn:rts:video:ffd21ec3-9174-3755-ae83-bd33b9155065%2Curn:rsi:video:4326226%2Curn:rsi:video:4335607%2Curn:rsi:video:4335082%2Curn:rsi:video:4232519%2Curn:rts:video:ef6c39b2-78f3-31ec-bf16-edfd53b2e7cb%2Curn:swisstxt:video:rts:dc571143015949c289256ea8a2538774%2Curn:srf:video:ae22edd6-dcfd-4cb3-8b4c-dd60b1146fda%2Curn:swisstxt:video:rsi:1854435%2Curn:rts:video:8d7dfe86-b6e0-34f5-89f0-2d92ace6ca3e%2Curn:rsi:video:4335061,urn:rts:video:045a0ba2-e0d2-37de-bd36-89094c348fc1%2Curn:srf:video:4cc3ab24-82dc-439e-a6d7-526ded4b024b%2Curn:srf:video:a2c38fc8-f761-49d2-a172-9f07225e9181%2Curn:rts:video:8d89b012-c0b5-3f66-813f-270e9f87be19%2Curn:rsi:video:4338559%2Curn:rts:video:60662c55-1bf9-348a-bdc7-27aa972130cd%2Curn:rts:video:acbe398a-8265-3111-b354-b6af8e2a5718%2Curn:srf:video:809757a4-683e-400b-8831-41f27ce1488b%2Curn:rsi:video:4312416%2Curn:srf:video:fef06005-92a9-4493-b03c-a385c537da0c%2Curn:rts:video:54197347-2cf1-3774-a6dd-72448207916c%2Curn:srf:video:6ef4fb13-4c49-4124-aa4a-7248668ba6c8%2Curn:rsi:video:4312521%2Curn:srf:video:111b9d04-4b5f-4fe6-86b7-28ba19cbf950%2Curn:srf:video:d64a6c5d-0f51-418a-b168-46e708a3c200%2Curn:srf:video:c190cca5-2dec-4a3d-8af0-b2ea8f377d47%2Curn:srf:audio:b95f02ca-f995-40b9-8322-622a08cc531a%2Curn:srf:video:8787f548-305a-48b0-80c1-fc6545a25cba%2Curn:rsi:video:4278038%2Curn:rts:video:7344d018-5313-3295-9c98-b2c7eac245a8%2Curn:rts:video:d46a54bf-4cdd-307e-934f-53492d859e3a%2Curn:srf:video:12bc18b7-a21b-44c3-bace-336e1bdda849%2Curn:srf:audio:69e8ac16-4327-4af4-b873-fd5cd6e895a7%2Curn:srf:video:3bed5955-8d7c-416f-b8b4-97ee72befc2d%2Curn:srf:video:8977be19-4de7-44fe-99c1-94665b9f41c0%2Curn:rsi:video:4338454%2Curn:rts:video:0155d997-77bf-3662-8829-f3178b866b60%2Curn:srf:video:315b6ce4-7bee-4d0d-9d55-a87d97868eb9%2Curn:srf:video:3c2bc74a-bacd-4dac-aeaa-adc522222bdd%2Curn:srf:video:6e9e9983-28bb-4ad0-a817-ecdda9a5c0c4%2Curn:srf:video:ef7d9d6c-3df7-4eeb-93fa-9a2852520859%2Curn:srf:video:1002e8e6-db38-460a-8e06-4522e3728706%2Curn:rsi:video:4338541%2Curn:rts:video:9e33a131-6a55-3c65-beba-9cb96fc12319%2Curn:srf:video:909dcf09-2587-4e1e-b70a-b90406037c01%2Curn:srf:video:91488429-2bf8-4f2c-bd9c-b4d3afc58c57%2Curn:swisstxt:video:srf:1844990%2Curn:rts:audio:3262363%2Curn:rts:scheduled_livestream:video:fa8a0a7d-3fb5-4246-a3e2-b02307f5b5b3%2Curn:srf:video:4bcf3061-49c3-4fb5-8716-a68f3aff2a7e%2Curn:srf:video:ed15eadf-34ff-4792-b0d0-b2b2a5ef29b6%2Curn:srf:video:0ec340e9-839a-4b4e-b048-122ddcfc0858%2Curn:srf:video:0efe7d51-ce64-44d8-9006-4cce9c4cb7f9%2Curn:srf:video:4ada09b9-9614-43fb-a91f-2b730b8c6898%2Curn:swisstxt:video:rts:58a53a756dee465bacf72b1e68743953%2Curn:rts:video:8c4647e9-2abc-34d5-9634-ead8bcb7eabb%2Curn:srf:video:ca7bd02e-bba7-4b54-abe7-8ae830bd9282%2Curn:srf:video:d000da3c-cfe9-48d0-b013-d21990ad971e%2Curn:srf:video:15f4d844-64dd-4d07-8d9a-daf03fca3802%2Curn:srf:video:fc563df6-543b-4eb7-8241-f3bb733c5cb8",
+          "value": "urn:swisstxt:video:srf:1854651%2Curn:swisstxt:video:srf:1854652%2Curn:swisstxt:video:srf:1854436%2Curn:swisstxt:video:srf:1854437%2Curn:swisstxt:video:rts:1854652%2Curn:swisstxt:video:srf:1854435%2Curn:rts:video:8f8ba99d-3048-3947-9ae0-164b0802af2f%2Curn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651%2Curn:swisstxt:video:rts:1854651%2Curn:swisstxt:video:srf:1843951%2Curn:swisstxt:video:srf:1843956%2Curn:srf:video:c49c1d64-9f60-0001-1c36-43c288c01a10%2Curn:swisstxt:video:srf:1854175%2Curn:rts:video:3608506%2Curn:srf:video:65c0300c-eb52-424c-999a-9ab55873af21%2Curn:srf:video:01ad89d7-355a-44c7-9ead-f5a9cbde6f4e%2Curn:srf:video:a3ed250a-3ccc-42c3-90c7-0dd6cabdd8eb%2Curn:swisstxt:video:srf:1854434%2Curn:srf:video:d706a404-cd01-45aa-a991-45ed18d6975b%2Curn:swisstxt:video:rsi:1854651%2Curn:srf:video:c29a5230-8300-4f53-8d69-9d179dc21bc9%2Curn:srf:video:1d246234-d687-42f8-8bc3-003a8932efdc%2Curn:rsi:video:livestream_La1%2Curn:srf:video:31b72112-97d0-43d2-b79b-d57c28d5d841%2Curn:srf:video:e1e42619-9d93-4164-a700-6f930bcf28eb%2Curn:swisstxt:video:srf:1854623%2Curn:rts:video:3608517%2Curn:swisstxt:video:rsi:1854652%2Curn:srf:video:dada19cf-2efe-4cae-8139-8ca9d2a34607%2Curn:rsi:video:livestream_La2%2Curn:srf:video:e109a4b5-a22d-476a-ac84-1e601e5ba1a7%2Curn:srf:video:8375d2ed-8097-4537-a772-fc25fade7bee%2Curn:srf:video:4e04c8fa-054a-4786-a6b6-009bfec3df4a%2Curn:swisstxt:video:srf:1854229%2Curn:rts:video:3ae854be-9994-3f77-9bb3-c9f4f70120e4%2Curn:srf:video:c49c1d73-2f70-0001-138a-15e0c4ccd3d0%2Curn:srf:video:ecb198a8-4942-471c-882d-c4ac0d15b34f%2Curn:srf:video:b58292d1-fd33-449a-b84e-231d8027e73b%2Curn:rts:video:af6b0770-018d-397a-9c19-9b809c69cebb%2Curn:srf:video:6aaae33e-f314-442a-b6bd-0a5ceac2842b%2Curn:srf:video:be83bd3d-24d0-4132-bbe3-cb1dfdd1ca0a%2Curn:srf:video:3f5b44e9-6821-45a6-acd6-7317fdd0ac77%2Curn:srf:video:07486df0-f5fa-47b3-9665-3ff30c24b9b2%2Curn:srf:video:4a42d987-2627-4057-8cd7-df22c1cf5693%2Curn:rts:video:8a52a3ce-abda-35ba-aefa-c688627ce1b7%2Curn:rsi:video:4337671%2Curn:srf:audio:7c5b1cc7-2fba-348c-a36e-fe1d0b0969be%2Curn:srf:video:32b076b6-d8f3-4642-8561-029ccf69fc8a%2Curn:rsi:video:4337695%2Curn:srf:video:936de517-313c-4e88-a99d-7249528e745d,urn:srf:video:07b4c137-dd22-4080-b6fb-aac3eced5b8d%2Curn:swisstxt:video:srf:1854622%2Curn:rts:video:59dbe79b-4258-3650-a825-5133a75f6182%2Curn:rts:video:46dd6236-2fb6-3366-b36e-921e65591fd6%2Curn:swisstxt:video:rts:1854435%2Curn:srf:video:8d6251ba-e789-4337-adf3-f887e8f01599%2Curn:rts:video:13aff148-61c2-3d7b-844b-7b35845e7780%2Curn:rsi:video:4337680%2Curn:rsi:video:4335511%2Curn:srf:video:e0b7631a-e821-4f59-937a-1e1bef707bbb%2Curn:swisstxt:video:srf:1854644%2Curn:swisstxt:video:srf:1854643%2Curn:rts:video:33e71565-d2a6-36e0-967e-840af0837219%2Curn:rsi:video:4335574%2Curn:rts:video:1967124%2Curn:srf:video:6076f7ad-1752-484a-9aaf-8df5478f2a18%2Curn:swisstxt:video:srf:1854245%2Curn:rts:video:4a30e4d3-ade0-3c40-9469-74a52d7b27c8%2Curn:rsi:video:4335583%2Curn:srf:video:85770fa8-452f-450a-9c1e-18ccf4fd83c5%2Curn:srf:video:85f19d55-7fb5-4afc-b5b8-c6eb3a3904e6%2Curn:rsi:video:4278149%2Curn:rts:video:a3c58a6b-3b2d-3942-b25b-a67a9361b400%2Curn:rts:audio:3262320%2Curn:rsi:video:4335601%2Curn:srf:video:b887a5ff-f217-4ae3-8cf0-c73696f0a86a%2Curn:rts:video:cbd35e70-bac4-3f02-a7b2-51ab3d1f61c0%2Curn:rsi:video:4338460%2Curn:rts:video:ed3bb504-37fe-3214-8585-a4fd7bbf12e6%2Curn:rts:video:0b22f024-29ef-303d-9651-b914d3c6b883%2Curn:srf:audio:dd0fa1ba-4ff6-4e1a-ab74-d7e49057d96f%2Curn:srf:video:4accdd39-52e6-40d1-ac45-647ade32218d%2Curn:srf:video:68cab0ca-dc6f-46de-ab44-e79d1d59488f%2Curn:srf:video:cb0cef09-f090-4764-8ae0-aa9ecabb890e%2Curn:srf:video:053fab16-2a4d-44d5-ad65-97395deaf8b7%2Curn:srf:video:720c4549-89cd-451a-b936-05f9c93ce20d%2Curn:srf:video:76fc21c5-636c-4a16-8ba7-858fad0c5590%2Curn:srf:video:79c7d394-9869-43eb-88b6-802d9bae6c9f%2Curn:rsi:video:4335535%2Curn:rts:video:ffd21ec3-9174-3755-ae83-bd33b9155065%2Curn:rsi:video:4326226%2Curn:rsi:video:4335607%2Curn:rsi:video:4335082%2Curn:rsi:video:4232519%2Curn:rts:video:ef6c39b2-78f3-31ec-bf16-edfd53b2e7cb%2Curn:swisstxt:video:rts:dc571143015949c289256ea8a2538774%2Curn:srf:video:ae22edd6-dcfd-4cb3-8b4c-dd60b1146fda%2Curn:swisstxt:video:rsi:1854435%2Curn:rts:video:8d7dfe86-b6e0-34f5-89f0-2d92ace6ca3e%2Curn:rsi:video:4335061,urn:rts:video:045a0ba2-e0d2-37de-bd36-89094c348fc1%2Curn:srf:video:4cc3ab24-82dc-439e-a6d7-526ded4b024b%2Curn:srf:video:a2c38fc8-f761-49d2-a172-9f07225e9181%2Curn:rts:video:8d89b012-c0b5-3f66-813f-270e9f87be19%2Curn:rsi:video:4338559%2Curn:rts:video:60662c55-1bf9-348a-bdc7-27aa972130cd%2Curn:rts:video:acbe398a-8265-3111-b354-b6af8e2a5718%2Curn:srf:video:809757a4-683e-400b-8831-41f27ce1488b%2Curn:rsi:video:4312416%2Curn:srf:video:fef06005-92a9-4493-b03c-a385c537da0c%2Curn:rts:video:54197347-2cf1-3774-a6dd-72448207916c%2Curn:srf:video:6ef4fb13-4c49-4124-aa4a-7248668ba6c8%2Curn:rsi:video:4312521%2Curn:srf:video:111b9d04-4b5f-4fe6-86b7-28ba19cbf950%2Curn:srf:video:d64a6c5d-0f51-418a-b168-46e708a3c200%2Curn:srf:video:c190cca5-2dec-4a3d-8af0-b2ea8f377d47%2Curn:srf:audio:b95f02ca-f995-40b9-8322-622a08cc531a%2Curn:srf:video:8787f548-305a-48b0-80c1-fc6545a25cba%2Curn:rsi:video:4278038%2Curn:rts:video:7344d018-5313-3295-9c98-b2c7eac245a8%2Curn:rts:video:d46a54bf-4cdd-307e-934f-53492d859e3a%2Curn:srf:video:12bc18b7-a21b-44c3-bace-336e1bdda849%2Curn:srf:audio:69e8ac16-4327-4af4-b873-fd5cd6e895a7%2Curn:srf:video:3bed5955-8d7c-416f-b8b4-97ee72befc2d%2Curn:srf:video:8977be19-4de7-44fe-99c1-94665b9f41c0%2Curn:rsi:video:4338454%2Curn:rts:video:0155d997-77bf-3662-8829-f3178b866b60%2Curn:srf:video:315b6ce4-7bee-4d0d-9d55-a87d97868eb9%2Curn:srf:video:3c2bc74a-bacd-4dac-aeaa-adc522222bdd%2Curn:srf:video:6e9e9983-28bb-4ad0-a817-ecdda9a5c0c4%2Curn:srf:video:ef7d9d6c-3df7-4eeb-93fa-9a2852520859%2Curn:srf:video:1002e8e6-db38-460a-8e06-4522e3728706%2Curn:rsi:video:4338541%2Curn:rts:video:9e33a131-6a55-3c65-beba-9cb96fc12319%2Curn:srf:video:909dcf09-2587-4e1e-b70a-b90406037c01%2Curn:srf:video:91488429-2bf8-4f2c-bd9c-b4d3afc58c57%2Curn:swisstxt:video:srf:1844990%2Curn:rts:audio:3262363%2Curn:rts:scheduled_livestream:video:fa8a0a7d-3fb5-4246-a3e2-b02307f5b5b3%2Curn:srf:video:4bcf3061-49c3-4fb5-8716-a68f3aff2a7e%2Curn:srf:video:ed15eadf-34ff-4792-b0d0-b2b2a5ef29b6%2Curn:srf:video:0ec340e9-839a-4b4e-b048-122ddcfc0858%2Curn:srf:video:0efe7d51-ce64-44d8-9006-4cce9c4cb7f9%2Curn:srf:video:4ada09b9-9614-43fb-a91f-2b730b8c6898%2Curn:swisstxt:video:rts:58a53a756dee465bacf72b1e68743953%2Curn:rts:video:8c4647e9-2abc-34d5-9634-ead8bcb7eabb%2Curn:srf:video:ca7bd02e-bba7-4b54-abe7-8ae830bd9282%2Curn:srf:video:d000da3c-cfe9-48d0-b013-d21990ad971e%2Curn:srf:video:15f4d844-64dd-4d07-8d9a-daf03fca3802%2Curn:srf:video:fc563df6-543b-4eb7-8241-f3bb733c5cb8"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "fegaynyd0mz9cc"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "media_batches",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "(\n  $urns := $distinct($filter([aggregations.media.buckets.key], function($id) { $substring($id, 0, 4) = \"urn:\" }));\n  $batches := $map([0..2], function($n) { $join($urns[[($n * 50)..($n * 50 + 49)]], \"%2C\") });\n  $list := $join($filter($batches, function($b) { $length($b) > 0 }), \",\");\n  $length($list) > 0 ? $list : \"urn:none\"\n)",
+            "source": "url",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 0,\n  \"aggs\": { \"media\": { \"terms\": { \"field\": \"session.media.id\", \"size\": 150 } } },\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform} AND session.media.bu:${bu} AND session.media.type:${type} AND session.media.swisstxt:${swisstxt:raw}\" } },\n    { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } }\n  ] } }\n}",
+              "headers": [],
+              "method": "POST"
+            }
+          },
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": true,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "urn:rts:video:8f8ba99d-3048-3947-9ae0-164b0802af2f%2Curn:swisstxt:video:srf:1854651%2Curn:srf:video:94bfa748-000e-44ba-acf8-58ff30762b91%2Curn:srf:video:07b4c137-dd22-4080-b6fb-aac3eced5b8d%2Curn:srf:video:6aaae33e-f314-442a-b6bd-0a5ceac2842b%2Curn:swisstxt:video:srf:1854436%2Curn:rts:video:fc44e1ce-9d48-35e1-971d-50c753685677%2Curn:swisstxt:video:srf:1854652%2Curn:rts:video:e5049b69-3dcb-37bc-9aa4-50a320d1dcb2%2Curn:rsi:video:4293081%2Curn:srf:video:be83bd3d-24d0-4132-bbe3-cb1dfdd1ca0a%2Curn:srf:video:d79d3028-0a2a-4c02-a4db-913938531394%2Curn:swisstxt:video:srf:1854437%2Curn:srf:video:4a7f1b73-5c9e-4a32-a824-4e6701973ce1%2Curn:rts:video:3c1805e7-6692-370b-970e-6dcc0126b5c3%2Curn:rts:video:f980c463-5ea2-3a5a-9458-b5c24a8d67a7%2Curn:srf:video:76fc21c5-636c-4a16-8ba7-858fad0c5590%2Curn:swisstxt:video:srf:1854435%2Curn:swisstxt:video:srf:1854623%2Curn:srf:video:c49c1d73-2f70-0001-138a-15e0c4ccd3d0%2Curn:rts:video:4684439%2Curn:srf:video:89b62dea-69dc-45b0-9011-8c480c511a76%2Curn:srf:video:39a878c7-4c3a-4943-b8cf-1af9a9a61758%2Curn:srf:video:c49c1d64-9f60-0001-1c36-43c288c01a10%2Curn:rts:video:68c4581f-a2d8-3cdf-90fa-1c8dfc62b15d%2Curn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651%2Curn:srf:video:fc563df6-543b-4eb7-8241-f3bb733c5cb8%2Curn:rts:video:72412e7c-ef09-347d-bab7-e40df8458bcb%2Curn:srf:video:4ada09b9-9614-43fb-a91f-2b730b8c6898%2Curn:srf:video:3d028ba1-2f72-4088-b44f-3b0390094f88%2Curn:srf:video:cb0cef09-f090-4764-8ae0-aa9ecabb890e%2Curn:srf:video:bc4a951a-77b6-492b-9687-ed251b2e31d1%2Curn:rts:video:5621174%2Curn:rts:video:8a52a3ce-abda-35ba-aefa-c688627ce1b7%2Curn:srf:video:6211aa3d-a558-4e22-ae6c-fdb645d4c614%2Curn:rts:video:1fdda81e-501f-3c7f-a098-5e28bcb755e7%2Curn:srf:video:a3ed250a-3ccc-42c3-90c7-0dd6cabdd8eb%2Curn:swisstxt:video:srf:1854175%2Curn:rsi:video:4338460%2Curn:srf:video:9839e1e7-1c4d-428e-8d73-70acf3855bc3%2Curn:swisstxt:video:srf:1843956%2Curn:srf:video:87409e89-3759-4f93-8a03-56ff2ce4e24d%2Curn:rsi:video:4278149%2Curn:srf:video:3f5b44e9-6821-45a6-acd6-7317fdd0ac77%2Curn:srf:video:3f7e013a-9806-4c5d-9cce-be57f5b857ed%2Curn:srf:video:01ad89d7-355a-44c7-9ead-f5a9cbde6f4e%2Curn:rtr:video:baa5afe2-eb04-4661-b310-f58e8bee0325%2Curn:rts:video:59dbe79b-4258-3650-a825-5133a75f6182%2Curn:rsi:video:4122538%2Curn:srf:video:31b72112-97d0-43d2-b79b-d57c28d5d841",
+          "value": "urn:rts:video:8f8ba99d-3048-3947-9ae0-164b0802af2f%2Curn:swisstxt:video:srf:1854651%2Curn:srf:video:94bfa748-000e-44ba-acf8-58ff30762b91%2Curn:srf:video:07b4c137-dd22-4080-b6fb-aac3eced5b8d%2Curn:srf:video:6aaae33e-f314-442a-b6bd-0a5ceac2842b%2Curn:swisstxt:video:srf:1854436%2Curn:rts:video:fc44e1ce-9d48-35e1-971d-50c753685677%2Curn:swisstxt:video:srf:1854652%2Curn:rts:video:e5049b69-3dcb-37bc-9aa4-50a320d1dcb2%2Curn:rsi:video:4293081%2Curn:srf:video:be83bd3d-24d0-4132-bbe3-cb1dfdd1ca0a%2Curn:srf:video:d79d3028-0a2a-4c02-a4db-913938531394%2Curn:swisstxt:video:srf:1854437%2Curn:srf:video:4a7f1b73-5c9e-4a32-a824-4e6701973ce1%2Curn:rts:video:3c1805e7-6692-370b-970e-6dcc0126b5c3%2Curn:rts:video:f980c463-5ea2-3a5a-9458-b5c24a8d67a7%2Curn:srf:video:76fc21c5-636c-4a16-8ba7-858fad0c5590%2Curn:swisstxt:video:srf:1854435%2Curn:swisstxt:video:srf:1854623%2Curn:srf:video:c49c1d73-2f70-0001-138a-15e0c4ccd3d0%2Curn:rts:video:4684439%2Curn:srf:video:89b62dea-69dc-45b0-9011-8c480c511a76%2Curn:srf:video:39a878c7-4c3a-4943-b8cf-1af9a9a61758%2Curn:srf:video:c49c1d64-9f60-0001-1c36-43c288c01a10%2Curn:rts:video:68c4581f-a2d8-3cdf-90fa-1c8dfc62b15d%2Curn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651%2Curn:srf:video:fc563df6-543b-4eb7-8241-f3bb733c5cb8%2Curn:rts:video:72412e7c-ef09-347d-bab7-e40df8458bcb%2Curn:srf:video:4ada09b9-9614-43fb-a91f-2b730b8c6898%2Curn:srf:video:3d028ba1-2f72-4088-b44f-3b0390094f88%2Curn:srf:video:cb0cef09-f090-4764-8ae0-aa9ecabb890e%2Curn:srf:video:bc4a951a-77b6-492b-9687-ed251b2e31d1%2Curn:rts:video:5621174%2Curn:rts:video:8a52a3ce-abda-35ba-aefa-c688627ce1b7%2Curn:srf:video:6211aa3d-a558-4e22-ae6c-fdb645d4c614%2Curn:rts:video:1fdda81e-501f-3c7f-a098-5e28bcb755e7%2Curn:srf:video:a3ed250a-3ccc-42c3-90c7-0dd6cabdd8eb%2Curn:swisstxt:video:srf:1854175%2Curn:rsi:video:4338460%2Curn:srf:video:9839e1e7-1c4d-428e-8d73-70acf3855bc3%2Curn:swisstxt:video:srf:1843956%2Curn:srf:video:87409e89-3759-4f93-8a03-56ff2ce4e24d%2Curn:rsi:video:4278149%2Curn:srf:video:3f5b44e9-6821-45a6-acd6-7317fdd0ac77%2Curn:srf:video:3f7e013a-9806-4c5d-9cce-be57f5b857ed%2Curn:srf:video:01ad89d7-355a-44c7-9ead-f5a9cbde6f4e%2Curn:rtr:video:baa5afe2-eb04-4661-b310-f58e8bee0325%2Curn:rts:video:59dbe79b-4258-3650-a825-5133a75f6182%2Curn:rsi:video:4122538%2Curn:srf:video:31b72112-97d0-43d2-b79b-d57c28d5d841"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "fegaynyd0mz9cc"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "latest_batches",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "(\n  $urns := $distinct($filter([hits.hits._source.session.media.id], function($id) { $substring($id, 0, 4) = \"urn:\" }));\n  $batches := $map([0..1], function($n) { $join($urns[[($n * 50)..($n * 50 + 49)]], \"%2C\") });\n  $list := $join($filter($batches, function($b) { $length($b) > 0 }), \",\");\n  $length($list) > 0 ? $list : \"urn:none\"\n)",
+            "source": "url",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 100,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"_source\": [\"@timestamp\", \"session_id\", \"user_ip\", \"session.media.id\", \"session.device.id\", \"session.player.platform\", \"session.player.version\", \"data.block_reason\", \"data.message\", \"data.vpn\"],\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"query_string\": { \"query\": \"session.player.platform:${platform} AND session.media.bu:${bu} AND session.media.type:${type} AND session.media.swisstxt:${swisstxt:raw}\" } },\n    { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": true } } ] } }\n  ] } }\n}",
+              "headers": [],
+              "method": "POST"
+            }
+          },
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": true,
+        "sort": 0,
+        "type": "query"
       }
     ]
   },
@@ -1637,5 +3757,5 @@
   "timezone": "Europe/Zurich",
   "title": "Block Reason Report",
   "uid": "cec4zkjaqmdj4e",
-  "version": 34
+  "version": 36
 }

@@ -23,8 +23,8 @@
   "panels": [
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "fef4oi750u39cd"
       },
       "fieldConfig": {
         "defaults": {
@@ -209,8 +209,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "fef4oi750u39cd"
       },
       "fieldConfig": {
         "defaults": {

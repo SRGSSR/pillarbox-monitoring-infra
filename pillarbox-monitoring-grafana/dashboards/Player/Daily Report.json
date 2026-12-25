@@ -85,8 +85,8 @@
         }
       },
       "gridPos": {
-        "h": 9,
-        "w": 5,
+        "h": 5,
+        "w": 6,
         "x": 0,
         "y": 0
       },
@@ -119,7 +119,7 @@
         "sparkline": false,
         "textMode": "value"
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "playing",
@@ -262,8 +262,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "fieldConfig": {
         "defaults": {
@@ -391,9 +391,9 @@
         ]
       },
       "gridPos": {
-        "h": 9,
-        "w": 19,
-        "x": 5,
+        "h": 10,
+        "w": 18,
+        "x": 6,
         "y": 0
       },
       "id": 2,
@@ -408,7 +408,7 @@
           "enableFacetedFilter": false,
           "overflow": "ellipsis",
           "placement": "right",
-          "showLegend": true
+          "showLegend": false
         },
         "tooltip": {
           "hideZeros": false,
@@ -416,7 +416,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "datasource": {
@@ -493,8 +493,117 @@
     },
     {
       "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
-        "uid": "cepet3yzpalfke"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
+      },
+      "description": "The total number of sessions for the selected period.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 6,
+        "x": 0,
+        "y": 5
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "sum"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "alias": "Sessions",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "grafana-opensearch-datasource",
+            "uid": "deoqp3q289nnkd"
+          },
+          "format": "table",
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "event_name:START\nAND session.media.bu:${bu}\nAND session.media.type:${type}\nAND session.media.swisstxt:${swisstxt:raw}\nAND session.player.platform:${platform}",
+          "queryType": "lucene",
+          "refId": "A",
+          "timeField": "@timestamp"
+        },
+        {
+          "alias": "Errors",
+          "bucketAggs": [
+            {
+              "field": "@timestamp",
+              "id": "2",
+              "settings": {
+                "interval": "$interval"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "grafana-opensearch-datasource",
+            "uid": "deoqp3q289nnkd"
+          },
+          "format": "table",
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "event_name:ERROR\nAND NOT data.error_type:(DRM_NOT_SUPPORTED OR CONNECTION_ERROR)\nAND data.business_error:false\nAND session.media.bu:${bu}\nAND session.media.type:${type}\nAND session.media.swisstxt:${swisstxt:raw}\nAND session.player.platform:${platform}",
+          "queryType": "lucene",
+          "refId": "B",
+          "timeField": "@timestamp"
+        }
+      ],
+      "title": "Total number of sessions",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "mixed",
+        "uid": "-- Mixed --"
       },
       "fieldConfig": {
         "defaults": {
@@ -709,28 +818,117 @@
                 "value": "ms"
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "title"
+            },
+            "properties": [
+              {
+                "id": "custom.filterable",
+                "value": true
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "color": "orange",
+                        "index": 0,
+                        "text": "Metadata unavailable"
+                      }
+                    },
+                    "type": "special"
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "text",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "thumbnail"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "image"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 85
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "index": 0,
+                        "text": "https://placehold.co/960x540/EEE/31343C?font=open-sans&text=[!]"
+                      }
+                    },
+                    "type": "special"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Title",
+              "scope": "series"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 313
+              }
+            ]
           }
         ]
       },
       "gridPos": {
-        "h": 11,
-        "w": 18,
+        "h": 12,
+        "w": 24,
         "x": 0,
-        "y": 9
+        "y": 10
       },
       "id": 8,
       "options": {
         "cellHeight": "sm",
         "enablePagination": true,
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [
           {
             "desc": true,
             "displayName": "Sessions"
           }
-        ]
+        ],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [
@@ -781,25 +979,117 @@
           "url_options": {
             "body_content_type": "application/json",
             "body_type": "raw",
-            "data": "{\n  \"size\": 0,\n  \"query\": {\n    \"bool\": {\n      \"filter\": [\n        {\n          \"range\": {\n            \"@timestamp\": {\n              \"gte\": \"${__from}\",\n              \"lte\": \"${__to}\"\n            }\n          }\n        },\n        { \"wildcard\": { \"session.player.platform\": \"${platform}\" } },\n        { \"wildcard\": { \"session.media.bu\": \"${bu}\" } },\n        { \"wildcard\": { \"session.media.type\": \"${type}\" } },\n        {\n          \"query_string\": {\n            \"query\": \"session.media.swisstxt:${swisstxt:raw}\"\n          }\n        },\n        { \"terms\": { \"event_name\": [\"ERROR\", \"START\"] } }\n      ]\n    }\n  },\n  \"aggs\": {\n    \"by_media_id\": {\n      \"terms\": {\n        \"field\": \"session.media.id\",\n        \"size\": 500,\n        \"order\": { \"errors\": \"desc\" }\n      },\n      \"aggs\": {\n        \"errors\": {\n          \"filter\": {\n            \"bool\": {\n              \"filter\": [\n                { \"term\": { \"event_name\": \"ERROR\" } },\n                { \"term\": { \"data.business_error\": false } }\n              ],\n              \"must_not\": [\n                { \"terms\": { \"data.error_type\": [\"DRM_NOT_SUPPORTED\", \"CONNECTION_ERROR\"] } }\n              ]\n            }\n          }\n        },\n        \"starts\": {\n          \"filter\": {\n            \"bool\": {\n              \"must\": [\n                { \"term\": { \"event_name\": \"START\" } }\n              ]\n            }\n          }\n        },\n        \"error_rate\": {\n          \"bucket_script\": {\n            \"buckets_path\": {\n              \"err\": \"errors>_count\",\n              \"sess\": \"starts>_count\"\n            },\n            \"script\": \"params.sess > 0 ? params.err / params.sess : 0\"\n          }\n        },\n        \"p50_load_time\": {\n          \"filter\": {\n            \"term\": { \"event_name\": \"START\" }\n          },\n          \"aggs\": {\n            \"percentile\": {\n              \"percentiles\": {\n                \"field\": \"session.qoe_timings.total\",\n                \"percents\": [50]\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}",
+            "data": "{\n  \"size\": 0,\n  \"query\": {\n    \"bool\": {\n      \"filter\": [\n        {\n          \"range\": {\n            \"@timestamp\": {\n              \"gte\": \"${__from}\",\n              \"lte\": \"${__to}\"\n            }\n          }\n        },\n        { \"wildcard\": { \"session.player.platform\": \"${platform}\" } },\n        { \"wildcard\": { \"session.media.bu\": \"${bu}\" } },\n        { \"wildcard\": { \"session.media.type\": \"${type}\" } },\n        {\n          \"query_string\": {\n            \"query\": \"session.media.swisstxt:${swisstxt:raw}\"\n          }\n        },\n        { \"terms\": { \"event_name\": [\"ERROR\", \"START\"] } },\n        { \"terms\": { \"session.media.id\": ${media_ids:json} } }\n      ]\n    }\n  },\n  \"aggs\": {\n    \"by_media_id\": {\n      \"terms\": {\n        \"field\": \"session.media.id\",\n        \"size\": 500,\n        \"order\": { \"errors\": \"desc\" }\n      },\n      \"aggs\": {\n        \"errors\": {\n          \"filter\": {\n            \"bool\": {\n              \"filter\": [\n                { \"term\": { \"event_name\": \"ERROR\" } },\n                { \"term\": { \"data.business_error\": false } }\n              ],\n              \"must_not\": [\n                { \"terms\": { \"data.error_type\": [\"DRM_NOT_SUPPORTED\", \"CONNECTION_ERROR\"] } }\n              ]\n            }\n          }\n        },\n        \"starts\": {\n          \"filter\": {\n            \"bool\": {\n              \"must\": [\n                { \"term\": { \"event_name\": \"START\" } }\n              ]\n            }\n          }\n        },\n        \"error_rate\": {\n          \"bucket_script\": {\n            \"buckets_path\": {\n              \"err\": \"errors>_count\",\n              \"sess\": \"starts>_count\"\n            },\n            \"script\": \"params.sess > 0 ? params.err / params.sess : 0\"\n          }\n        },\n        \"p50_load_time\": {\n          \"filter\": {\n            \"term\": { \"event_name\": \"START\" }\n          },\n          \"aggs\": {\n            \"percentile\": {\n              \"percentiles\": {\n                \"field\": \"session.qoe_timings.total\",\n                \"percents\": [50]\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}",
             "method": "POST"
+          }
+        },
+        {
+          "columns": [
+            {
+              "selector": "urn",
+              "text": "media_id",
+              "type": "string"
+            },
+            {
+              "selector": "title",
+              "text": "title",
+              "type": "string"
+            },
+            {
+              "selector": "imageUrl",
+              "text": "thumbnail",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cef4oofzuaayof"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "pagination_max_pages": 5,
+          "pagination_mode": "list",
+          "pagination_param_list_field_name": "urns",
+          "pagination_param_list_field_type": "replace",
+          "pagination_param_list_value": "${media_batches_1}",
+          "parser": "backend",
+          "refId": "metadata1",
+          "root_selector": "mediaList",
+          "source": "url",
+          "type": "json",
+          "url": "/integrationlayer/2.0/mediaList/byUrns?urns=${__pagination.urns}",
+          "url_options": {
+            "body_content_type": "text/plain",
+            "body_type": "raw",
+            "data": "",
+            "method": "GET"
+          }
+        },
+        {
+          "columns": [
+            {
+              "selector": "urn",
+              "text": "media_id",
+              "type": "string"
+            },
+            {
+              "selector": "title",
+              "text": "title",
+              "type": "string"
+            },
+            {
+              "selector": "imageUrl",
+              "text": "thumbnail",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cef4oofzuaayof"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "pagination_max_pages": 5,
+          "pagination_mode": "list",
+          "pagination_param_list_field_name": "urns",
+          "pagination_param_list_field_type": "replace",
+          "pagination_param_list_value": "${media_batches_2}",
+          "parser": "backend",
+          "refId": "metadata2",
+          "root_selector": "mediaList",
+          "source": "url",
+          "type": "json",
+          "url": "/integrationlayer/2.0/mediaList/byUrns?urns=${__pagination.urns}",
+          "url_options": {
+            "body_content_type": "text/plain",
+            "body_type": "raw",
+            "data": "",
+            "method": "GET"
           }
         }
       ],
       "title": "Most conflicting media",
       "transformations": [
         {
+          "id": "merge",
+          "options": {}
+        },
+        {
           "id": "organize",
           "options": {
             "excludeByName": {},
             "includeByName": {},
             "indexByName": {
-              "demo": 1,
-              "error_rate": 5,
-              "errors": 2,
-              "media_id": 0,
-              "p50": 4,
-              "sessions": 3
+              "demo": 3,
+              "error_rate": 7,
+              "errors": 4,
+              "media_id": 2,
+              "p50": 6,
+              "sessions": 5,
+              "thumbnail": 0,
+              "title": 1
             },
             "renameByName": {
               "demo": "Demo",
@@ -807,121 +1097,14 @@
               "errors": "Errors",
               "media_id": "Media",
               "p50": "Load Time",
-              "sessions": "Sessions"
+              "sessions": "Sessions",
+              "thumbnail": " ",
+              "title": "Title"
             }
           }
         }
       ],
       "type": "table"
-    },
-    {
-      "datasource": {
-        "type": "grafana-opensearch-datasource",
-        "uid": "deoqp3q289nnkd"
-      },
-      "description": "The total number of sessions for the selected period.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": 0
-              }
-            ]
-          },
-          "unit": "short"
-        }
-      },
-      "gridPos": {
-        "h": 11,
-        "w": 6,
-        "x": 18,
-        "y": 9
-      },
-      "id": 5,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "horizontal",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "sum"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "13.2.2",
-      "targets": [
-        {
-          "alias": "Sessions",
-          "bucketAggs": [
-            {
-              "field": "@timestamp",
-              "id": "2",
-              "settings": {
-                "interval": "$interval"
-              },
-              "type": "date_histogram"
-            }
-          ],
-          "datasource": {
-            "type": "grafana-opensearch-datasource",
-            "uid": "deoqp3q289nnkd"
-          },
-          "format": "table",
-          "metrics": [
-            {
-              "id": "1",
-              "type": "count"
-            }
-          ],
-          "query": "event_name:START\nAND session.media.bu:${bu}\nAND session.media.type:${type}\nAND session.media.swisstxt:${swisstxt:raw}\nAND session.player.platform:${platform}",
-          "queryType": "lucene",
-          "refId": "A",
-          "timeField": "@timestamp"
-        },
-        {
-          "alias": "Errors",
-          "bucketAggs": [
-            {
-              "field": "@timestamp",
-              "id": "2",
-              "settings": {
-                "interval": "$interval"
-              },
-              "type": "date_histogram"
-            }
-          ],
-          "datasource": {
-            "type": "grafana-opensearch-datasource",
-            "uid": "deoqp3q289nnkd"
-          },
-          "format": "table",
-          "metrics": [
-            {
-              "id": "1",
-              "type": "count"
-            }
-          ],
-          "query": "event_name:ERROR\nAND NOT data.error_type:(DRM_NOT_SUPPORTED OR CONNECTION_ERROR)\nAND data.business_error:false\nAND session.media.bu:${bu}\nAND session.media.type:${type}\nAND session.media.swisstxt:${swisstxt:raw}\nAND session.player.platform:${platform}",
-          "queryType": "lucene",
-          "refId": "B",
-          "timeField": "@timestamp"
-        }
-      ],
-      "title": "Total number of sessions",
-      "type": "stat"
     },
     {
       "datasource": {
@@ -1065,21 +1248,23 @@
         "h": 12,
         "w": 8,
         "x": 0,
-        "y": 20
+        "y": 22
       },
       "id": 10,
       "options": {
         "cellHeight": "sm",
         "enablePagination": true,
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [
           {
             "desc": true,
             "displayName": "Errors"
           }
-        ]
+        ],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [
@@ -1300,21 +1485,23 @@
         "h": 12,
         "w": 8,
         "x": 8,
-        "y": 20
+        "y": 22
       },
       "id": 7,
       "options": {
         "cellHeight": "sm",
         "enablePagination": true,
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [
           {
             "desc": true,
             "displayName": "Errors"
           }
-        ]
+        ],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [
@@ -1536,21 +1723,23 @@
         "h": 12,
         "w": 8,
         "x": 16,
-        "y": 20
+        "y": 22
       },
       "id": 12,
       "options": {
         "cellHeight": "sm",
         "enablePagination": true,
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [
           {
             "desc": true,
             "displayName": "Errors"
           }
-        ]
+        ],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "columns": [
@@ -1777,7 +1966,7 @@
         "h": 8,
         "w": 11,
         "x": 0,
-        "y": 32
+        "y": 34
       },
       "id": 9,
       "options": {
@@ -1806,7 +1995,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "",
@@ -1845,8 +2034,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "fieldConfig": {
         "defaults": {
@@ -2030,7 +2219,7 @@
         "h": 8,
         "w": 13,
         "x": 11,
-        "y": 32
+        "y": 34
       },
       "id": 11,
       "options": {
@@ -2054,7 +2243,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "alias": "error",
@@ -2304,6 +2493,140 @@
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "cepet3yzpalfke"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": true,
+        "multi": false,
+        "name": "media_ids",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "aggregations.top_ids.buckets.key",
+            "source": "url",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 0,\n  \"query\": {\n    \"bool\": {\n      \"filter\": [\n        {\n          \"range\": {\n            \"@timestamp\": {\n              \"gte\": \"${__from}\",\n              \"lte\": \"${__to}\"\n            }\n          }\n        },\n        {\n          \"wildcard\": {\n            \"session.player.platform\": \"${platform}\"\n          }\n        },\n        {\n          \"wildcard\": {\n            \"session.media.bu\": \"${bu}\"\n          }\n        },\n        {\n          \"wildcard\": {\n            \"session.media.type\": \"${type}\"\n          }\n        },\n        {\n          \"query_string\": {\n            \"query\": \"session.media.swisstxt:${swisstxt:raw}\"\n          }\n        },\n        {\n          \"terms\": {\n            \"event_name\": [\n              \"ERROR\",\n              \"START\"\n            ]\n          }\n        }\n      ]\n    }\n  },\n  \"aggs\": {\n    \"top_ids\": {\n      \"terms\": {\n        \"field\": \"session.media.id\",\n        \"size\": 500,\n        \"order\": {\n          \"errors\": \"desc\"\n        }\n      },\n      \"aggs\": {\n        \"errors\": {\n          \"filter\": {\n            \"bool\": {\n              \"filter\": [\n                {\n                  \"term\": {\n                    \"event_name\": \"ERROR\"\n                  }\n                },\n                {\n                  \"term\": {\n                    \"data.business_error\": false\n                  }\n                }\n              ],\n              \"must_not\": [\n                {\n                  \"terms\": {\n                    \"data.error_type\": [\n                      \"DRM_NOT_SUPPORTED\",\n                      \"CONNECTION_ERROR\"\n                    ]\n                  }\n                }\n              ]\n            }\n          }\n        }\n      }\n    }\n  }\n}",
+              "headers": [],
+              "method": "POST"
+            }
+          },
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": true,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "urn:swisstxt:video:srf:1854435%2Curn:swisstxt:video:srf:1854434%2Curn:srf:video:c49c1d64-9f60-0001-1c36-43c288c01a10%2Curn:swisstxt:video:rts:71970cda7ebc4ebc878300fe58206cd5%2Curn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651%2Curn:rts:video:3608517%2Curn:swisstxt:video:rts:1c0ac8118d5d4f5faff943b5702309ce%2Curn:rts:video:3608506%2Curn:srf:video:8d6251ba-e789-4337-adf3-f887e8f01599%2Curn:srf:audio:dd0fa1ba-4ff6-4e1a-ab74-d7e49057d96f%2Curn:srf:video:dc218f57-a7fb-4bb9-aae2-fa8806e71fc8%2Curn:swisstxt:video:rts:1854434%2Curn:swisstxt:video:rts:1854435%2Curn:swisstxt:video:srf:1854245%2Curn:rts:audio:3262320%2Curn:srf:video:c49c1d73-2f70-0001-138a-15e0c4ccd3d0%2Curn:srf:video:e51b23f0-dc54-45b5-a802-beddbc5887d1%2Curn:rsi:video:4263350%2Curn:rts:audio:3262363%2Curn:srf:video:389a2a97-de0a-4436-afe9-cf1224b20787%2Curn:srf:video:7cfc8b44-f87b-488f-8692-5875c76bbcc8%2Curn:swisstxt:video:srf:1854604%2Curn:rts:video:600fedde-0e99-33f7-8fd3-7c9950cb327d%2Curn:rsi:audio:4305638%2Curn:rsi:video:livestream_La1%2Curn:rts:video:4c72dea1-ce90-3adb-b275-30d0400c3155%2Curn:srf:video:3bed5955-8d7c-416f-b8b4-97ee72befc2d%2Curn:rts:audio:e55a8433-94f0-32b9-a4ed-e9feb2ea8856%2Curn:rsi:video:livestream_La2%2Curn:rts:video:599d99c1-69a5-3bcf-b162-3dcbe42b69cd%2Curn:srf:video:9654723a-f96a-48c5-ad7f-1a270a9ba277%2Curn:srf:audio:69e8ac16-4327-4af4-b873-fd5cd6e895a7%2Curn:rts:video:0155d997-77bf-3662-8829-f3178b866b60%2Curn:rsi:video:4299064%2Curn:srf:audio:b95f02ca-f995-40b9-8322-622a08cc531a%2Curn:swisstxt:video:srf:1854244%2Curn:rts:video:653493b7-b403-35fa-8964-8fb824a463fe%2Curn:srf:video:ef477c23-439d-40da-b25a-88e0f3d8f0f1%2Curn:rts:video:68906869-3dd6-36ac-9683-27fc9041957e%2Curn:rts:video:ce63a47f-10c8-336a-8582-19593894e8fb%2Curn:srf:video:e0b7631a-e821-4f59-937a-1e1bef707bbb%2Curn:srf:video:9ad02b2a-f806-40e2-9630-09631381e1ab%2Curn:srf:audio:ee1fb348-2b6a-4958-9aac-ec6c87e190da%2Curn:srf:video:69405056-9fbe-4c40-a90c-8fbcf7bb5813%2Curn:rts:video:eaf83f1a-630e-3322-b531-f1343c73501a%2Curn:srf:video:0355799a-ba69-4e0d-8496-dbbfb7107786%2Curn:srf:video:c6259882-2401-4f46-b5ce-810c9fca0246%2Curn:rts:video:a166923b-5289-33f5-a360-7af1ce453c0d%2Curn:rts:audio:eb2ef8fa-f663-3a07-8c35-043421ca9f90%2Curn:srf:video:90feed37-3607-4275-92ab-c66ffaaa8523,urn:rts:video:07ebb23f-2524-3f41-bcf3-00862ee43e63%2Curn:srf:video:07b4c137-dd22-4080-b6fb-aac3eced5b8d%2Curn:rts:video:8841634%2Curn:srf:video:31bb9a2c-f574-402a-8c89-da86bcb8db06%2Curn:rsi:audio:livestream_ReteUno%2Curn:rio:video:4606631:main%2Curn:srf:video:32b076b6-d8f3-4642-8561-029ccf69fc8a%2Curn:swisstxt:video:rsi:1854434%2Curn:srf:video:fc563df6-543b-4eb7-8241-f3bb733c5cb8%2Curn:swisstxt:video:srf:1844990%2Curn:srf:video:e109a4b5-a22d-476a-ac84-1e601e5ba1a7%2Curn:rtr:audio:e3091bcb-1d33-3013-a55b-8e5d7b75402c%2Curn:srf:video:9eadf82c-af30-42a6-91ed-c03dcaaaff87%2Curn:swisstxt:video:srf:1855383%2Curn:srf:video:d78a9b3e-fc25-4bb6-97f7-3f7fdadec343%2Curn:rts:video:d28fe4f7-cd78-3ea3-8aad-ae5cc5613d92%2Curn:rts:audio:95b535fc-f3e8-3d6b-9683-8e632eb8c44e%2Curn:srf:video:38bb0beb-dda6-4d35-87d8-4f45c70eb879%2Curn:srf:video:0186685c-80f8-47f6-b24a-a6c0468525ff%2Curn:srf:video:a2021872-61c3-40fa-9d94-1c3ca2552395%2Curn:rsi:video:4335583%2Curn:rts:video:6fda9d63-e922-33b3-b0d4-0e9bbe49f707%2Curn:srf:video:8977be19-4de7-44fe-99c1-94665b9f41c0%2Curn:rts:video:af6b0770-018d-397a-9c19-9b809c69cebb%2Curn:srf:video:07486df0-f5fa-47b3-9665-3ff30c24b9b2%2Curn:srf:video:6e9e9983-28bb-4ad0-a817-ecdda9a5c0c4%2Curn:srf:video:972b2dbd-3958-43b7-8c15-e92f56c8d734%2Curn:swisstxt:video:rsi:1854435%2Curn:rsi:video:3335588%2Curn:rts:video:4097b8a5-128b-3ae9-afed-1cae771cfae8%2Curn:srf:video:6c4b3f1a-1126-4297-816d-69fd4d7babd3%2Curn:srf:video:c0216e92-e8d4-4eb2-89c2-0d9e7728710e%2Curn:rts:audio:1f8a4bb9-b2a6-39ba-a7c2-be525fdad987%2Curn:rts:audio:3262364%2Curn:rts:video:1967124%2Curn:rts:video:9450217%2Curn:srf:audio:a9c5c070-8899-46c7-ac27-f04f1be902fd%2Curn:srf:audio:c8537421-c9c5-4461-9c9c-c15816458b46%2Curn:srf:video:5b90d1fb-477b-4d98-86a6-82921a4bb0ea%2Curn:swisstxt:video:srf:1854651%2Curn:rts:audio:e09360cb-54af-35c1-8425-5fe572e3b4a9%2Curn:rts:video:407bc869-3c34-3ea0-b4a2-66b39752334a%2Curn:rts:video:5de880c4-5fbb-3049-8970-a0e4748a1ae7%2Curn:rts:video:9d944605-d079-3ecb-9f76-3c844def88df%2Curn:srf:ssatr:audio:rsc-de%2Curn:rsi:audio:livestream_ReteTre%2Curn:rsi:video:4299028%2Curn:rsi:video:4319164%2Curn:rts:audio:c44f0bde-4418-3b22-9763-5a1577e92d39%2Curn:rts:video:2e363a26-6329-33c7-a60b-d03d8e3c7e9d,urn:rts:video:3f3fddce-e444-3313-80db-507330d3c213%2Curn:rts:video:7a90a3ad-f3d7-3c54-af35-77e171e983ce%2Curn:rts:video:91af3361-9089-3394-bf02-37ca10325ed7%2Curn:rts:video:f56af4ee-0d63-3267-b113-9af5546c4b68%2Curn:srf:video:15056248-dd22-46f3-8617-7d0a8657e24f%2Curn:srf:video:d2a351b9-821d-4d72-bde1-32a84e748772%2Curn:swisstxt:video:srf:1855382%2Curn:rsi:video:4274882%2Curn:rsi:video:4331701%2Curn:rts:audio:5a3ae6a5-d6b2-3846-9d08-832f47218422%2Curn:rts:video:00d40a28-8dfa-3823-9179-984a08a346eb%2Curn:rts:video:5247383%2Curn:rts:video:6ccb26a0-565d-389f-bb14-34d982a2fa82%2Curn:rts:video:bdd75f95-edbb-36ac-8ffa-0898ab87fcac%2Curn:srf:video:8375d2ed-8097-4537-a772-fc25fade7bee%2Curn:srf:video:c7fdbf36-6bf0-46d2-b8b8-c9ff376b942a%2Curn:swisstxt:video:rts:1854245%2Curn:rsi:video:4335574%2Curn:rts:audio:6183bd90-a4d4-3a38-9e7f-08e24365cae2%2Curn:rts:video:fe11b4f9-8957-3675-a7ef-b69462db119e%2Curn:srf:ssatr:audio:rsp%2Curn:srf:video:02996572-e1bc-4463-93d6-c97dd96ac4ae%2Curn:srf:video:2a75dd80-9c74-467c-9aee-313f2554d586%2Curn:srf:video:b1946947-7d8c-4ef7-be29-54a59b0f1eca%2Curn:rsi:video:2491570%2Curn:rts:ssatr:audio:rsj%2Curn:rts:video:539307aa-d586-390f-aaf9-22ebf8fc94cd%2Curn:rts:video:ec782a74-c575-3ca6-aaf2-cffa0a54836d%2Curn:srf:audio:90e8c0a5-1211-36a3-95f5-9a38581d21c1%2Curn:srf:ssatr:audio:rsj%2Curn:srf:video:5e081566-47b6-4e42-bd63-0a62b1d7b020%2Curn:srf:video:973440d3-60a5-4ddf-ae83-2c77815a32a1%2Curn:srf:video:ca7bd02e-bba7-4b54-abe7-8ae830bd9282%2Curn:srf:video:d706a404-cd01-45aa-a991-45ed18d6975b%2Curn:swisstxt:video:srf:1854174%2Curn:swisstxt:video:srf:1854605%2Curn:rsi:video:4299070%2Curn:rsi:video:4299124%2Curn:rts:audio:3262362%2Curn:rts:audio:b136e8d9-24a9-3124-a2c7-c9fcff0c92bb%2Curn:rts:audio:dad31191-cd82-3bb3-bb95-8f23c323fdca%2Curn:rts:audio:f24685da-53ca-3e1b-9bc6-4d3b5091197a%2Curn:rts:audio:fcc9213c-0a5e-390f-9198-964089b0833a%2Curn:rts:video:13aff148-61c2-3d7b-844b-7b35845e7780%2Curn:srf:audio:e94dba6a-0250-48ef-a95d-ecd13048fcd3%2Curn:srf:scheduled_livestream:video:88ab8e86-54bd-4089-b7b0-b3f610cc8ac2%2Curn:srf:video:326152d5-8a43-4a8a-983f-47f8881b704f%2Curn:srf:video:7e91bfa5-cd75-40ff-8299-e576c50b3503%2Curn:srf:video:94bfa748-000e-44ba-acf8-58ff30762b91%2Curn:srf:video:d23c336b-8d3e-4c58-b014-03a5e00769b2,urn:swisstxt:video:srf:1858658%2Curn:rsi:audio:4335715%2Curn:rsi:ssatr:audio:rsc-it%2Curn:rsi:video:2925459%2Curn:rts:audio:a6a1ee05-1ea8-3aa8-9fcf-c01581185cb4%2Curn:rts:ssatr:audio:rsc-fr%2Curn:rts:video:8c86228b-5880-34dd-93c0-613ade00ef7d%2Curn:rts:video:a1f024bc-bbda-3475-91b1-009d6243cc96%2Curn:rts:video:c1c89dd3-5671-314d-8840-646f2bf1b9d3%2Curn:rts:video:c7d668d3-397d-3de6-87bd-40e53f20168a%2Curn:rts:video:f762840c-fd00-3d21-b964-3f64a8bd7b0d%2Curn:srf:video:885596d9-511e-4e59-af1f-4834263108a5%2Curn:srf:video:98be24bd-59ae-4132-82e9-7974aba927f7%2Curn:srf:video:cba66bd8-ae9b-4159-87b9-c91c5f44dbae%2Curn:srf:video:e1e42619-9d93-4164-a700-6f930bcf28eb%2Curn:swisstxt:video:srf:1828122%2Curn:rtr:video:1a60d892-aea6-4f77-abb1-ba0bc2db812b%2Curn:rts:video:ab829581-9a56-35d6-9db6-cb89432affc6%2Curn:rts:video:d57beb1e-58a4-3a75-b3f7-b04e119274cd%2Curn:rts:video:f04ec258-18ef-39f2-b923-11526c0ef1c1%2Curn:srf:audio:5e266ba0-f769-4d6d-bd41-e01f188dd106%2Curn:srf:audio:73a9be8f-6300-372e-8d37-4d336c535b6b%2Curn:srf:video:342be5a1-27ec-423c-9e22-13b08c391bbe%2Curn:srf:video:a3ed250a-3ccc-42c3-90c7-0dd6cabdd8eb%2Curn:rsi:audio:3203601%2Curn:rsi:audio:4262489%2Curn:rsi:video:4283854%2Curn:rsi:video:4300215%2Curn:rsi:video:4335535%2Curn:rts:audio:68455aeb-8ff1-310c-8997-9035f4343a95%2Curn:rts:video:0b22f024-29ef-303d-9651-b914d3c6b883%2Curn:rts:video:4754bd27-a338-334d-b4d4-8d64971bbe0e%2Curn:rts:video:485b50ee-b422-3ef5-b8a3-faa9317e6c54%2Curn:rts:video:8227529f-f993-3942-adc7-4c53de337f51%2Curn:rts:video:fb4eb019-4174-382c-9c67-10d8c843721c%2Curn:rts:video:ff418fbb-0300-3ae4-a45b-c280c15115c7%2Curn:srf:audio:29bf2f8b-87e1-4656-9041-d69827923487%2Curn:srf:audio:9ad329a0-adfb-3e8c-9dfc-6ee9f5125c67%2Curn:srf:video:0ec340e9-839a-4b4e-b048-122ddcfc0858%2Curn:srf:video:9b6da98e-1e11-47e0-8689-cd733bef0dca%2Curn:srf:video:ea7db77a-684f-4961-a311-0421b2475e44%2Curn:rio:video:4613693:main%2Curn:rsi:audio:3094529%2Curn:rsi:ssatr:audio:rsj%2Curn:rsi:video:4263296%2Curn:rsi:video:4293081%2Curn:rsi:video:4304447%2Curn:rsi:video:4316646%2Curn:rts:audio:c8c9fbc0-6aaa-377a-a1a7-0e2aafed2abc%2Curn:rts:video:257af0aa-89a7-3bb0-b09b-23af91827587,urn:rts:video:3e83ae03-20d4-3c10-9ddf-acc949ff3f41%2Curn:rts:video:545a1262-0674-3317-a32b-1a11cc2c0931%2Curn:rts:video:6bc593d6-b415-3f63-a154-332be7bd7532%2Curn:rts:video:772135d4-4e41-3819-84b3-78e42dc97527%2Curn:rts:video:7c6a2761-8bc4-362b-916d-df7d7c8731d0%2Curn:rts:video:bbba1436-3bb8-3094-8146-33fe7d800562%2Curn:srf:audio:5e02a86e-1d68-36e1-9e20-9f6a6ae207c4%2Curn:srf:audio:aff4aa96-b7bd-431a-8d8d-410afe6e5878%2Curn:srf:audio:daba522d-3601-3ad8-9adc-48389eabff49%2Curn:srf:video:1d52631a-e6d2-44d4-a789-09d3f4aa262e%2Curn:srf:video:686d77c3-b21b-4f50-a440-6db89e2a8ee7%2Curn:srf:video:b6cdd755-3fee-423d-9f87-da8ddd27205f%2Curn:swisstxt:video:srf:1828116%2Curn:swisstxt:video:srf:1854604_6b251ea09525de25fce19db9%2Curn:swisstxt:video:srf:1855377%2Curn:rsi:audio:2076007%2Curn:rsi:audio:4262558%2Curn:rsi:audio:4326478%2Curn:rsi:audio:4330222%2Curn:rsi:audio:4333372%2Curn:rsi:audio:4335733%2Curn:rsi:ssatr:audio:rsp%2Curn:rsi:video:4283674%2Curn:rts:audio:1f1cd5d3-aeaa-30ea-a55d-db01f6e6175a%2Curn:rts:audio:8f837733-d758-307b-9e7a-e9c14507fd98%2Curn:rts:video:028677a4-152f-3a0e-ab13-c728d59e49d2%2Curn:rts:video:41949ea7-59d8-33cd-b689-ae03cf5df9ff%2Curn:rts:video:6bc7e194-a6fb-39a7-a358-097477b50857%2Curn:rts:video:6e2d7625-c431-303f-a174-77374ca52bd9%2Curn:rts:video:9d4bc0e5-e1db-38fd-8a5d-b83d813a909b%2Curn:rts:video:9e8dcbf1-d673-38d0-9c42-122d6471b468%2Curn:rts:video:acbe398a-8265-3111-b354-b6af8e2a5718%2Curn:rts:video:af0ae8bf-21b7-3d86-a71a-a76b0e3b9110%2Curn:rts:video:b08fc213-0682-3096-a02e-a60dab243a66%2Curn:rts:video:d67ca38f-339c-3bd3-b5c9-11aaf2ea2f0c%2Curn:rts:video:d8dc7868-8109-3b9b-8183-83d895eb7a03%2Curn:rts:video:d995765b-fb59-3fb2-9be1-de3f14e5fcf0%2Curn:rts:video:e750114f-5441-3e39-94a4-d749c6c93209%2Curn:rts:video:f062dada-dcd5-3201-a475-ecba5ef5a6b3%2Curn:rts:video:fd1eb938-7223-32f9-b004-d6389956c01d%2Curn:srf:audio:55afe0fd-1de0-4964-9b13-101e9306617a%2Curn:srf:video:040c9675-2c52-41c2-8f31-274b2df361c6%2Curn:srf:video:10ed75b1-0585-46b7-a510-6a1ad85dcfb4%2Curn:srf:video:12bc18b7-a21b-44c3-bace-336e1bdda849%2Curn:srf:video:1b64e16e-1681-485f-96a2-a6c79cc62f67%2Curn:srf:video:26e776d2-9187-40ca-a1e8-eb5ee43dc7be%2Curn:srf:video:487c7e85-2051-4d3b-8e20-c82972db2b68%2Curn:srf:video:809757a4-683e-400b-8831-41f27ce1488b%2Curn:srf:video:88e36e7f-1548-43a2-8915-cc54a2b9a03c%2Curn:srf:video:893a164f-a6aa-4a42-b2ec-6823310edf1f",
+          "value": "urn:swisstxt:video:srf:1854435%2Curn:swisstxt:video:srf:1854434%2Curn:srf:video:c49c1d64-9f60-0001-1c36-43c288c01a10%2Curn:swisstxt:video:rts:71970cda7ebc4ebc878300fe58206cd5%2Curn:srf:video:c4927fcf-e1a0-0001-7edd-1ef01d441651%2Curn:rts:video:3608517%2Curn:swisstxt:video:rts:1c0ac8118d5d4f5faff943b5702309ce%2Curn:rts:video:3608506%2Curn:srf:video:8d6251ba-e789-4337-adf3-f887e8f01599%2Curn:srf:audio:dd0fa1ba-4ff6-4e1a-ab74-d7e49057d96f%2Curn:srf:video:dc218f57-a7fb-4bb9-aae2-fa8806e71fc8%2Curn:swisstxt:video:rts:1854434%2Curn:swisstxt:video:rts:1854435%2Curn:swisstxt:video:srf:1854245%2Curn:rts:audio:3262320%2Curn:srf:video:c49c1d73-2f70-0001-138a-15e0c4ccd3d0%2Curn:srf:video:e51b23f0-dc54-45b5-a802-beddbc5887d1%2Curn:rsi:video:4263350%2Curn:rts:audio:3262363%2Curn:srf:video:389a2a97-de0a-4436-afe9-cf1224b20787%2Curn:srf:video:7cfc8b44-f87b-488f-8692-5875c76bbcc8%2Curn:swisstxt:video:srf:1854604%2Curn:rts:video:600fedde-0e99-33f7-8fd3-7c9950cb327d%2Curn:rsi:audio:4305638%2Curn:rsi:video:livestream_La1%2Curn:rts:video:4c72dea1-ce90-3adb-b275-30d0400c3155%2Curn:srf:video:3bed5955-8d7c-416f-b8b4-97ee72befc2d%2Curn:rts:audio:e55a8433-94f0-32b9-a4ed-e9feb2ea8856%2Curn:rsi:video:livestream_La2%2Curn:rts:video:599d99c1-69a5-3bcf-b162-3dcbe42b69cd%2Curn:srf:video:9654723a-f96a-48c5-ad7f-1a270a9ba277%2Curn:srf:audio:69e8ac16-4327-4af4-b873-fd5cd6e895a7%2Curn:rts:video:0155d997-77bf-3662-8829-f3178b866b60%2Curn:rsi:video:4299064%2Curn:srf:audio:b95f02ca-f995-40b9-8322-622a08cc531a%2Curn:swisstxt:video:srf:1854244%2Curn:rts:video:653493b7-b403-35fa-8964-8fb824a463fe%2Curn:srf:video:ef477c23-439d-40da-b25a-88e0f3d8f0f1%2Curn:rts:video:68906869-3dd6-36ac-9683-27fc9041957e%2Curn:rts:video:ce63a47f-10c8-336a-8582-19593894e8fb%2Curn:srf:video:e0b7631a-e821-4f59-937a-1e1bef707bbb%2Curn:srf:video:9ad02b2a-f806-40e2-9630-09631381e1ab%2Curn:srf:audio:ee1fb348-2b6a-4958-9aac-ec6c87e190da%2Curn:srf:video:69405056-9fbe-4c40-a90c-8fbcf7bb5813%2Curn:rts:video:eaf83f1a-630e-3322-b531-f1343c73501a%2Curn:srf:video:0355799a-ba69-4e0d-8496-dbbfb7107786%2Curn:srf:video:c6259882-2401-4f46-b5ce-810c9fca0246%2Curn:rts:video:a166923b-5289-33f5-a360-7af1ce453c0d%2Curn:rts:audio:eb2ef8fa-f663-3a07-8c35-043421ca9f90%2Curn:srf:video:90feed37-3607-4275-92ab-c66ffaaa8523,urn:rts:video:07ebb23f-2524-3f41-bcf3-00862ee43e63%2Curn:srf:video:07b4c137-dd22-4080-b6fb-aac3eced5b8d%2Curn:rts:video:8841634%2Curn:srf:video:31bb9a2c-f574-402a-8c89-da86bcb8db06%2Curn:rsi:audio:livestream_ReteUno%2Curn:rio:video:4606631:main%2Curn:srf:video:32b076b6-d8f3-4642-8561-029ccf69fc8a%2Curn:swisstxt:video:rsi:1854434%2Curn:srf:video:fc563df6-543b-4eb7-8241-f3bb733c5cb8%2Curn:swisstxt:video:srf:1844990%2Curn:srf:video:e109a4b5-a22d-476a-ac84-1e601e5ba1a7%2Curn:rtr:audio:e3091bcb-1d33-3013-a55b-8e5d7b75402c%2Curn:srf:video:9eadf82c-af30-42a6-91ed-c03dcaaaff87%2Curn:swisstxt:video:srf:1855383%2Curn:srf:video:d78a9b3e-fc25-4bb6-97f7-3f7fdadec343%2Curn:rts:video:d28fe4f7-cd78-3ea3-8aad-ae5cc5613d92%2Curn:rts:audio:95b535fc-f3e8-3d6b-9683-8e632eb8c44e%2Curn:srf:video:38bb0beb-dda6-4d35-87d8-4f45c70eb879%2Curn:srf:video:0186685c-80f8-47f6-b24a-a6c0468525ff%2Curn:srf:video:a2021872-61c3-40fa-9d94-1c3ca2552395%2Curn:rsi:video:4335583%2Curn:rts:video:6fda9d63-e922-33b3-b0d4-0e9bbe49f707%2Curn:srf:video:8977be19-4de7-44fe-99c1-94665b9f41c0%2Curn:rts:video:af6b0770-018d-397a-9c19-9b809c69cebb%2Curn:srf:video:07486df0-f5fa-47b3-9665-3ff30c24b9b2%2Curn:srf:video:6e9e9983-28bb-4ad0-a817-ecdda9a5c0c4%2Curn:srf:video:972b2dbd-3958-43b7-8c15-e92f56c8d734%2Curn:swisstxt:video:rsi:1854435%2Curn:rsi:video:3335588%2Curn:rts:video:4097b8a5-128b-3ae9-afed-1cae771cfae8%2Curn:srf:video:6c4b3f1a-1126-4297-816d-69fd4d7babd3%2Curn:srf:video:c0216e92-e8d4-4eb2-89c2-0d9e7728710e%2Curn:rts:audio:1f8a4bb9-b2a6-39ba-a7c2-be525fdad987%2Curn:rts:audio:3262364%2Curn:rts:video:1967124%2Curn:rts:video:9450217%2Curn:srf:audio:a9c5c070-8899-46c7-ac27-f04f1be902fd%2Curn:srf:audio:c8537421-c9c5-4461-9c9c-c15816458b46%2Curn:srf:video:5b90d1fb-477b-4d98-86a6-82921a4bb0ea%2Curn:swisstxt:video:srf:1854651%2Curn:rts:audio:e09360cb-54af-35c1-8425-5fe572e3b4a9%2Curn:rts:video:407bc869-3c34-3ea0-b4a2-66b39752334a%2Curn:rts:video:5de880c4-5fbb-3049-8970-a0e4748a1ae7%2Curn:rts:video:9d944605-d079-3ecb-9f76-3c844def88df%2Curn:srf:ssatr:audio:rsc-de%2Curn:rsi:audio:livestream_ReteTre%2Curn:rsi:video:4299028%2Curn:rsi:video:4319164%2Curn:rts:audio:c44f0bde-4418-3b22-9763-5a1577e92d39%2Curn:rts:video:2e363a26-6329-33c7-a60b-d03d8e3c7e9d,urn:rts:video:3f3fddce-e444-3313-80db-507330d3c213%2Curn:rts:video:7a90a3ad-f3d7-3c54-af35-77e171e983ce%2Curn:rts:video:91af3361-9089-3394-bf02-37ca10325ed7%2Curn:rts:video:f56af4ee-0d63-3267-b113-9af5546c4b68%2Curn:srf:video:15056248-dd22-46f3-8617-7d0a8657e24f%2Curn:srf:video:d2a351b9-821d-4d72-bde1-32a84e748772%2Curn:swisstxt:video:srf:1855382%2Curn:rsi:video:4274882%2Curn:rsi:video:4331701%2Curn:rts:audio:5a3ae6a5-d6b2-3846-9d08-832f47218422%2Curn:rts:video:00d40a28-8dfa-3823-9179-984a08a346eb%2Curn:rts:video:5247383%2Curn:rts:video:6ccb26a0-565d-389f-bb14-34d982a2fa82%2Curn:rts:video:bdd75f95-edbb-36ac-8ffa-0898ab87fcac%2Curn:srf:video:8375d2ed-8097-4537-a772-fc25fade7bee%2Curn:srf:video:c7fdbf36-6bf0-46d2-b8b8-c9ff376b942a%2Curn:swisstxt:video:rts:1854245%2Curn:rsi:video:4335574%2Curn:rts:audio:6183bd90-a4d4-3a38-9e7f-08e24365cae2%2Curn:rts:video:fe11b4f9-8957-3675-a7ef-b69462db119e%2Curn:srf:ssatr:audio:rsp%2Curn:srf:video:02996572-e1bc-4463-93d6-c97dd96ac4ae%2Curn:srf:video:2a75dd80-9c74-467c-9aee-313f2554d586%2Curn:srf:video:b1946947-7d8c-4ef7-be29-54a59b0f1eca%2Curn:rsi:video:2491570%2Curn:rts:ssatr:audio:rsj%2Curn:rts:video:539307aa-d586-390f-aaf9-22ebf8fc94cd%2Curn:rts:video:ec782a74-c575-3ca6-aaf2-cffa0a54836d%2Curn:srf:audio:90e8c0a5-1211-36a3-95f5-9a38581d21c1%2Curn:srf:ssatr:audio:rsj%2Curn:srf:video:5e081566-47b6-4e42-bd63-0a62b1d7b020%2Curn:srf:video:973440d3-60a5-4ddf-ae83-2c77815a32a1%2Curn:srf:video:ca7bd02e-bba7-4b54-abe7-8ae830bd9282%2Curn:srf:video:d706a404-cd01-45aa-a991-45ed18d6975b%2Curn:swisstxt:video:srf:1854174%2Curn:swisstxt:video:srf:1854605%2Curn:rsi:video:4299070%2Curn:rsi:video:4299124%2Curn:rts:audio:3262362%2Curn:rts:audio:b136e8d9-24a9-3124-a2c7-c9fcff0c92bb%2Curn:rts:audio:dad31191-cd82-3bb3-bb95-8f23c323fdca%2Curn:rts:audio:f24685da-53ca-3e1b-9bc6-4d3b5091197a%2Curn:rts:audio:fcc9213c-0a5e-390f-9198-964089b0833a%2Curn:rts:video:13aff148-61c2-3d7b-844b-7b35845e7780%2Curn:srf:audio:e94dba6a-0250-48ef-a95d-ecd13048fcd3%2Curn:srf:scheduled_livestream:video:88ab8e86-54bd-4089-b7b0-b3f610cc8ac2%2Curn:srf:video:326152d5-8a43-4a8a-983f-47f8881b704f%2Curn:srf:video:7e91bfa5-cd75-40ff-8299-e576c50b3503%2Curn:srf:video:94bfa748-000e-44ba-acf8-58ff30762b91%2Curn:srf:video:d23c336b-8d3e-4c58-b014-03a5e00769b2,urn:swisstxt:video:srf:1858658%2Curn:rsi:audio:4335715%2Curn:rsi:ssatr:audio:rsc-it%2Curn:rsi:video:2925459%2Curn:rts:audio:a6a1ee05-1ea8-3aa8-9fcf-c01581185cb4%2Curn:rts:ssatr:audio:rsc-fr%2Curn:rts:video:8c86228b-5880-34dd-93c0-613ade00ef7d%2Curn:rts:video:a1f024bc-bbda-3475-91b1-009d6243cc96%2Curn:rts:video:c1c89dd3-5671-314d-8840-646f2bf1b9d3%2Curn:rts:video:c7d668d3-397d-3de6-87bd-40e53f20168a%2Curn:rts:video:f762840c-fd00-3d21-b964-3f64a8bd7b0d%2Curn:srf:video:885596d9-511e-4e59-af1f-4834263108a5%2Curn:srf:video:98be24bd-59ae-4132-82e9-7974aba927f7%2Curn:srf:video:cba66bd8-ae9b-4159-87b9-c91c5f44dbae%2Curn:srf:video:e1e42619-9d93-4164-a700-6f930bcf28eb%2Curn:swisstxt:video:srf:1828122%2Curn:rtr:video:1a60d892-aea6-4f77-abb1-ba0bc2db812b%2Curn:rts:video:ab829581-9a56-35d6-9db6-cb89432affc6%2Curn:rts:video:d57beb1e-58a4-3a75-b3f7-b04e119274cd%2Curn:rts:video:f04ec258-18ef-39f2-b923-11526c0ef1c1%2Curn:srf:audio:5e266ba0-f769-4d6d-bd41-e01f188dd106%2Curn:srf:audio:73a9be8f-6300-372e-8d37-4d336c535b6b%2Curn:srf:video:342be5a1-27ec-423c-9e22-13b08c391bbe%2Curn:srf:video:a3ed250a-3ccc-42c3-90c7-0dd6cabdd8eb%2Curn:rsi:audio:3203601%2Curn:rsi:audio:4262489%2Curn:rsi:video:4283854%2Curn:rsi:video:4300215%2Curn:rsi:video:4335535%2Curn:rts:audio:68455aeb-8ff1-310c-8997-9035f4343a95%2Curn:rts:video:0b22f024-29ef-303d-9651-b914d3c6b883%2Curn:rts:video:4754bd27-a338-334d-b4d4-8d64971bbe0e%2Curn:rts:video:485b50ee-b422-3ef5-b8a3-faa9317e6c54%2Curn:rts:video:8227529f-f993-3942-adc7-4c53de337f51%2Curn:rts:video:fb4eb019-4174-382c-9c67-10d8c843721c%2Curn:rts:video:ff418fbb-0300-3ae4-a45b-c280c15115c7%2Curn:srf:audio:29bf2f8b-87e1-4656-9041-d69827923487%2Curn:srf:audio:9ad329a0-adfb-3e8c-9dfc-6ee9f5125c67%2Curn:srf:video:0ec340e9-839a-4b4e-b048-122ddcfc0858%2Curn:srf:video:9b6da98e-1e11-47e0-8689-cd733bef0dca%2Curn:srf:video:ea7db77a-684f-4961-a311-0421b2475e44%2Curn:rio:video:4613693:main%2Curn:rsi:audio:3094529%2Curn:rsi:ssatr:audio:rsj%2Curn:rsi:video:4263296%2Curn:rsi:video:4293081%2Curn:rsi:video:4304447%2Curn:rsi:video:4316646%2Curn:rts:audio:c8c9fbc0-6aaa-377a-a1a7-0e2aafed2abc%2Curn:rts:video:257af0aa-89a7-3bb0-b09b-23af91827587,urn:rts:video:3e83ae03-20d4-3c10-9ddf-acc949ff3f41%2Curn:rts:video:545a1262-0674-3317-a32b-1a11cc2c0931%2Curn:rts:video:6bc593d6-b415-3f63-a154-332be7bd7532%2Curn:rts:video:772135d4-4e41-3819-84b3-78e42dc97527%2Curn:rts:video:7c6a2761-8bc4-362b-916d-df7d7c8731d0%2Curn:rts:video:bbba1436-3bb8-3094-8146-33fe7d800562%2Curn:srf:audio:5e02a86e-1d68-36e1-9e20-9f6a6ae207c4%2Curn:srf:audio:aff4aa96-b7bd-431a-8d8d-410afe6e5878%2Curn:srf:audio:daba522d-3601-3ad8-9adc-48389eabff49%2Curn:srf:video:1d52631a-e6d2-44d4-a789-09d3f4aa262e%2Curn:srf:video:686d77c3-b21b-4f50-a440-6db89e2a8ee7%2Curn:srf:video:b6cdd755-3fee-423d-9f87-da8ddd27205f%2Curn:swisstxt:video:srf:1828116%2Curn:swisstxt:video:srf:1854604_6b251ea09525de25fce19db9%2Curn:swisstxt:video:srf:1855377%2Curn:rsi:audio:2076007%2Curn:rsi:audio:4262558%2Curn:rsi:audio:4326478%2Curn:rsi:audio:4330222%2Curn:rsi:audio:4333372%2Curn:rsi:audio:4335733%2Curn:rsi:ssatr:audio:rsp%2Curn:rsi:video:4283674%2Curn:rts:audio:1f1cd5d3-aeaa-30ea-a55d-db01f6e6175a%2Curn:rts:audio:8f837733-d758-307b-9e7a-e9c14507fd98%2Curn:rts:video:028677a4-152f-3a0e-ab13-c728d59e49d2%2Curn:rts:video:41949ea7-59d8-33cd-b689-ae03cf5df9ff%2Curn:rts:video:6bc7e194-a6fb-39a7-a358-097477b50857%2Curn:rts:video:6e2d7625-c431-303f-a174-77374ca52bd9%2Curn:rts:video:9d4bc0e5-e1db-38fd-8a5d-b83d813a909b%2Curn:rts:video:9e8dcbf1-d673-38d0-9c42-122d6471b468%2Curn:rts:video:acbe398a-8265-3111-b354-b6af8e2a5718%2Curn:rts:video:af0ae8bf-21b7-3d86-a71a-a76b0e3b9110%2Curn:rts:video:b08fc213-0682-3096-a02e-a60dab243a66%2Curn:rts:video:d67ca38f-339c-3bd3-b5c9-11aaf2ea2f0c%2Curn:rts:video:d8dc7868-8109-3b9b-8183-83d895eb7a03%2Curn:rts:video:d995765b-fb59-3fb2-9be1-de3f14e5fcf0%2Curn:rts:video:e750114f-5441-3e39-94a4-d749c6c93209%2Curn:rts:video:f062dada-dcd5-3201-a475-ecba5ef5a6b3%2Curn:rts:video:fd1eb938-7223-32f9-b004-d6389956c01d%2Curn:srf:audio:55afe0fd-1de0-4964-9b13-101e9306617a%2Curn:srf:video:040c9675-2c52-41c2-8f31-274b2df361c6%2Curn:srf:video:10ed75b1-0585-46b7-a510-6a1ad85dcfb4%2Curn:srf:video:12bc18b7-a21b-44c3-bace-336e1bdda849%2Curn:srf:video:1b64e16e-1681-485f-96a2-a6c79cc62f67%2Curn:srf:video:26e776d2-9187-40ca-a1e8-eb5ee43dc7be%2Curn:srf:video:487c7e85-2051-4d3b-8e20-c82972db2b68%2Curn:srf:video:809757a4-683e-400b-8831-41f27ce1488b%2Curn:srf:video:88e36e7f-1548-43a2-8915-cc54a2b9a03c%2Curn:srf:video:893a164f-a6aa-4a42-b2ec-6823310edf1f"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "cef4oofzuaayof"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "media_batches_1",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "data": "${media_ids:json}",
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "(\n  $urns := $filter($, function($id) { $substring($id, 0, 4) = \"urn:\" });\n  $batches := $map([0..4], function($n) { $join($urns[[($n * 50)..($n * 50 + 49)]], \"%2C\") });\n  $list := $join($filter($batches, function($b) { $length($b) > 0 }), \",\");\n  $length($list) > 0 ? $list : ($count($urns) > 0 ? $urns[0] : \"urn:none\")\n)",
+            "source": "inline",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "data": "",
+              "method": "GET"
+            }
+          },
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": true,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "urn:srf:video:a80ee00f-d39c-4e65-af68-5c3c5331f3cb%2Curn:srf:video:b887a5ff-f217-4ae3-8cf0-c73696f0a86a%2Curn:srf:video:d85fa1e5-388c-4faa-ae75-5f857c473cdd%2Curn:srf:video:e9059586-a8cc-40c4-97a9-61672f7fb753%2Curn:srf:video:ed15eadf-34ff-4792-b0d0-b2b2a5ef29b6%2Curn:srf:video:f82df7f3-6d81-4889-a836-5a7f9b56d263%2Curn:swisstxt:video:rts:1854244%2Curn:swisstxt:video:srf:1856845%2Curn:rio:video:2478292:main%2Curn:rsi:audio:1593429%2Curn:rsi:audio:1593430%2Curn:rsi:audio:1606763%2Curn:rsi:audio:2168354%2Curn:rsi:audio:2195767%2Curn:rsi:audio:3694353%2Curn:rsi:audio:3775168%2Curn:rsi:audio:4335160%2Curn:rsi:video:4185605%2Curn:rsi:video:4206618%2Curn:rsi:video:4290103%2Curn:rsi:video:4304492%2Curn:rts:ssatr:audio:rsp%2Curn:rts:video:0a61f891-3d74-3ce4-8da6-1327aab8a5e5%2Curn:rts:video:0dd59a2f-eafb-3a57-bc06-81650f51692b%2Curn:rts:video:12449160%2Curn:rts:video:3e192c82-2f5e-36fa-8ed2-3df000b15a4b%2Curn:rts:video:4441cc7a-36fb-3c94-b9cb-09375d565b00%2Curn:rts:video:4e2c4a3a-513a-329c-93c2-099f82378125%2Curn:rts:video:59fedd37-e54f-31c7-bce8-2ce817ab93ad%2Curn:rts:video:5ff0f6eb-30f8-3504-ac86-b74cbe906456%2Curn:rts:video:6ac306b4-9f3b-37bd-8de8-87262ff83829%2Curn:rts:video:b07336f4-056c-3505-98f1-fc5b38ea3a80%2Curn:rts:video:c398ea94-9951-38e3-9c76-15c7fb1e791c%2Curn:rts:video:e06559b6-9c34-348d-82a8-5d6be06a3444%2Curn:srf:audio:89028e75-f09a-371d-9fe8-a993edddbc9a%2Curn:srf:audio:8f75e15c-5568-3955-b133-dce65526b23b%2Curn:srf:audio:9e59f589-1e7f-3831-ab66-bcf361b45815%2Curn:srf:audio:de5d8278-f524-364f-81b7-8ad2a32a8842%2Curn:srf:video:113686f8-9694-40fd-be7b-81f7d043c9e2%2Curn:srf:video:1ba3b0fb-a909-4299-8539-3e32e023ca51%2Curn:srf:video:2562ae66-534d-4100-83f9-ed1a424b7e04%2Curn:srf:video:31b72112-97d0-43d2-b79b-d57c28d5d841%2Curn:srf:video:35c0dc7a-f8b8-478f-a2d7-895fc6f76e0e%2Curn:srf:video:3c2bc74a-bacd-4dac-aeaa-adc522222bdd%2Curn:srf:video:3ff6a17a-6077-4854-ba84-b965d6c4acd4%2Curn:srf:video:76fc21c5-636c-4a16-8ba7-858fad0c5590%2Curn:srf:video:7b61f587-3fd5-494d-a5aa-614593a72f98%2Curn:srf:video:85f19d55-7fb5-4afc-b5b8-c6eb3a3904e6%2Curn:srf:video:8a9a7ceb-9696-4e0e-9eda-27a982284384%2Curn:srf:video:8c42e33a-952a-4fe3-8392-ad6ed9c877b6,urn:srf:video:ccbf1ce9-7dbc-43b3-8399-b4556acdfd42%2Curn:srf:video:d4831854-8a37-4a6b-8be4-09782191c1a5%2Curn:srf:video:dada19cf-2efe-4cae-8139-8ca9d2a34607%2Curn:srf:video:ff5eec1b-b04a-4bcc-9fd3-60c769473a76%2Curn:swisstxt:video:rsi:a6981e3975ba4db7b438ffaab4f2d9da%2Curn:swisstxt:video:rts:1854604%2Curn:swisstxt:video:rts:1856857%2Curn:swisstxt:video:rts:ab86bb8c7edf443abb949a7a06cf657f%2Curn:swisstxt:video:srf:1855380%2Curn:rio:video:3880507:main%2Curn:rio:video:4501247:main%2Curn:rsi:audio:3278813%2Curn:rsi:audio:3367647%2Curn:rsi:audio:3773359%2Curn:rsi:audio:4193007%2Curn:rsi:audio:4314822%2Curn:rsi:audio:4328659%2Curn:rsi:audio:4329514%2Curn:rsi:audio:4330927%2Curn:rsi:audio:4333936%2Curn:rsi:audio:4335169%2Curn:rsi:audio:752204%2Curn:rsi:video:1846928%2Curn:rsi:video:2855018%2Curn:rsi:video:3025880%2Curn:rsi:video:4058577%2Curn:rsi:video:4150007%2Curn:rsi:video:4215810%2Curn:rsi:video:4280519%2Curn:rsi:video:4290097%2Curn:rsi:video:4296844%2Curn:rsi:video:4300062%2Curn:rsi:video:4300107%2Curn:rsi:video:4300131%2Curn:rtr:video:5be9796d-d2e3-4121-8d24-26becb7a01d4%2Curn:rts:audio:1112aa0b-a2ff-31cc-853c-f02f8a8841d3%2Curn:rts:audio:14889154%2Curn:rts:audio:2052c220-e510-3c3a-a901-bb6dc9ead4dc%2Curn:rts:audio:8091562%2Curn:rts:audio:8fb6053d-0b04-3888-9757-98c19ff86b4c%2Curn:rts:audio:ce33372c-b8c8-39cd-a016-75c5624af602%2Curn:rts:audio:f4fe17db-40e5-355b-b8ab-dbf75f72bb98%2Curn:rts:audio:f6b9d945-02d3-3d5b-8ed3-e1ec64a9fd19%2Curn:rts:scheduled_livestream:video:da9f1d62-6c8d-430b-8b1e-06027c7bdf6f%2Curn:rts:video:0997ce5e-2ec6-36ef-a56c-0b5137e4cc70%2Curn:rts:video:11554577%2Curn:rts:video:15257116%2Curn:rts:video:1f00022e-d206-3747-8e34-a3c7c1815621%2Curn:rts:video:208b46de-7421-30e8-9838-3b8183756601%2Curn:rts:video:260a175a-9f54-3cfe-ad5e-23ce449f45d4,urn:rts:video:2806887%2Curn:rts:video:2fd4f1e9-1f9f-38a0-8b3a-b6cb9dd0ef4b%2Curn:rts:video:4023244%2Curn:rts:video:4afe780e-8f19-3d2e-82a9-faf5fcfd813d%2Curn:rts:video:61f3cbe8-f88c-3e89-a453-5f4c45c3ca2e%2Curn:rts:video:745352b8-0a08-328d-aa62-da8a3f97e7da%2Curn:rts:video:9619965%2Curn:rts:video:985327ed-bb0b-3e2e-9575-383dff88f4b0%2Curn:rts:video:9987dcdc-33f9-39df-aeff-c586cfed4f05%2Curn:rts:video:9cb48878-0a05-3ea9-863f-a5f98ea0afb4%2Curn:rts:video:a2373e21-837f-3d7b-b38a-4f15183b48f9%2Curn:rts:video:a440810d-84a8-3db0-b03b-eab670ec3b25%2Curn:rts:video:c4ee3721-68d1-31a2-a604-605e7cb23527%2Curn:rts:video:ca681409-dcc0-392f-95d1-1fcbbc9027fa%2Curn:rts:video:cb5a0974-d691-3fc0-af50-ce9cabf7b92a%2Curn:rts:video:cba04df2-85c4-3973-a891-e30dd1777c2c%2Curn:rts:video:d3b9549f-da88-318b-a4b8-a7ca8b2fcb28%2Curn:rts:video:dcb479a5-0f37-38f7-891f-ca7b2918f5a0%2Curn:rts:video:eb214830-22fa-3fd8-bf4c-80345b615d44%2Curn:rts:video:ecbbd1f2-a4f2-3fb9-9410-74d3d3ca5edf%2Curn:rts:video:ef24ec42-c4b1-3e34-9847-3898c8e04bc5%2Curn:rts:video:fc44e1ce-9d48-35e1-971d-50c753685677%2Curn:srf:audio:b15d92e3-ca3c-48fe-9ace-16bef3b41231%2Curn:srf:audio:cdcf3fb6-b940-32b3-adec-5a47f75557d1%2Curn:srf:audio:e1c6c0ea-04b3-4d6c-a093-7fae25c072ff%2Curn:srf:scheduled_livestream:video:e25e109c-93d8-4211-ad87-6f0a6c49365c%2Curn:srf:video:34a0945c-c5a9-44d2-aadb-a82805b6f109%2Curn:srf:video:41c37505-d524-4d74-ac25-a46e7910ca87%2Curn:srf:video:51bee71c-028d-4f43-95f7-f15de04bd98c%2Curn:srf:video:6322cc53-269d-4bc9-a7de-e40ad137e356%2Curn:srf:video:65df95be-015c-4726-b0a9-22d3b9dbe4bb%2Curn:srf:video:68babae9-3ddf-472f-8b09-0f3ed155d137%2Curn:srf:video:a508caa8-3582-48ec-b883-2e4d35559210%2Curn:srf:video:b77543dd-6958-45b5-86df-e4bf019839a8%2Curn:srf:video:bf6ba977-e695-41de-a654-5c666458f4e8%2Curn:srf:video:c6a9cfb0-5e25-4fae-89ed-d98d6ec70be9%2Curn:srf:video:d64a6c5d-0f51-418a-b168-46e708a3c200%2Curn:srf:video:d897abcf-5a0c-4bf6-a193-5b85d688c533%2Curn:srf:video:dd67b012-7a99-4b31-9048-e69e9e94ab2f%2Curn:srf:video:e4e75693-93d0-4931-9e56-c0b9f8ba81cc%2Curn:srf:video:e959285e-db45-4281-9d69-6a382ce7b269%2Curn:srf:video:f0760464-5b96-4d54-ab60-174bd730df25%2Curn:swisstxt:video:srf:1854242%2Curn:swisstxt:video:srf:1855376%2Curn:swisstxt:video:srf:1855378%2Curn:rsi:audio:1605315%2Curn:rsi:audio:3414867%2Curn:rsi:audio:3945261%2Curn:rsi:audio:4329763%2Curn:rsi:audio:4330984,urn:rsi:audio:4331173%2Curn:rsi:audio:4331251%2Curn:rsi:audio:4332073%2Curn:rsi:audio:4334794%2Curn:rsi:audio:4334935%2Curn:rsi:audio:4334989%2Curn:rsi:audio:4335088%2Curn:rsi:audio:4335775%2Curn:rsi:audio:752214%2Curn:rsi:video:1310352%2Curn:rsi:video:3009030%2Curn:rsi:video:3027113%2Curn:rsi:video:4105468%2Curn:rsi:video:4265150%2Curn:rsi:video:4290178%2Curn:rsi:video:4299010%2Curn:rsi:video:4321594%2Curn:rsi:video:4335061%2Curn:rtr:audio:bac05255-7aa8-3af3-807e-0de41e07cced%2Curn:rts:audio:13639324%2Curn:rts:audio:13664615%2Curn:rts:audio:a56c67b5-0d7a-3bef-a3c8-93ba0448013e%2Curn:rts:scheduled_livestream:video:2b73c6c0-dc77-401a-8622-4d0b81c190a0%2Curn:rts:video:0461cb0b-caec-390e-b1e3-c2c4e8d1f344%2Curn:rts:video:07125315-c701-3334-b857-dd2e6f8f8ae1%2Curn:rts:video:0aa774a7-dfec-330e-8cfa-ce756f9d1e35%2Curn:rts:video:0b799430-586c-3810-92bb-e3cb4734659f%2Curn:rts:video:0c847586-b4ef-3427-b798-0a549e64d4d3%2Curn:rts:video:10721519%2Curn:rts:video:11790511%2Curn:rts:video:11859316%2Curn:rts:video:11881994%2Curn:rts:video:11881996%2Curn:rts:video:12085517%2Curn:rts:video:14342033%2Curn:rts:video:14342120%2Curn:rts:video:14584926%2Curn:rts:video:14690785%2Curn:rts:video:14a7adc4-417f-33be-a33a-13e7a6dea243%2Curn:rts:video:26d463c9-ebb1-3f48-a60c-e26975b1b2cc%2Curn:rts:video:2778a4b1-8946-3ccd-afb1-f01e2928f814%2Curn:rts:video:3a37ff55-98a4-3502-b04b-699316c25fa1%2Curn:rts:video:3c7f8589-377a-372b-8c8d-7fa8bf9a9826%2Curn:rts:video:54e414f4-0b6e-3af3-b773-89375c27ff86%2Curn:rts:video:5a15bf32-4f1b-3bc3-b88f-acc45cc6a95b%2Curn:rts:video:5d97a215-7384-3662-b87f-f9ebdc2737fe%2Curn:rts:video:6491325%2Curn:rts:video:680d21ff-c00e-34c1-9573-20a4be870113%2Curn:rts:video:6c809795-4ac8-390b-9d32-9fd1bdf41a55%2Curn:rts:video:7958a7ea-649a-3ee7-8150-2949274401d7,urn:rts:video:87f9f9a6-e50f-31a8-b377-8e83244249a6%2Curn:rts:video:978cdaa5-e065-3f97-b108-a4649979e26b%2Curn:rts:video:a3f750e9-7dd5-3ec6-9af2-acc890415dae%2Curn:rts:video:ab335b7e-6aea-3fe3-8047-33995d959c8d%2Curn:rts:video:acdbc63d-ea18-36e9-b36b-d1ff8584f39c%2Curn:rts:video:c4167eea-6218-33d9-80fe-5ed6e2fa50c7%2Curn:rts:video:dc57d707-2cc6-3f28-a242-734dc170a90a%2Curn:rts:video:e3d18ad3-ee67-34f6-b635-297b856fdee7%2Curn:rts:video:e4ee9353-8fbb-365e-842c-ca87704e1759%2Curn:rts:video:e51e4664-0a62-3688-84ba-9773f1824a85%2Curn:rts:video:e5f1232f-c0b3-3b8c-830b-0b7153324fc4%2Curn:rts:video:e8385431-7eca-3116-b5f1-b7749b0b59e3%2Curn:rts:video:eb01506e-3b7b-3d04-8f48-0cfb9723fab6%2Curn:rts:video:ff5a7d69-6b70-3cad-98f2-f7981ab15561%2Curn:srf:audio:167ab68f-85c9-3185-b153-2f69a965fa10%2Curn:srf:audio:23250c5c-98c7-3e76-8be1-b6e2fb33abf2%2Curn:srf:audio:3465899a-2498-3a88-84b7-72b96a655395%2Curn:srf:audio:4f2c4d4a-03d6-4916-9060-412e0abdc88d%2Curn:srf:audio:68a5cbe6-cb42-325a-8c61-947fc3045a2c%2Curn:srf:audio:701990d3-4a2d-4a28-90f0-0b3989471a56%2Curn:srf:audio:8BA4AFF7-1BE6-436E-91B4-C6B77C8DB88F%2Curn:srf:audio:8e002ca3-bee1-3f9c-b766-1636e50c2ce0%2Curn:srf:audio:9a436ba1-04ef-3543-b152-3204bc96dcce%2Curn:srf:audio:ac4d381c-8258-3d38-8462-2aba2050879a%2Curn:srf:audio:bcb1e468-9c98-3d62-adee-ad9471364cbb%2Curn:srf:audio:d533fe74-34fb-32e4-87c4-d495e0424268%2Curn:srf:audio:dd6dbea0-6033-3c5b-9f81-33d2b55feb54%2Curn:srf:video:020fa08e-09b2-45cf-813e-d598b5e7f7f2%2Curn:srf:video:067bb0e5-a99e-4363-8c7e-60a7999ec153%2Curn:srf:video:0d0f9a21-7ef9-4dc0-ab73-8c49f7593ced%2Curn:srf:video:1464b5bc-9794-4233-ba4a-743a172b3b88%2Curn:srf:video:2683a250-2e03-42c9-93ff-79d695b962c6%2Curn:srf:video:2762ef8f-d3c4-4a43-849d-dd79a59a1a6a%2Curn:srf:video:47c462a7-e568-452a-9145-e12abab58830%2Curn:srf:video:48bab1a5-b319-4f01-a9c6-17ecb2a061ee%2Curn:srf:video:4a42d987-2627-4057-8cd7-df22c1cf5693%2Curn:srf:video:4b105ebe-c0c5-4132-8833-cecf61425acb%2Curn:srf:video:4cd1e2ce-c0fe-4610-b895-ff5caac66d07%2Curn:srf:video:4d73cd0f-fdb8-401a-b5d1-60fcac79981c%2Curn:srf:video:53025ce5-465e-4945-ae1a-8d1381d78257%2Curn:srf:video:545693c3-4cdd-4b55-a7af-dab75195d44c%2Curn:srf:video:5545470c-c78b-4c00-b899-929d719c62b0%2Curn:srf:video:5f8f6614-48fc-45e2-9809-1819d634ce0c%2Curn:srf:video:6594f131-528d-4893-9fcd-18446bde6284%2Curn:srf:video:68f6e7d4-94db-4948-a984-26f488c11bad%2Curn:srf:video:6a303324-66ec-4a48-b95e-8e3a144cdaf0%2Curn:srf:video:6a35b982-ab03-4e2c-b868-24e1fc51aff6%2Curn:srf:video:72ec3308-4e9e-46c1-984e-8fbf4007af39%2Curn:srf:video:756dbe9f-f99e-4ea2-ab3d-c28e7e587aa7%2Curn:srf:video:87409e89-3759-4f93-8a03-56ff2ce4e24d",
+          "value": "urn:srf:video:a80ee00f-d39c-4e65-af68-5c3c5331f3cb%2Curn:srf:video:b887a5ff-f217-4ae3-8cf0-c73696f0a86a%2Curn:srf:video:d85fa1e5-388c-4faa-ae75-5f857c473cdd%2Curn:srf:video:e9059586-a8cc-40c4-97a9-61672f7fb753%2Curn:srf:video:ed15eadf-34ff-4792-b0d0-b2b2a5ef29b6%2Curn:srf:video:f82df7f3-6d81-4889-a836-5a7f9b56d263%2Curn:swisstxt:video:rts:1854244%2Curn:swisstxt:video:srf:1856845%2Curn:rio:video:2478292:main%2Curn:rsi:audio:1593429%2Curn:rsi:audio:1593430%2Curn:rsi:audio:1606763%2Curn:rsi:audio:2168354%2Curn:rsi:audio:2195767%2Curn:rsi:audio:3694353%2Curn:rsi:audio:3775168%2Curn:rsi:audio:4335160%2Curn:rsi:video:4185605%2Curn:rsi:video:4206618%2Curn:rsi:video:4290103%2Curn:rsi:video:4304492%2Curn:rts:ssatr:audio:rsp%2Curn:rts:video:0a61f891-3d74-3ce4-8da6-1327aab8a5e5%2Curn:rts:video:0dd59a2f-eafb-3a57-bc06-81650f51692b%2Curn:rts:video:12449160%2Curn:rts:video:3e192c82-2f5e-36fa-8ed2-3df000b15a4b%2Curn:rts:video:4441cc7a-36fb-3c94-b9cb-09375d565b00%2Curn:rts:video:4e2c4a3a-513a-329c-93c2-099f82378125%2Curn:rts:video:59fedd37-e54f-31c7-bce8-2ce817ab93ad%2Curn:rts:video:5ff0f6eb-30f8-3504-ac86-b74cbe906456%2Curn:rts:video:6ac306b4-9f3b-37bd-8de8-87262ff83829%2Curn:rts:video:b07336f4-056c-3505-98f1-fc5b38ea3a80%2Curn:rts:video:c398ea94-9951-38e3-9c76-15c7fb1e791c%2Curn:rts:video:e06559b6-9c34-348d-82a8-5d6be06a3444%2Curn:srf:audio:89028e75-f09a-371d-9fe8-a993edddbc9a%2Curn:srf:audio:8f75e15c-5568-3955-b133-dce65526b23b%2Curn:srf:audio:9e59f589-1e7f-3831-ab66-bcf361b45815%2Curn:srf:audio:de5d8278-f524-364f-81b7-8ad2a32a8842%2Curn:srf:video:113686f8-9694-40fd-be7b-81f7d043c9e2%2Curn:srf:video:1ba3b0fb-a909-4299-8539-3e32e023ca51%2Curn:srf:video:2562ae66-534d-4100-83f9-ed1a424b7e04%2Curn:srf:video:31b72112-97d0-43d2-b79b-d57c28d5d841%2Curn:srf:video:35c0dc7a-f8b8-478f-a2d7-895fc6f76e0e%2Curn:srf:video:3c2bc74a-bacd-4dac-aeaa-adc522222bdd%2Curn:srf:video:3ff6a17a-6077-4854-ba84-b965d6c4acd4%2Curn:srf:video:76fc21c5-636c-4a16-8ba7-858fad0c5590%2Curn:srf:video:7b61f587-3fd5-494d-a5aa-614593a72f98%2Curn:srf:video:85f19d55-7fb5-4afc-b5b8-c6eb3a3904e6%2Curn:srf:video:8a9a7ceb-9696-4e0e-9eda-27a982284384%2Curn:srf:video:8c42e33a-952a-4fe3-8392-ad6ed9c877b6,urn:srf:video:ccbf1ce9-7dbc-43b3-8399-b4556acdfd42%2Curn:srf:video:d4831854-8a37-4a6b-8be4-09782191c1a5%2Curn:srf:video:dada19cf-2efe-4cae-8139-8ca9d2a34607%2Curn:srf:video:ff5eec1b-b04a-4bcc-9fd3-60c769473a76%2Curn:swisstxt:video:rsi:a6981e3975ba4db7b438ffaab4f2d9da%2Curn:swisstxt:video:rts:1854604%2Curn:swisstxt:video:rts:1856857%2Curn:swisstxt:video:rts:ab86bb8c7edf443abb949a7a06cf657f%2Curn:swisstxt:video:srf:1855380%2Curn:rio:video:3880507:main%2Curn:rio:video:4501247:main%2Curn:rsi:audio:3278813%2Curn:rsi:audio:3367647%2Curn:rsi:audio:3773359%2Curn:rsi:audio:4193007%2Curn:rsi:audio:4314822%2Curn:rsi:audio:4328659%2Curn:rsi:audio:4329514%2Curn:rsi:audio:4330927%2Curn:rsi:audio:4333936%2Curn:rsi:audio:4335169%2Curn:rsi:audio:752204%2Curn:rsi:video:1846928%2Curn:rsi:video:2855018%2Curn:rsi:video:3025880%2Curn:rsi:video:4058577%2Curn:rsi:video:4150007%2Curn:rsi:video:4215810%2Curn:rsi:video:4280519%2Curn:rsi:video:4290097%2Curn:rsi:video:4296844%2Curn:rsi:video:4300062%2Curn:rsi:video:4300107%2Curn:rsi:video:4300131%2Curn:rtr:video:5be9796d-d2e3-4121-8d24-26becb7a01d4%2Curn:rts:audio:1112aa0b-a2ff-31cc-853c-f02f8a8841d3%2Curn:rts:audio:14889154%2Curn:rts:audio:2052c220-e510-3c3a-a901-bb6dc9ead4dc%2Curn:rts:audio:8091562%2Curn:rts:audio:8fb6053d-0b04-3888-9757-98c19ff86b4c%2Curn:rts:audio:ce33372c-b8c8-39cd-a016-75c5624af602%2Curn:rts:audio:f4fe17db-40e5-355b-b8ab-dbf75f72bb98%2Curn:rts:audio:f6b9d945-02d3-3d5b-8ed3-e1ec64a9fd19%2Curn:rts:scheduled_livestream:video:da9f1d62-6c8d-430b-8b1e-06027c7bdf6f%2Curn:rts:video:0997ce5e-2ec6-36ef-a56c-0b5137e4cc70%2Curn:rts:video:11554577%2Curn:rts:video:15257116%2Curn:rts:video:1f00022e-d206-3747-8e34-a3c7c1815621%2Curn:rts:video:208b46de-7421-30e8-9838-3b8183756601%2Curn:rts:video:260a175a-9f54-3cfe-ad5e-23ce449f45d4,urn:rts:video:2806887%2Curn:rts:video:2fd4f1e9-1f9f-38a0-8b3a-b6cb9dd0ef4b%2Curn:rts:video:4023244%2Curn:rts:video:4afe780e-8f19-3d2e-82a9-faf5fcfd813d%2Curn:rts:video:61f3cbe8-f88c-3e89-a453-5f4c45c3ca2e%2Curn:rts:video:745352b8-0a08-328d-aa62-da8a3f97e7da%2Curn:rts:video:9619965%2Curn:rts:video:985327ed-bb0b-3e2e-9575-383dff88f4b0%2Curn:rts:video:9987dcdc-33f9-39df-aeff-c586cfed4f05%2Curn:rts:video:9cb48878-0a05-3ea9-863f-a5f98ea0afb4%2Curn:rts:video:a2373e21-837f-3d7b-b38a-4f15183b48f9%2Curn:rts:video:a440810d-84a8-3db0-b03b-eab670ec3b25%2Curn:rts:video:c4ee3721-68d1-31a2-a604-605e7cb23527%2Curn:rts:video:ca681409-dcc0-392f-95d1-1fcbbc9027fa%2Curn:rts:video:cb5a0974-d691-3fc0-af50-ce9cabf7b92a%2Curn:rts:video:cba04df2-85c4-3973-a891-e30dd1777c2c%2Curn:rts:video:d3b9549f-da88-318b-a4b8-a7ca8b2fcb28%2Curn:rts:video:dcb479a5-0f37-38f7-891f-ca7b2918f5a0%2Curn:rts:video:eb214830-22fa-3fd8-bf4c-80345b615d44%2Curn:rts:video:ecbbd1f2-a4f2-3fb9-9410-74d3d3ca5edf%2Curn:rts:video:ef24ec42-c4b1-3e34-9847-3898c8e04bc5%2Curn:rts:video:fc44e1ce-9d48-35e1-971d-50c753685677%2Curn:srf:audio:b15d92e3-ca3c-48fe-9ace-16bef3b41231%2Curn:srf:audio:cdcf3fb6-b940-32b3-adec-5a47f75557d1%2Curn:srf:audio:e1c6c0ea-04b3-4d6c-a093-7fae25c072ff%2Curn:srf:scheduled_livestream:video:e25e109c-93d8-4211-ad87-6f0a6c49365c%2Curn:srf:video:34a0945c-c5a9-44d2-aadb-a82805b6f109%2Curn:srf:video:41c37505-d524-4d74-ac25-a46e7910ca87%2Curn:srf:video:51bee71c-028d-4f43-95f7-f15de04bd98c%2Curn:srf:video:6322cc53-269d-4bc9-a7de-e40ad137e356%2Curn:srf:video:65df95be-015c-4726-b0a9-22d3b9dbe4bb%2Curn:srf:video:68babae9-3ddf-472f-8b09-0f3ed155d137%2Curn:srf:video:a508caa8-3582-48ec-b883-2e4d35559210%2Curn:srf:video:b77543dd-6958-45b5-86df-e4bf019839a8%2Curn:srf:video:bf6ba977-e695-41de-a654-5c666458f4e8%2Curn:srf:video:c6a9cfb0-5e25-4fae-89ed-d98d6ec70be9%2Curn:srf:video:d64a6c5d-0f51-418a-b168-46e708a3c200%2Curn:srf:video:d897abcf-5a0c-4bf6-a193-5b85d688c533%2Curn:srf:video:dd67b012-7a99-4b31-9048-e69e9e94ab2f%2Curn:srf:video:e4e75693-93d0-4931-9e56-c0b9f8ba81cc%2Curn:srf:video:e959285e-db45-4281-9d69-6a382ce7b269%2Curn:srf:video:f0760464-5b96-4d54-ab60-174bd730df25%2Curn:swisstxt:video:srf:1854242%2Curn:swisstxt:video:srf:1855376%2Curn:swisstxt:video:srf:1855378%2Curn:rsi:audio:1605315%2Curn:rsi:audio:3414867%2Curn:rsi:audio:3945261%2Curn:rsi:audio:4329763%2Curn:rsi:audio:4330984,urn:rsi:audio:4331173%2Curn:rsi:audio:4331251%2Curn:rsi:audio:4332073%2Curn:rsi:audio:4334794%2Curn:rsi:audio:4334935%2Curn:rsi:audio:4334989%2Curn:rsi:audio:4335088%2Curn:rsi:audio:4335775%2Curn:rsi:audio:752214%2Curn:rsi:video:1310352%2Curn:rsi:video:3009030%2Curn:rsi:video:3027113%2Curn:rsi:video:4105468%2Curn:rsi:video:4265150%2Curn:rsi:video:4290178%2Curn:rsi:video:4299010%2Curn:rsi:video:4321594%2Curn:rsi:video:4335061%2Curn:rtr:audio:bac05255-7aa8-3af3-807e-0de41e07cced%2Curn:rts:audio:13639324%2Curn:rts:audio:13664615%2Curn:rts:audio:a56c67b5-0d7a-3bef-a3c8-93ba0448013e%2Curn:rts:scheduled_livestream:video:2b73c6c0-dc77-401a-8622-4d0b81c190a0%2Curn:rts:video:0461cb0b-caec-390e-b1e3-c2c4e8d1f344%2Curn:rts:video:07125315-c701-3334-b857-dd2e6f8f8ae1%2Curn:rts:video:0aa774a7-dfec-330e-8cfa-ce756f9d1e35%2Curn:rts:video:0b799430-586c-3810-92bb-e3cb4734659f%2Curn:rts:video:0c847586-b4ef-3427-b798-0a549e64d4d3%2Curn:rts:video:10721519%2Curn:rts:video:11790511%2Curn:rts:video:11859316%2Curn:rts:video:11881994%2Curn:rts:video:11881996%2Curn:rts:video:12085517%2Curn:rts:video:14342033%2Curn:rts:video:14342120%2Curn:rts:video:14584926%2Curn:rts:video:14690785%2Curn:rts:video:14a7adc4-417f-33be-a33a-13e7a6dea243%2Curn:rts:video:26d463c9-ebb1-3f48-a60c-e26975b1b2cc%2Curn:rts:video:2778a4b1-8946-3ccd-afb1-f01e2928f814%2Curn:rts:video:3a37ff55-98a4-3502-b04b-699316c25fa1%2Curn:rts:video:3c7f8589-377a-372b-8c8d-7fa8bf9a9826%2Curn:rts:video:54e414f4-0b6e-3af3-b773-89375c27ff86%2Curn:rts:video:5a15bf32-4f1b-3bc3-b88f-acc45cc6a95b%2Curn:rts:video:5d97a215-7384-3662-b87f-f9ebdc2737fe%2Curn:rts:video:6491325%2Curn:rts:video:680d21ff-c00e-34c1-9573-20a4be870113%2Curn:rts:video:6c809795-4ac8-390b-9d32-9fd1bdf41a55%2Curn:rts:video:7958a7ea-649a-3ee7-8150-2949274401d7,urn:rts:video:87f9f9a6-e50f-31a8-b377-8e83244249a6%2Curn:rts:video:978cdaa5-e065-3f97-b108-a4649979e26b%2Curn:rts:video:a3f750e9-7dd5-3ec6-9af2-acc890415dae%2Curn:rts:video:ab335b7e-6aea-3fe3-8047-33995d959c8d%2Curn:rts:video:acdbc63d-ea18-36e9-b36b-d1ff8584f39c%2Curn:rts:video:c4167eea-6218-33d9-80fe-5ed6e2fa50c7%2Curn:rts:video:dc57d707-2cc6-3f28-a242-734dc170a90a%2Curn:rts:video:e3d18ad3-ee67-34f6-b635-297b856fdee7%2Curn:rts:video:e4ee9353-8fbb-365e-842c-ca87704e1759%2Curn:rts:video:e51e4664-0a62-3688-84ba-9773f1824a85%2Curn:rts:video:e5f1232f-c0b3-3b8c-830b-0b7153324fc4%2Curn:rts:video:e8385431-7eca-3116-b5f1-b7749b0b59e3%2Curn:rts:video:eb01506e-3b7b-3d04-8f48-0cfb9723fab6%2Curn:rts:video:ff5a7d69-6b70-3cad-98f2-f7981ab15561%2Curn:srf:audio:167ab68f-85c9-3185-b153-2f69a965fa10%2Curn:srf:audio:23250c5c-98c7-3e76-8be1-b6e2fb33abf2%2Curn:srf:audio:3465899a-2498-3a88-84b7-72b96a655395%2Curn:srf:audio:4f2c4d4a-03d6-4916-9060-412e0abdc88d%2Curn:srf:audio:68a5cbe6-cb42-325a-8c61-947fc3045a2c%2Curn:srf:audio:701990d3-4a2d-4a28-90f0-0b3989471a56%2Curn:srf:audio:8BA4AFF7-1BE6-436E-91B4-C6B77C8DB88F%2Curn:srf:audio:8e002ca3-bee1-3f9c-b766-1636e50c2ce0%2Curn:srf:audio:9a436ba1-04ef-3543-b152-3204bc96dcce%2Curn:srf:audio:ac4d381c-8258-3d38-8462-2aba2050879a%2Curn:srf:audio:bcb1e468-9c98-3d62-adee-ad9471364cbb%2Curn:srf:audio:d533fe74-34fb-32e4-87c4-d495e0424268%2Curn:srf:audio:dd6dbea0-6033-3c5b-9f81-33d2b55feb54%2Curn:srf:video:020fa08e-09b2-45cf-813e-d598b5e7f7f2%2Curn:srf:video:067bb0e5-a99e-4363-8c7e-60a7999ec153%2Curn:srf:video:0d0f9a21-7ef9-4dc0-ab73-8c49f7593ced%2Curn:srf:video:1464b5bc-9794-4233-ba4a-743a172b3b88%2Curn:srf:video:2683a250-2e03-42c9-93ff-79d695b962c6%2Curn:srf:video:2762ef8f-d3c4-4a43-849d-dd79a59a1a6a%2Curn:srf:video:47c462a7-e568-452a-9145-e12abab58830%2Curn:srf:video:48bab1a5-b319-4f01-a9c6-17ecb2a061ee%2Curn:srf:video:4a42d987-2627-4057-8cd7-df22c1cf5693%2Curn:srf:video:4b105ebe-c0c5-4132-8833-cecf61425acb%2Curn:srf:video:4cd1e2ce-c0fe-4610-b895-ff5caac66d07%2Curn:srf:video:4d73cd0f-fdb8-401a-b5d1-60fcac79981c%2Curn:srf:video:53025ce5-465e-4945-ae1a-8d1381d78257%2Curn:srf:video:545693c3-4cdd-4b55-a7af-dab75195d44c%2Curn:srf:video:5545470c-c78b-4c00-b899-929d719c62b0%2Curn:srf:video:5f8f6614-48fc-45e2-9809-1819d634ce0c%2Curn:srf:video:6594f131-528d-4893-9fcd-18446bde6284%2Curn:srf:video:68f6e7d4-94db-4948-a984-26f488c11bad%2Curn:srf:video:6a303324-66ec-4a48-b95e-8e3a144cdaf0%2Curn:srf:video:6a35b982-ab03-4e2c-b868-24e1fc51aff6%2Curn:srf:video:72ec3308-4e9e-46c1-984e-8fbf4007af39%2Curn:srf:video:756dbe9f-f99e-4ea2-ab3d-c28e7e587aa7%2Curn:srf:video:87409e89-3759-4f93-8a03-56ff2ce4e24d"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "cef4oofzuaayof"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "media_batches_2",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "data": "${media_ids:json}",
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "(\n  $urns := $filter($, function($id) { $substring($id, 0, 4) = \"urn:\" });\n  $batches := $map([5..9], function($n) { $join($urns[[($n * 50)..($n * 50 + 49)]], \"%2C\") });\n  $list := $join($filter($batches, function($b) { $length($b) > 0 }), \",\");\n  $length($list) > 0 ? $list : ($count($urns) > 0 ? $urns[0] : \"urn:none\")\n)",
+            "source": "inline",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "data": "",
+              "method": "GET"
+            }
+          },
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": true,
+        "sort": 0,
+        "type": "query"
       }
     ]
   },
@@ -2328,5 +2651,5 @@
   "timezone": "Europe/Zurich",
   "title": "Daily Report",
   "uid": "fe3wlaan74740b",
-  "version": 77
+  "version": 80
 }

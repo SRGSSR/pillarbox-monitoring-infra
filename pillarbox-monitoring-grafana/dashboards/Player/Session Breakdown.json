@@ -51,14 +51,25 @@
   "panels": [
     {
       "datasource": {
-        "type": "grafana-opensearch-datasource",
-        "uid": "deoqp3q289nnkd"
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cef4oofzuaayof"
       },
+      "description": "Metadata from the Integration Layer. Empty when the media is no longer published or the player sent no media id.",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "fixedColor": "text",
-            "mode": "fixed"
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false,
+            "wrapText": false
           },
           "thresholds": {
             "mode": "absolute",
@@ -73,216 +84,1341 @@
               }
             ]
           }
-        }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Thumbnail"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "image"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 185
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "Invalid Date": {
+                        "color": "#808080",
+                        "index": 0,
+                        "text": "Unscheduled"
+                      }
+                    },
+                    "type": "value"
+                  },
+                  {
+                    "options": {
+                      "match": "null",
+                      "result": {
+                        "color": "#808080",
+                        "index": 1,
+                        "text": "Unscheduled"
+                      }
+                    },
+                    "type": "special"
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "text",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "media_id"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Play Media",
+                    "url": "https://demo.pillarbox.ch/?src=${__value.raw}&type=srgssr%2Furn"
+                  }
+                ]
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "pattern": ".*",
+                      "result": {
+                        "index": 0,
+                        "text": "Play Media"
+                      }
+                    },
+                    "type": "regex"
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 125
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Title"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Error breakdown for this media",
+                    "url": "/d/ae4i3rgkvpdkwd/error-breakdown-by-media?var-media_id=${media_id}&from=${__from}&to=${__to}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 8,
-        "w": 7,
+        "h": 3,
+        "w": 24,
         "x": 0,
         "y": 0
       },
-      "id": 11,
+      "id": 20,
       "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "horizontal",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "titleSize": 15,
-          "valueSize": 15
-        },
-        "textMode": "auto",
-        "wideLayout": true
+        "cellHeight": "md",
+        "enablePagination": false,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
-          "alias": "",
-          "bucketAggs": [],
-          "datasource": {
-            "type": "grafana-opensearch-datasource",
-            "uid": "deoqp3q289nnkd"
-          },
-          "metrics": [
+          "columns": [
             {
-              "id": "1",
-              "settings": {
-                "size": "500"
-              },
-              "type": "raw_data"
+              "selector": "title",
+              "text": "Title",
+              "type": "string"
+            },
+            {
+              "selector": "validFrom",
+              "text": "Valid From",
+              "type": "timestamp"
+            },
+            {
+              "selector": "validTo",
+              "text": "Valid To",
+              "type": "timestamp"
+            },
+            {
+              "selector": "imageUrl",
+              "text": "Thumbnail",
+              "type": "string"
+            },
+            {
+              "selector": "urn",
+              "text": "media_id",
+              "type": "string"
             }
           ],
-          "query": "event_name:START AND session_id:\"${session_id}\"",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cef4oofzuaayof"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
           "refId": "A",
-          "timeField": "@timestamp"
+          "root_selector": "mediaList",
+          "source": "url",
+          "type": "json",
+          "url": "/integrationlayer/2.0/mediaList/byUrns?urns=${media_id}",
+          "url_options": {
+            "data": "",
+            "method": "GET"
+          }
         }
       ],
       "title": "",
       "transformations": [
-        {
-          "id": "filterFieldsByName",
-          "options": {
-            "include": {
-              "names": [
-                "session.device.model",
-                "session.device.type",
-                "session.os.name",
-                "session.os.version",
-                "session.player.name",
-                "session.player.platform",
-                "session.player.version",
-                "session.screen.height",
-                "session.screen.width",
-                "session.browser.version",
-                "session.browser.name"
-              ]
-            }
-          }
-        },
         {
           "id": "organize",
           "options": {
             "excludeByName": {},
             "includeByName": {},
             "indexByName": {
-              "session.device.model": 1,
-              "session.device.type": 2,
-              "session.media.id": 5,
-              "session.media.origin": 7,
-              "session.media.source": 6,
-              "session.os.name": 8,
-              "session.os.version": 9,
-              "session.player.platform": 0,
-              "session.screen.height": 4,
-              "session.screen.width": 3
+              "Thumbnail": 0,
+              "Title": 1,
+              "Valid From": 3,
+              "Valid To": 4,
+              "media_id": 2
             },
             "renameByName": {
-              "session.device.model": "Device Model",
-              "session.device.type": "Device Type",
-              "session.media.id": "Media ID",
-              "session.media.origin": "Origin",
-              "session.media.source": "Media Source",
-              "session.os.name": "",
-              "session.player.name": "",
-              "session.player.platform": "",
-              "user_ip": "IP"
+              "Thumbnail": " ",
+              "media_id": "Demo"
             }
           }
-        },
-        {
-          "id": "calculateField",
-          "options": {
-            "alias": "Screen Size",
-            "binary": {
-              "left": "session.screen.width",
-              "right": "session.screen.height"
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "fegaynyd0mz9cc"
+      },
+      "description": "Failed to start: an error with no heartbeat before it. Failed during playback: an error after at least one heartbeat. No end event received: no STOP or ERROR and nothing for 3 minutes. Played, stalls and frame drops come from the last heartbeat or STOP.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "text",
+            "mode": "fixed"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
             },
-            "mode": "reduceRow",
-            "reduce": {
-              "include": [
-                "session.screen.height",
-                "session.screen.width"
-              ],
-              "reducer": "allValues"
-            }
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
           }
         },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "outcome"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Outcome"
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "Blocked": {
+                        "color": "orange",
+                        "index": 2,
+                        "text": "Blocked"
+                      },
+                      "Ended normally": {
+                        "color": "green",
+                        "index": 3,
+                        "text": "Ended normally"
+                      },
+                      "Failed during playback": {
+                        "color": "red",
+                        "index": 1,
+                        "text": "Failed during playback"
+                      },
+                      "Failed to start": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "Failed to start"
+                      },
+                      "No end event received": {
+                        "color": "#808080",
+                        "index": 5,
+                        "text": "No end event received"
+                      },
+                      "Session not found": {
+                        "color": "#808080",
+                        "index": 6,
+                        "text": "Session not found"
+                      },
+                      "Still running": {
+                        "color": "blue",
+                        "index": 4,
+                        "text": "Still running"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reason"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Reason"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "started"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Started"
+              },
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "length"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Session length"
+              },
+              {
+                "id": "unit",
+                "value": "dthms"
+              },
+              {
+                "id": "custom.width",
+                "value": 125
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "position"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Last position"
+              },
+              {
+                "id": "unit",
+                "value": "dthms"
+              },
+              {
+                "id": "custom.width",
+                "value": 115
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "played"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Played"
+              },
+              {
+                "id": "unit",
+                "value": "dthms"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "stalls"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Stalls"
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "stall_time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Stall time"
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "frame_drops"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Frame drops"
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "stream"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Stream"
+              },
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 24,
+        "x": 0,
+        "y": 3
+      },
+      "id": 21,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": false,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
         {
-          "id": "calculateField",
-          "options": {
-            "alias": "OS",
-            "mode": "reduceRow",
-            "reduce": {
-              "include": [
-                "session.os.name",
-                "session.os.version"
-              ],
-              "reducer": "allValues"
+          "columns": [
+            {
+              "selector": "outcome",
+              "text": "outcome",
+              "type": "string"
+            },
+            {
+              "selector": "reason",
+              "text": "reason",
+              "type": "string"
+            },
+            {
+              "selector": "started",
+              "text": "started",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "length",
+              "text": "length",
+              "type": "number"
+            },
+            {
+              "selector": "position",
+              "text": "position",
+              "type": "number"
+            },
+            {
+              "selector": "played",
+              "text": "played",
+              "type": "number"
+            },
+            {
+              "selector": "stalls",
+              "text": "stalls",
+              "type": "number"
+            },
+            {
+              "selector": "stall_time",
+              "text": "stall_time",
+              "type": "number"
+            },
+            {
+              "selector": "frame_drops",
+              "text": "frame_drops",
+              "type": "number"
+            },
+            {
+              "selector": "stream",
+              "text": "stream",
+              "type": "string"
             }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "fegaynyd0mz9cc"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $a := aggregations;\n  $err := $a.events.buckets[key = \"ERROR\"].last.hits.hits[0]._source;\n  $stat := $a.status.last.hits.hits[0]._source;\n  $beats := $a.events.buckets[key = \"HEARTBEAT\"].doc_count;\n  $stopped := $exists($a.events.buckets[key = \"STOP\"]);\n  $n := $sum([$a.events.buckets.doc_count, 0]);\n  $pos := $exists($err.data.position) ? $err.data.position : $stat.data.position;\n  $outcome := $n = 0 ? \"Session not found\"\n    : $exists($err) ? ($err.data.business_error = true ? \"Blocked\" : ($beats > 0 ? \"Failed during playback\" : \"Failed to start\"))\n    : $stopped ? \"Ended normally\"\n    : $millis() - $a.end.value < 180000 ? \"Still running\" : \"No end event received\";\n  {\n    \"outcome\": $outcome,\n    \"reason\": $exists($err) ? ($err.data.business_error = true ? $err.data.block_reason : $err.data.error_type) : null,\n    \"started\": $n > 0 ? $a.start.value : null,\n    \"length\": $n > 0 ? ($a.end.value - $a.start.value) / 1000 : null,\n    \"position\": $exists($pos) ? $pos / 1000 : null,\n    \"stream\": $exists($stat.data.stream_type) ? $stat.data.stream_type : null,\n    \"played\": $exists($stat.data.playback_duration) and $stat.data.playback_duration >= 0 and $stat.data.playback_duration < 604800000 ? $stat.data.playback_duration / 1000 : null,\n    \"stalls\": $exists($stat.data.stall.count) ? $stat.data.stall.count : null,\n    \"stall_time\": $exists($stat.data.stall.duration) ? $stat.data.stall.duration : null,\n    \"frame_drops\": $exists($stat.data.frame_drops) ? $stat.data.frame_drops : null\n  }\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"aggs\": {\n    \"start\": { \"min\": { \"field\": \"@timestamp\" } },\n    \"end\": { \"max\": { \"field\": \"@timestamp\" } },\n    \"events\": {\n      \"terms\": { \"field\": \"event_name\", \"size\": 10 },\n      \"aggs\": { \"last\": { \"top_hits\": { \"size\": 1, \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ] } } }\n    },\n    \"status\": {\n      \"filter\": { \"terms\": { \"event_name\": [\"HEARTBEAT\", \"STOP\"] } },\n      \"aggs\": { \"last\": { \"top_hits\": { \"size\": 1, \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ] } } }\n    }\n  }\n}",
+            "method": "POST"
           }
-        },
-        {
-          "id": "calculateField",
-          "options": {
-            "alias": "Player",
-            "mode": "reduceRow",
-            "reduce": {
-              "include": [
-                "session.player.platform",
-                "session.player.name",
-                "session.player.version"
-              ],
-              "reducer": "allValues"
-            }
-          }
-        },
-        {
-          "id": "calculateField",
-          "options": {
-            "alias": "Browser",
-            "mode": "reduceRow",
-            "reduce": {
-              "include": [
-                "session.browser.name",
-                "session.browser.version"
-              ],
-              "reducer": "allValues"
-            }
-          }
-        },
+        }
+      ],
+      "title": "",
+      "transformations": [
         {
           "id": "organize",
           "options": {
-            "excludeByName": {
-              "session.browser.name": true,
-              "session.browser.version": true,
-              "session.os.name": true,
-              "session.os.version": true,
-              "session.player.name": true,
-              "session.player.platform": true,
-              "session.player.version": true,
-              "session.screen.height": true,
-              "session.screen.width": true
-            },
+            "excludeByName": {},
             "includeByName": {},
             "indexByName": {
-              "Device Model": 2,
-              "Device Type": 3,
-              "OS": 13,
-              "Player": 0,
-              "Screen Size": 12,
-              "session.browser.name": 8,
-              "session.browser.version": 9,
-              "session.os.name": 6,
-              "session.os.version": 7,
-              "session.player.name": 10,
-              "session.player.platform": 1,
-              "session.player.version": 11,
-              "session.screen.height": 5,
-              "session.screen.width": 4
+              "frame_drops": 8,
+              "length": 3,
+              "outcome": 0,
+              "played": 5,
+              "position": 4,
+              "reason": 1,
+              "stall_time": 7,
+              "stalls": 6,
+              "started": 2,
+              "stream": 9
             },
             "renameByName": {}
           }
         }
       ],
-      "type": "stat"
+      "type": "table"
     },
     {
       "datasource": {
-        "type": "grafana-opensearch-datasource",
-        "uid": "deoqp3q289nnkd"
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "fegaynyd0mz9cc"
       },
       "fieldConfig": {
         "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "field"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": " "
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#808080",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "value"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "  "
+              },
+              {
+                "id": "custom.wrapText",
+                "value": true
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "Open",
+                    "url": "${__data.fields.url:raw}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "url"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom.viz",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 14,
+        "x": 0,
+        "y": 6
+      },
+      "id": 32,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": false,
+        "showHeader": false,
+        "showRowNumbers": false,
+        "sortBy": [],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "field",
+              "text": "field",
+              "type": "string"
+            },
+            {
+              "selector": "value",
+              "text": "value",
+              "type": "string"
+            },
+            {
+              "selector": "url",
+              "text": "url",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "fegaynyd0mz9cc"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $h := hits.hits[0]._source;\n  $s := $h.session;\n  $range := \"&from=${__from}&to=${__to}\";\n  $str := function($v) { $exists($v) and $v != null ? $string($v) : \"\" };\n  $both := function($a, $b) { $trim($str($a) & \" \" & $str($b)) };\n  $row := function($f, $v) { { \"field\": $f, \"value\": $v, \"url\": \"\" } };\n  $linked := function($f, $v, $u) { { \"field\": $f, \"value\": $v, \"url\": $u } };\n  $origin := $str($s.media.origin);\n  $flags := [\n    $s.embed = true ? \"Embedded player\",\n    $s.robot = true ? \"Robot\",\n    $s.datacenter = true ? \"Data center IP\"\n  ];\n  $rows := [\n    $row(\"Device\", $trim($both($s.device.model, $exists($s.device.type) ? \"(\" & $s.device.type & \")\"))),\n    $linked(\"Device ID\", $str($s.device.id), \"/d/celn8pqg1yuioe/device-id-breakdown?var-device_id=\" & $str($s.device.id) & $range),\n    $row(\"OS\", $both($s.os.name, $s.os.version)),\n    $row(\"Browser\", $both($s.browser.name, $s.browser.version)),\n    $row(\"Screen\", $exists($s.screen.width) ? $string($s.screen.width) & \" x \" & $string($s.screen.height) : \"\"),\n    $row(\"Player\", $both($s.player.name, $s.player.version) & \" (\" & $str($s.player.platform) & \")\"),\n    $row(\"Application\", $both($s.application.id, $s.application.version)),\n    $row(\"Player language\", $str($s.player.language)),\n    $linked(\"IP address\", $str($h.user_ip), \"/d/eec91oj0mcirka/ip-breakdown?var-user_ip=\" & $str($h.user_ip) & $range),\n    $linked(\"Media ID\", $str($s.media.id), \"/d/ae4i3rgkvpdkwd/error-breakdown-by-media?var-media_id=\" & $str($s.media.id) & $range),\n    $contains($origin, \"://\") ? $linked(\"Origin\", $split($substringAfter($origin, \"://\"), \"/\")[0], $origin) : $row(\"Origin\", $origin),\n    $row(\"DRM\", $exists($s.capabilities) ? $join($sort($each($s.capabilities, function($v, $k) { $trim($k & \" \" & ($exists($v.level) ? $v.level : \"\") & ($exists($v.hdcp) ? \" (HDCP \" & $v.hdcp & \")\" : \"\")) })), \", \") : \"\"),\n    $row(\"Flags\", $count($flags) > 0 ? $join($flags, \", \") : \"\")\n  ];\n  $exists($s) ? $rows[value != \"\"] : $row(\"Status\", \"Session not found\")\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 1,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"aggs\": { \"start\": { \"min\": { \"field\": \"@timestamp\" } } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Environment",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "field": 0,
+              "url": 2,
+              "value": 1
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cepet3yzpalfke"
+      },
+      "description": "Wait: what the user waited for. Request: how long each request took, which can be longer than the wait when content is preloaded. Only the timings sent by the player are shown.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": 0
+              },
+              {
+                "color": "green",
+                "value": 500
+              },
+              {
+                "color": "#EAB839",
+                "value": 1000
+              },
+              {
+                "color": "orange",
+                "value": 2000
+              },
+              {
+                "color": "red",
+                "value": 5000
+              }
+            ]
+          },
+          "unit": "ms"
+        }
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 10,
+        "x": 14,
+        "y": 6
+      },
+      "id": 31,
+      "options": {
+        "displayMode": "basic",
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "maxVizHeight": 300,
+        "minVizHeight": 16,
+        "minVizWidth": 8,
+        "namePlacement": "top",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "textMode": "auto",
+        "valueMode": "color"
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "step",
+              "text": "step",
+              "type": "string"
+            },
+            {
+              "selector": "value",
+              "text": "value",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $s := hits.hits[0]._source.session;\n  $row := function($n, $v) { $exists($v) ? { \"step\": $n, \"value\": $v } };\n  $rows := [\n    $row(\"Total wait\", $s.qoe_timings.total),\n    $row(\"Wait: metadata\", $s.qoe_timings.metadata),\n    $row(\"Wait: asset\", $s.qoe_timings.asset),\n    $row(\"Request: metadata\", $s.qos_timings.metadata),\n    $row(\"Request: token\", $s.qos_timings.token),\n    $row(\"Request: DRM\", $s.qos_timings.drm),\n    $row(\"Request: asset\", $s.qos_timings.asset)\n  ];\n  $rows\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 1,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"post_filter\": { \"terms\": { \"event_name\": [\"START\"] } },\n  \"aggs\": { \"start\": { \"min\": { \"field\": \"@timestamp\" } } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Load time",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "step": 0,
+              "value": 1
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "fegaynyd0mz9cc"
+      },
+      "description": "Average per interval. One point per 30 s, or longer intervals for sessions over 30 minutes.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "bps"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "elapsed"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Time in session"
+              },
+              {
+                "id": "unit",
+                "value": "dthms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "bandwidth"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Bandwidth"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "bitrate"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Bitrate"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "yellow",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 18
+      },
+      "id": 27,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "none"
+        },
+        "xField": "elapsed"
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "elapsed",
+              "text": "elapsed",
+              "type": "number"
+            },
+            {
+              "selector": "bandwidth",
+              "text": "bandwidth",
+              "type": "number"
+            },
+            {
+              "selector": "bitrate",
+              "text": "bitrate",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "fegaynyd0mz9cc"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $t0 := aggregations.start.value;\n  $ev := $reverse([hits.hits._source]);\n  $n := $count($ev);\n  $last := $n > 0 ? ($ev[-1].`@timestamp` - $t0) / 1000 : 0;\n  $step := 30 * $max([1, $ceil($last / 1800)]);\n  $num := function($v) { $exists($v) ? $v : 0 };\n  $points := $map($zip($ev, $append([{}], $ev)), function($p) { (\n    $d := $p[0].data;\n    $prev := $p[1].data;\n    {\n      \"k\": $string($floor(($p[0].`@timestamp` - $t0) / 1000 / $step + 0.1)),\n      \"bandwidth\": $d.bandwidth,\n      \"bitrate\": $d.bitrate,\n      \"buffer\": $d.buffered_duration,\n      \"stall_time\": $exists($d.stall.duration) ? $max([0, $d.stall.duration - $num($prev.stall.duration)]),\n      \"frame_drops\": $exists($d.frame_drops) ? $max([0, $d.frame_drops - $num($prev.frame_drops)])\n    }\n  ) });\n  $groups := $points{ k: {\n    \"bandwidth\": $count(bandwidth) > 0 ? $average(bandwidth) : null,\n    \"bitrate\": $count(bitrate) > 0 ? $average(bitrate) : null,\n    \"buffer\": $count(buffer) > 0 ? $min(buffer) / 1000 : null,\n    \"stall_time\": $count(stall_time) > 0 ? $sum(stall_time) : null,\n    \"frame_drops\": $count(frame_drops) > 0 ? $sum(frame_drops) : null\n  } };\n  $n = 0 ? [] : $map([0..($floor($last / $step + 0.1) + 0)], function($k) { (\n    $g := $lookup($groups, $string($k));\n    $or := function($v) { $exists($v) ? $v : null };\n    {\n      \"elapsed\": $k * $step,\n      \"bandwidth\": $or($g.bandwidth),\n      \"bitrate\": $or($g.bitrate),\n      \"buffer\": $or($g.buffer),\n      \"stall_time\": $or($g.stall_time),\n      \"frame_drops\": $or($g.frame_drops)\n    }\n  ) })\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 2000,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"post_filter\": { \"terms\": { \"event_name\": [\"HEARTBEAT\", \"STOP\"] } },\n  \"aggs\": { \"start\": { \"min\": { \"field\": \"@timestamp\" } } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Bandwidth and bitrate",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "bandwidth": 1,
+              "bitrate": 2,
+              "elapsed": 0
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "trend"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "fegaynyd0mz9cc"
+      },
+      "description": "Content ready to play ahead of the position, lowest value per interval. One point per 30 s, or longer intervals for sessions over 30 minutes.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 15,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "elapsed"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Time in session"
+              },
+              {
+                "id": "unit",
+                "value": "dthms"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "buffer"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Buffer"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "custom.gradientMode",
+                "value": "scheme"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": 0
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 10
+                    },
+                    {
+                      "color": "green",
+                      "value": 30
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 18
+      },
+      "id": 28,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "none"
+        },
+        "xField": "elapsed"
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "elapsed",
+              "text": "elapsed",
+              "type": "number"
+            },
+            {
+              "selector": "buffer",
+              "text": "buffer",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "fegaynyd0mz9cc"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $t0 := aggregations.start.value;\n  $ev := $reverse([hits.hits._source]);\n  $n := $count($ev);\n  $last := $n > 0 ? ($ev[-1].`@timestamp` - $t0) / 1000 : 0;\n  $step := 30 * $max([1, $ceil($last / 1800)]);\n  $num := function($v) { $exists($v) ? $v : 0 };\n  $points := $map($zip($ev, $append([{}], $ev)), function($p) { (\n    $d := $p[0].data;\n    $prev := $p[1].data;\n    {\n      \"k\": $string($floor(($p[0].`@timestamp` - $t0) / 1000 / $step + 0.1)),\n      \"bandwidth\": $d.bandwidth,\n      \"bitrate\": $d.bitrate,\n      \"buffer\": $d.buffered_duration,\n      \"stall_time\": $exists($d.stall.duration) ? $max([0, $d.stall.duration - $num($prev.stall.duration)]),\n      \"frame_drops\": $exists($d.frame_drops) ? $max([0, $d.frame_drops - $num($prev.frame_drops)])\n    }\n  ) });\n  $groups := $points{ k: {\n    \"bandwidth\": $count(bandwidth) > 0 ? $average(bandwidth) : null,\n    \"bitrate\": $count(bitrate) > 0 ? $average(bitrate) : null,\n    \"buffer\": $count(buffer) > 0 ? $min(buffer) / 1000 : null,\n    \"stall_time\": $count(stall_time) > 0 ? $sum(stall_time) : null,\n    \"frame_drops\": $count(frame_drops) > 0 ? $sum(frame_drops) : null\n  } };\n  $n = 0 ? [] : $map([0..($floor($last / $step + 0.1) + 0)], function($k) { (\n    $g := $lookup($groups, $string($k));\n    $or := function($v) { $exists($v) ? $v : null };\n    {\n      \"elapsed\": $k * $step,\n      \"bandwidth\": $or($g.bandwidth),\n      \"bitrate\": $or($g.bitrate),\n      \"buffer\": $or($g.buffer),\n      \"stall_time\": $or($g.stall_time),\n      \"frame_drops\": $or($g.frame_drops)\n    }\n  ) })\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 2000,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"post_filter\": { \"terms\": { \"event_name\": [\"HEARTBEAT\", \"STOP\"] } },\n  \"aggs\": { \"start\": { \"min\": { \"field\": \"@timestamp\" } } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Buffer",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "buffer": 1,
+              "elapsed": 0
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "trend"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "fegaynyd0mz9cc"
+      },
+      "description": "Time spent stalled in each interval, not the running total. One bar per 30 s, or longer intervals for sessions over 30 minutes.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 1,
+            "barWidthFactor": 0.9,
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 0,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "showValues": false,
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -298,252 +1434,29 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Metadata"
+              "options": "elapsed"
             },
             "properties": [
               {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "#EAB839",
-                      "value": 500
-                    },
-                    {
-                      "color": "red",
-                      "value": 1000
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Asset"
-            },
-            "properties": [
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "#EAB839",
-                      "value": 1000
-                    },
-                    {
-                      "color": "red",
-                      "value": 1500
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Total"
-            },
-            "properties": [
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "#EAB839",
-                      "value": 1700
-                    },
-                    {
-                      "color": "red",
-                      "value": 2900
-                    }
-                  ]
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 4,
-        "x": 7,
-        "y": 0
-      },
-      "id": 2,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "area",
-        "justifyMode": "center",
-        "orientation": "horizontal",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [],
-          "fields": "/.*/",
-          "values": true
-        },
-        "showPercentChange": false,
-        "text": {
-          "titleSize": 20,
-          "valueSize": 20
-        },
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "13.2.2",
-      "targets": [
-        {
-          "alias": "",
-          "bucketAggs": [],
-          "datasource": {
-            "type": "grafana-opensearch-datasource",
-            "uid": "deoqp3q289nnkd"
-          },
-          "metrics": [
-            {
-              "id": "1",
-              "settings": {
-                "size": "500"
+                "id": "displayName",
+                "value": "Time in session"
               },
-              "type": "raw_data"
-            }
-          ],
-          "query": "event_name:START AND session_id:\"${session_id}\"",
-          "refId": "A",
-          "timeField": "@timestamp"
-        }
-      ],
-      "title": "Load Time",
-      "transformations": [
-        {
-          "id": "filterFieldsByName",
-          "options": {
-            "include": {
-              "names": [
-                "session.qoe_timings.metadata",
-                "session.qoe_timings.asset",
-                "session.qoe_timings.total",
-                "session_id",
-                "@timestamp"
-              ]
-            }
-          }
-        },
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "@timestamp": true,
-              "session_id": true
-            },
-            "includeByName": {},
-            "indexByName": {
-              "@timestamp": 1,
-              "session.player_position": 2,
-              "session_id": 0
-            },
-            "renameByName": {
-              "@timestamp": "Time",
-              "data.bitrate": "Bitrate",
-              "session.player_position": "Position",
-              "session.qoe_timings.asset": "Asset",
-              "session.qoe_timings.metadata": "Metadata",
-              "session.qoe_timings.total": "Total",
-              "session_id": "Session"
-            }
-          }
-        },
-        {
-          "id": "reduce",
-          "options": {
-            "includeTimeField": false,
-            "mode": "reduceFields",
-            "reducers": [
-              "firstNotNull"
-            ]
-          }
-        }
-      ],
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "grafana-opensearch-datasource"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "bars",
-            "fillOpacity": 100,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "showValues": false,
-            "spanNulls": true,
-            "stacking": {
-              "group": "A",
-              "mode": "normal"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "decimals": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
               {
-                "color": "green",
-                "value": 0
+                "id": "unit",
+                "value": "dthms"
               }
             ]
-          }
-        },
-        "overrides": [
+          },
           {
             "matcher": {
               "id": "byName",
-              "options": "ERROR"
+              "options": "stall_time"
             },
             "properties": [
+              {
+                "id": "displayName",
+                "value": "Stall time"
+              },
               {
                 "id": "color",
                 "value": {
@@ -552,47 +1465,171 @@
                 }
               }
             ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 26
+      },
+      "id": 29,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "none"
+        },
+        "xField": "elapsed"
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "elapsed",
+              "text": "elapsed",
+              "type": "number"
+            },
+            {
+              "selector": "stall_time",
+              "text": "stall_time",
+              "type": "number"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "fegaynyd0mz9cc"
           },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $t0 := aggregations.start.value;\n  $ev := $reverse([hits.hits._source]);\n  $n := $count($ev);\n  $last := $n > 0 ? ($ev[-1].`@timestamp` - $t0) / 1000 : 0;\n  $step := 30 * $max([1, $ceil($last / 1800)]);\n  $num := function($v) { $exists($v) ? $v : 0 };\n  $points := $map($zip($ev, $append([{}], $ev)), function($p) { (\n    $d := $p[0].data;\n    $prev := $p[1].data;\n    {\n      \"k\": $string($floor(($p[0].`@timestamp` - $t0) / 1000 / $step + 0.1)),\n      \"bandwidth\": $d.bandwidth,\n      \"bitrate\": $d.bitrate,\n      \"buffer\": $d.buffered_duration,\n      \"stall_time\": $exists($d.stall.duration) ? $max([0, $d.stall.duration - $num($prev.stall.duration)]),\n      \"frame_drops\": $exists($d.frame_drops) ? $max([0, $d.frame_drops - $num($prev.frame_drops)])\n    }\n  ) });\n  $groups := $points{ k: {\n    \"bandwidth\": $count(bandwidth) > 0 ? $average(bandwidth) : null,\n    \"bitrate\": $count(bitrate) > 0 ? $average(bitrate) : null,\n    \"buffer\": $count(buffer) > 0 ? $min(buffer) / 1000 : null,\n    \"stall_time\": $count(stall_time) > 0 ? $sum(stall_time) : null,\n    \"frame_drops\": $count(frame_drops) > 0 ? $sum(frame_drops) : null\n  } };\n  $n = 0 ? [] : $map([0..($floor($last / $step + 0.1) + 1)], function($k) { (\n    $g := $lookup($groups, $string($k));\n    $or := function($v) { $exists($v) ? $v : null };\n    {\n      \"elapsed\": $k * $step,\n      \"bandwidth\": $or($g.bandwidth),\n      \"bitrate\": $or($g.bitrate),\n      \"buffer\": $or($g.buffer),\n      \"stall_time\": $or($g.stall_time),\n      \"frame_drops\": $or($g.frame_drops)\n    }\n  ) })\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 2000,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"post_filter\": { \"terms\": { \"event_name\": [\"HEARTBEAT\", \"STOP\"] } },\n  \"aggs\": { \"start\": { \"min\": { \"field\": \"@timestamp\" } } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Stall time",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "elapsed": 0,
+              "stall_time": 1
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "trend"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "fegaynyd0mz9cc"
+      },
+      "description": "Frames dropped in each interval, not the running total. One bar per 30 s, or longer intervals for sessions over 30 minutes.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "barAlignment": 1,
+            "barWidthFactor": 0.9,
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 0,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "showValues": false,
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
           {
             "matcher": {
               "id": "byName",
-              "options": "START"
+              "options": "elapsed"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "fixedColor": "purple",
-                  "mode": "fixed"
-                }
+                "id": "displayName",
+                "value": "Time in session"
+              },
+              {
+                "id": "unit",
+                "value": "dthms"
               }
             ]
           },
           {
             "matcher": {
               "id": "byName",
-              "options": "HEARTBEAT"
+              "options": "frame_drops"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "fixedColor": "blue",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "STOP"
-            },
-            "properties": [
+                "id": "displayName",
+                "value": "Frame drops"
+              },
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "green",
+                  "fixedColor": "orange",
                   "mode": "fixed"
                 }
               }
@@ -602,109 +1639,107 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 13,
-        "x": 11,
-        "y": 0
+        "w": 12,
+        "x": 12,
+        "y": 26
       },
-      "id": 3,
+      "id": 36,
       "options": {
-        "annotations": {
-          "clustering": -1,
-          "multiLane": false
-        },
         "legend": {
           "calcs": [],
           "displayMode": "list",
-          "enableFacetedFilter": false,
-          "overflow": "ellipsis",
-          "placement": "right",
-          "showLegend": true
+          "placement": "bottom",
+          "showLegend": false
         },
         "tooltip": {
           "hideZeros": false,
-          "mode": "single",
+          "mode": "multi",
           "sort": "none"
-        }
+        },
+        "xField": "elapsed"
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
-          "alias": "",
-          "bucketAggs": [
+          "columns": [
             {
-              "field": "event_name",
-              "id": "2",
-              "settings": {
-                "min_doc_count": "1",
-                "order": "desc",
-                "orderBy": "_count",
-                "size": "10"
-              },
-              "type": "terms"
+              "selector": "elapsed",
+              "text": "elapsed",
+              "type": "number"
             },
             {
-              "field": "@timestamp",
-              "id": "1",
-              "settings": {
-                "interval": "$interval"
-              },
-              "type": "date_histogram"
+              "selector": "frame_drops",
+              "text": "frame_drops",
+              "type": "number"
             }
           ],
           "datasource": {
-            "type": "grafana-opensearch-datasource"
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "fegaynyd0mz9cc"
           },
-          "metrics": [
-            {
-              "id": "1",
-              "type": "count"
-            }
-          ],
-          "query": "session_id:\"${session_id}\"",
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
           "refId": "A",
-          "timeField": "@timestamp"
+          "root_selector": "(\n  $t0 := aggregations.start.value;\n  $ev := $reverse([hits.hits._source]);\n  $n := $count($ev);\n  $last := $n > 0 ? ($ev[-1].`@timestamp` - $t0) / 1000 : 0;\n  $step := 30 * $max([1, $ceil($last / 1800)]);\n  $num := function($v) { $exists($v) ? $v : 0 };\n  $points := $map($zip($ev, $append([{}], $ev)), function($p) { (\n    $d := $p[0].data;\n    $prev := $p[1].data;\n    {\n      \"k\": $string($floor(($p[0].`@timestamp` - $t0) / 1000 / $step + 0.1)),\n      \"bandwidth\": $d.bandwidth,\n      \"bitrate\": $d.bitrate,\n      \"buffer\": $d.buffered_duration,\n      \"stall_time\": $exists($d.stall.duration) ? $max([0, $d.stall.duration - $num($prev.stall.duration)]),\n      \"frame_drops\": $exists($d.frame_drops) ? $max([0, $d.frame_drops - $num($prev.frame_drops)])\n    }\n  ) });\n  $groups := $points{ k: {\n    \"bandwidth\": $count(bandwidth) > 0 ? $average(bandwidth) : null,\n    \"bitrate\": $count(bitrate) > 0 ? $average(bitrate) : null,\n    \"buffer\": $count(buffer) > 0 ? $min(buffer) / 1000 : null,\n    \"stall_time\": $count(stall_time) > 0 ? $sum(stall_time) : null,\n    \"frame_drops\": $count(frame_drops) > 0 ? $sum(frame_drops) : null\n  } };\n  $n = 0 ? [] : $map([0..($floor($last / $step + 0.1) + 1)], function($k) { (\n    $g := $lookup($groups, $string($k));\n    $or := function($v) { $exists($v) ? $v : null };\n    {\n      \"elapsed\": $k * $step,\n      \"bandwidth\": $or($g.bandwidth),\n      \"bitrate\": $or($g.bitrate),\n      \"buffer\": $or($g.buffer),\n      \"stall_time\": $or($g.stall_time),\n      \"frame_drops\": $or($g.frame_drops)\n    }\n  ) })\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 2000,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"post_filter\": { \"terms\": { \"event_name\": [\"HEARTBEAT\", \"STOP\"] } },\n  \"aggs\": { \"start\": { \"min\": { \"field\": \"@timestamp\" } } }\n}",
+            "method": "POST"
+          }
         }
       ],
-      "title": "Event timeline",
+      "title": "Frame drops",
       "transformations": [
         {
           "id": "organize",
           "options": {
-            "excludeByName": {
-              "@timestamp": false
-            },
+            "excludeByName": {},
             "includeByName": {},
-            "indexByName": {},
-            "renameByName": {
-              "@timestamp": "",
-              "event_name": "Event"
-            }
+            "indexByName": {
+              "elapsed": 0,
+              "frame_drops": 1
+            },
+            "renameByName": {}
           }
         }
       ],
-      "type": "timeseries"
+      "type": "trend"
     },
     {
       "datasource": {
-        "type": "grafana-opensearch-datasource",
-        "uid": "deoqp3q289nnkd"
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cepet3yzpalfke"
       },
+      "description": "HTTP status, media error and detail are read from the error log when present. When the log has several, the last one is shown.",
       "fieldConfig": {
         "defaults": {
           "color": {
             "fixedColor": "text",
             "mode": "fixed"
           },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "text",
                 "value": 0
-              },
-              {
-                "color": "red",
-                "value": 80
               }
             ]
           }
@@ -713,24 +1748,28 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "IP"
+              "options": "field"
             },
             "properties": [
               {
-                "id": "links",
-                "value": [
-                  {
-                    "targetBlank": true,
-                    "title": "",
-                    "url": "/d/eec91oj0mcirka/ip-breakdown?var-user_ip=${__value.text}&from=${__from}&to=${__to}"
-                  }
-                ]
+                "id": "displayName",
+                "value": " "
+              },
+              {
+                "id": "custom.width",
+                "value": 130
               },
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "blue",
+                  "fixedColor": "#808080",
                   "mode": "fixed"
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
                 }
               }
             ]
@@ -738,73 +1777,39 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Origin"
+              "options": "value"
             },
             "properties": [
               {
-                "id": "links",
-                "value": [
-                  {
-                    "targetBlank": true,
-                    "title": "",
-                    "url": "${__value.text}"
-                  }
-                ]
+                "id": "displayName",
+                "value": "  "
               },
               {
-                "id": "color",
+                "id": "custom.cellOptions",
                 "value": {
-                  "fixedColor": "blue",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Media ID"
-            },
-            "properties": [
-              {
-                "id": "links",
-                "value": [
-                  {
-                    "targetBlank": true,
-                    "title": "Play media",
-                    "url": "https://demo.pillarbox.ch/?src=${__value.raw}&type=srgssr%2Furn"
-                  }
-                ]
-              },
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "blue",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Device"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "blue",
-                  "mode": "fixed"
+                  "type": "color-text"
                 }
               },
               {
-                "id": "links",
+                "id": "custom.wrapText",
+                "value": true
+              },
+              {
+                "id": "custom.inspect",
+                "value": true
+              },
+              {
+                "id": "mappings",
                 "value": [
                   {
-                    "targetBlank": true,
-                    "title": "",
-                    "url": "/d/celn8pqg1yuioe/device-id-breakdown?var-device_id=${__value.text}&from=${__from}&to=${__to}&var-interval=$__auto\n"
+                    "options": {
+                      "No error reported in this session": {
+                        "color": "green",
+                        "index": 0,
+                        "text": "No error reported in this session"
+                      }
+                    },
+                    "type": "value"
                   }
                 ]
               }
@@ -813,933 +1818,897 @@
         ]
       },
       "gridPos": {
-        "h": 4,
-        "w": 24,
+        "h": 11,
+        "w": 10,
         "x": 0,
-        "y": 8
+        "y": 34
       },
-      "id": 7,
+      "id": 22,
       "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "horizontal",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "titleSize": 15,
-          "valueSize": 15
-        },
-        "textMode": "auto",
-        "wideLayout": true
+        "cellHeight": "sm",
+        "enablePagination": false,
+        "showHeader": false,
+        "showRowNumbers": false,
+        "sortBy": [],
+        "zebraStriping": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
-          "alias": "",
-          "bucketAggs": [],
-          "datasource": {
-            "type": "grafana-opensearch-datasource",
-            "uid": "deoqp3q289nnkd"
-          },
-          "metrics": [
+          "columns": [
             {
-              "id": "1",
-              "settings": {
-                "size": "500"
-              },
-              "type": "raw_data"
+              "selector": "field",
+              "text": "field",
+              "type": "string"
+            },
+            {
+              "selector": "value",
+              "text": "value",
+              "type": "string"
             }
           ],
-          "query": "event_name:START AND session_id:\"${session_id}\"",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
           "refId": "A",
-          "timeField": "@timestamp"
+          "root_selector": "(\n  $t0 := aggregations.start.value;\n  $errors := $reverse([hits.hits._source]);\n  $n := $count($errors);\n  $last := function($m) { $count($m) > 0 ? $m[-1].groups[0] : \"\" };\n  $clock := function($s) { $pad($string($floor($s / 3600)), -2, \"0\") & \":\" & $pad($string($floor(($s % 3600) / 60)), -2, \"0\") & \":\" & $pad($string($floor($s % 60)), -2, \"0\") };\n  $row := function($f, $v) { $exists($v) and $v != \"\" ? { \"field\": $f, \"value\": $string($v) } };\n  $all := $map($errors, function($e, $i) { (\n    $d := $e.data;\n    $log := $exists($d.log) ? $string($d.log) : \"\";\n    $http := $last([$match($log, /\"(?:httpStatusCode|status)\" *: *([0-9]{3})/)]);\n    $code := $last([$match($exists($d.message) ? $d.message : \"\", /Response code: ([0-9]+)/)]);\n    [\n      $n > 1 ? $row(\"Error\", $string($i + 1) & \" of \" & $string($n)),\n      $row(\"Type\", $d.error_type),\n      $row(\"Block reason\", $d.block_reason),\n      $row(\"Message\", $d.message),\n      $row(\"Name\", $d.name),\n      $row(\"HTTP status\", $http != \"\" ? $http : $code),\n      $row(\"Media error\", $last([$match($log, /[(]CODE:(-?[0-9]+ [A-Za-z_]+)[)]/)])),\n      $row(\"Detail\", $last([$match($log, /\"detailedMessage\":\"([^\"]+)\"/)])),\n      $row(\"After\", $clock(($e.`@timestamp` - $t0) / 1000) & \" in session\"),\n      $row(\"Position\", $exists($d.position) and $d.position >= 0 ? $clock($d.position / 1000) & \" in media\"),\n      $row(\"URL\", $d.url),\n      $row(\"VPN\", $exists($d.vpn) ? ($d.vpn ? \"Yes\" : \"No\")),\n      $sort($each($d.headers, function($v, $k) { $row(\"Header \" & $k, $v) }), function($a, $b) { $a.field > $b.field })\n    ]\n  ) });\n  $n = 0 ? { \"field\": \"Status\", \"value\": $t0 > 0 ? \"No error reported in this session\" : \"Session not found\" }\n    : $reduce($all, $append)\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 20,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"post_filter\": { \"terms\": { \"event_name\": [\"ERROR\"] } },\n  \"aggs\": { \"start\": { \"min\": { \"field\": \"@timestamp\" } } }\n}",
+            "method": "POST"
+          }
         }
       ],
-      "title": "",
+      "title": "Error",
       "transformations": [
-        {
-          "id": "filterFieldsByName",
-          "options": {
-            "include": {
-              "names": [
-                "session.media.id",
-                "session.media.origin",
-                "user_ip",
-                "session.device.id"
-              ]
-            }
-          }
-        },
         {
           "id": "organize",
           "options": {
             "excludeByName": {},
             "includeByName": {},
             "indexByName": {
-              "session.device.model": 1,
-              "session.device.type": 2,
-              "session.media.id": 5,
-              "session.media.origin": 7,
-              "session.media.source": 6,
-              "session.os.name": 8,
-              "session.os.version": 9,
-              "session.player.platform": 0,
-              "session.screen.height": 4,
-              "session.screen.width": 3
+              "field": 0,
+              "value": 1
             },
-            "renameByName": {
-              "session.device.id": "Device",
-              "session.device.model": "Device Model",
-              "session.device.type": "Device Type",
-              "session.media.id": "Media ID",
-              "session.media.origin": "Origin",
-              "session.media.source": "Media Source",
-              "session.os.name": "",
-              "session.player.name": "",
-              "session.player.platform": "Player Platform",
-              "user_ip": "IP"
-            }
+            "renameByName": {}
           }
         }
       ],
-      "type": "stat"
+      "type": "table"
     },
     {
       "datasource": {
-        "type": "grafana-opensearch-datasource"
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cepet3yzpalfke"
       },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Duration"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "dtdurationms"
-              },
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Stall Duration"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "dtdurationms"
-              },
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "red",
-                      "value": 10
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Stall Count"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "none"
-              },
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "#EAB839",
-                      "value": 1
-                    },
-                    {
-                      "color": "red",
-                      "value": 5
-                    }
-                  ]
-                }
-              }
-            ]
-          }
-        ]
-      },
+      "description": "The full log sent with the error: player history on Web, stack trace on Android. Apple players send no log.",
       "gridPos": {
-        "h": 9,
-        "w": 4,
-        "x": 0,
-        "y": 12
+        "h": 11,
+        "w": 14,
+        "x": 10,
+        "y": 34
       },
-      "id": 1,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "horizontal",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "titleSize": 20,
-          "valueSize": 20
-        },
-        "textMode": "value_and_name",
-        "wideLayout": true
-      },
-      "pluginVersion": "13.2.2",
-      "targets": [
-        {
-          "alias": "",
-          "bucketAggs": [],
-          "datasource": {
-            "type": "grafana-opensearch-datasource"
-          },
-          "metrics": [
-            {
-              "id": "1",
-              "settings": {
-                "size": "500"
-              },
-              "type": "raw_data"
-            }
-          ],
-          "query": "NOT event_name:START AND NOT event_name:ERROR AND session_id:\"${session_id}\"",
-          "refId": "A",
-          "timeField": "@timestamp"
-        }
-      ],
-      "title": "Last Metrics",
-      "transformations": [
-        {
-          "id": "filterFieldsByName",
-          "options": {
-            "include": {
-              "names": [
-                "@timestamp",
-                "data.playback_duration",
-                "data.stall.count",
-                "data.stall.duration",
-                "session_id"
-              ]
-            }
-          }
-        },
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "@timestamp": false,
-              "@timestamp (lastNotNull)": true,
-              "session_id": true
-            },
-            "includeByName": {},
-            "indexByName": {
-              "@timestamp (lastNotNull)": 3,
-              "data.bandwidth (lastNotNull)": 2,
-              "data.bitrate (lastNotNull)": 1,
-              "data.buffer_duration (lastNotNull)": 4,
-              "data.playback_duration (lastNotNull)": 7,
-              "data.stall.count (lastNotNull)": 5,
-              "data.stall.duration (lastNotNull)": 6,
-              "session_id": 0
-            },
-            "renameByName": {
-              "@timestamp": "",
-              "@timestamp (firstNotNull)": "Started",
-              "@timestamp (lastNotNull)": "Last Updated",
-              "data.bandwidth": "Bandwidth",
-              "data.bandwidth (lastNotNull)": "Bandwidth",
-              "data.bitrate": "Bitrate",
-              "data.bitrate (lastNotNull)": "Bitrate",
-              "data.buffer_duration": "Buffer Duration",
-              "data.buffer_duration (lastNotNull)": "Buffer Duration",
-              "data.playback_duration": "Duration",
-              "data.playback_duration (firstNotNull)": "Playback Duration",
-              "data.playback_duration (lastNotNull)": "Playback Duration",
-              "data.stall.count": "Stall Count",
-              "data.stall.count (lastNotNull)": "Stall Count",
-              "data.stall.duration": "Stall Duration",
-              "data.stall.duration (lastNotNull)": "Stall Duration",
-              "session_id": "Session"
-            }
-          }
-        },
-        {
-          "id": "reduce",
-          "options": {
-            "includeTimeField": false,
-            "mode": "reduceFields",
-            "reducers": [
-              "firstNotNull"
-            ]
-          }
-        }
-      ],
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "grafana-opensearch-datasource"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              }
-            ]
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Buffer duration"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "dtdurationms"
-              },
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "red",
-                      "value": 0
-                    },
-                    {
-                      "color": "#EAB839",
-                      "value": 10000
-                    },
-                    {
-                      "color": "green",
-                      "value": 30000
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Last Position"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "dtdurationms"
-              },
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Stall Count"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "none"
-              },
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": 0
-                    },
-                    {
-                      "color": "#EAB839",
-                      "value": 1
-                    },
-                    {
-                      "color": "red",
-                      "value": 5
-                    }
-                  ]
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 9,
-        "w": 4,
-        "x": 4,
-        "y": 12
-      },
-      "id": 9,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "horizontal",
-        "percentChangeColorMode": "standard",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "titleSize": 20,
-          "valueSize": 20
-        },
-        "textMode": "value_and_name",
-        "wideLayout": true
-      },
-      "pluginVersion": "13.2.2",
-      "targets": [
-        {
-          "alias": "",
-          "bucketAggs": [],
-          "datasource": {
-            "type": "grafana-opensearch-datasource"
-          },
-          "metrics": [
-            {
-              "id": "1",
-              "settings": {
-                "size": "500"
-              },
-              "type": "raw_data"
-            }
-          ],
-          "query": "NOT event_name:START AND NOT event_name:ERROR AND session_id:\"${session_id}\"",
-          "refId": "A",
-          "timeField": "@timestamp"
-        }
-      ],
-      "title": "Last Metrics",
-      "transformations": [
-        {
-          "id": "filterFieldsByName",
-          "options": {
-            "include": {
-              "names": [
-                "@timestamp",
-                "session_id",
-                "data.frame_drops",
-                "data.buffered_duration",
-                "data.position"
-              ]
-            }
-          }
-        },
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "@timestamp": false,
-              "@timestamp (lastNotNull)": true,
-              "session_id": true
-            },
-            "includeByName": {},
-            "indexByName": {
-              "@timestamp (lastNotNull)": 3,
-              "data.bandwidth (lastNotNull)": 2,
-              "data.bitrate (lastNotNull)": 1,
-              "data.buffer_duration (lastNotNull)": 4,
-              "data.playback_duration (lastNotNull)": 7,
-              "data.stall.count (lastNotNull)": 5,
-              "data.stall.duration (lastNotNull)": 6,
-              "session_id": 0
-            },
-            "renameByName": {
-              "@timestamp": "",
-              "@timestamp (firstNotNull)": "Started",
-              "@timestamp (lastNotNull)": "Last Updated",
-              "data.bandwidth": "Bandwidth",
-              "data.bandwidth (lastNotNull)": "Bandwidth",
-              "data.bitrate": "Bitrate",
-              "data.bitrate (lastNotNull)": "Bitrate",
-              "data.buffer_duration": "Buffer Duration",
-              "data.buffer_duration (lastNotNull)": "Buffer Duration",
-              "data.buffered_duration": "Buffer duration",
-              "data.frame_drops": "Frame drops",
-              "data.playback_duration": "Duration",
-              "data.playback_duration (firstNotNull)": "Playback Duration",
-              "data.playback_duration (lastNotNull)": "Playback Duration",
-              "data.position": "Last Position",
-              "data.stall.count": "Stall Count",
-              "data.stall.count (lastNotNull)": "Stall Count",
-              "data.stall.duration": "Stall Duration",
-              "data.stall.duration (lastNotNull)": "Stall Duration",
-              "session_id": "Session"
-            }
-          }
-        },
-        {
-          "id": "reduce",
-          "options": {
-            "includeTimeField": false,
-            "mode": "reduceFields",
-            "reducers": [
-              "firstNotNull"
-            ]
-          }
-        }
-      ],
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "grafana-opensearch-datasource"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "showValues": false,
-            "spanNulls": true,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Bitrate"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "yellow",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 9,
-        "w": 8,
-        "x": 8,
-        "y": 12
-      },
-      "id": 6,
-      "options": {
-        "annotations": {
-          "clustering": -1,
-          "multiLane": false
-        },
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "enableFacetedFilter": false,
-          "overflow": "ellipsis",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "tooltip": {
-          "hideZeros": false,
-          "maxHeight": 600,
-          "mode": "single",
-          "sort": "none"
-        }
-      },
-      "pluginVersion": "13.2.2",
-      "targets": [
-        {
-          "alias": "Bitrate",
-          "bucketAggs": [
-            {
-              "field": "@timestamp",
-              "id": "2",
-              "settings": {
-                "interval": "$interval"
-              },
-              "type": "date_histogram"
-            }
-          ],
-          "datasource": {
-            "type": "grafana-opensearch-datasource"
-          },
-          "metrics": [
-            {
-              "field": "data.bitrate",
-              "id": "1",
-              "type": "avg"
-            }
-          ],
-          "query": "event_name:(HEARTBEAT OR STOP) AND session_id:\"${session_id}\"",
-          "refId": "A",
-          "timeField": "@timestamp"
-        }
-      ],
-      "title": "Average bitrate",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "grafana-opensearch-datasource"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "showValues": false,
-            "spanNulls": true,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Bandwidth"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "blue",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Bitrate"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "yellow",
-                  "mode": "fixed"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 9,
-        "w": 8,
-        "x": 16,
-        "y": 12
-      },
-      "id": 10,
-      "options": {
-        "annotations": {
-          "clustering": -1,
-          "multiLane": false
-        },
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "enableFacetedFilter": false,
-          "overflow": "ellipsis",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "tooltip": {
-          "hideZeros": false,
-          "maxHeight": 600,
-          "mode": "single",
-          "sort": "none"
-        }
-      },
-      "pluginVersion": "13.2.2",
-      "targets": [
-        {
-          "alias": "Bandwidth",
-          "bucketAggs": [
-            {
-              "field": "@timestamp",
-              "id": "2",
-              "settings": {
-                "interval": "$interval"
-              },
-              "type": "date_histogram"
-            }
-          ],
-          "datasource": {
-            "type": "grafana-opensearch-datasource"
-          },
-          "metrics": [
-            {
-              "field": "data.bandwidth",
-              "id": "1",
-              "type": "avg"
-            }
-          ],
-          "query": "event_name:(HEARTBEAT OR STOP) AND session_id:\"${session_id}\"",
-          "refId": "B",
-          "timeField": "@timestamp"
-        }
-      ],
-      "title": "Average bandwidth",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "grafana-opensearch-datasource"
-      },
-      "gridPos": {
-        "h": 13,
-        "w": 24,
-        "x": 0,
-        "y": 21
-      },
-      "id": 8,
+      "id": 23,
       "options": {
         "dedupStrategy": "none",
-        "detailsMode": "sidebar",
+        "detailsMode": "inline",
         "enableInfiniteScrolling": false,
         "enableLogDetails": true,
-        "fontSize": "default",
+        "fontSize": "small",
+        "prettifyLogMessage": true,
+        "showCommonLabels": false,
+        "showControls": false,
+        "showFieldSelector": false,
+        "showLabels": false,
+        "showLevel": false,
+        "showLogAttributes": false,
+        "showTime": false,
+        "sortOrder": "Ascending",
+        "syntaxHighlighting": true,
+        "timestampResolution": "ms",
+        "unwrappedColumns": false,
+        "wrapLogMessage": true
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "log",
+              "text": "log",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "$map($reverse([hits.hits._source]), function($e) {\n  {\n    \"time\": $e.`@timestamp`,\n    \"log\": $exists($e.data.log) and $string($e.data.log) != \"\" ? $string($e.data.log) : \"This player sent no log with the error.\"\n  }\n})",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 20,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"post_filter\": { \"terms\": { \"event_name\": [\"ERROR\"] } },\n  \"aggs\": { \"start\": { \"min\": { \"field\": \"@timestamp\" } } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Error log",
+      "type": "logs"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "fegaynyd0mz9cc"
+      },
+      "description": "Latest 500 events, newest first. Stalls and frame drops are running totals.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Time"
+              },
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "elapsed"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "In session"
+              },
+              {
+                "id": "unit",
+                "value": "dthms"
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "event"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Event"
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "ERROR": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "ERROR"
+                      },
+                      "HEARTBEAT": {
+                        "color": "blue",
+                        "index": 2,
+                        "text": "HEARTBEAT"
+                      },
+                      "START": {
+                        "color": "purple",
+                        "index": 1,
+                        "text": "START"
+                      },
+                      "STOP": {
+                        "color": "green",
+                        "index": 3,
+                        "text": "STOP"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "position"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Position"
+              },
+              {
+                "id": "unit",
+                "value": "dthms"
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "played"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Played"
+              },
+              {
+                "id": "unit",
+                "value": "dthms"
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "buffer"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Buffer"
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "bitrate"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Bitrate"
+              },
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "bandwidth"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Bandwidth"
+              },
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "stalls"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Stalls"
+              },
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "stall_time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Stall time"
+              },
+              {
+                "id": "unit",
+                "value": "ms"
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "frame_drops"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Frame drops"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "url"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "URL"
+              },
+              {
+                "id": "custom.inspect",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 24,
+        "x": 0,
+        "y": 45
+      },
+      "id": 33,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": true,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "elapsed",
+              "text": "elapsed",
+              "type": "number"
+            },
+            {
+              "selector": "event",
+              "text": "event",
+              "type": "string"
+            },
+            {
+              "selector": "position",
+              "text": "position",
+              "type": "number"
+            },
+            {
+              "selector": "played",
+              "text": "played",
+              "type": "number"
+            },
+            {
+              "selector": "buffer",
+              "text": "buffer",
+              "type": "number"
+            },
+            {
+              "selector": "bitrate",
+              "text": "bitrate",
+              "type": "number"
+            },
+            {
+              "selector": "bandwidth",
+              "text": "bandwidth",
+              "type": "number"
+            },
+            {
+              "selector": "stalls",
+              "text": "stalls",
+              "type": "number"
+            },
+            {
+              "selector": "stall_time",
+              "text": "stall_time",
+              "type": "number"
+            },
+            {
+              "selector": "frame_drops",
+              "text": "frame_drops",
+              "type": "number"
+            },
+            {
+              "selector": "url",
+              "text": "url",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "fegaynyd0mz9cc"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $t0 := aggregations.start.value;\n  $map([hits.hits._source], function($e) { (\n    $d := $e.data;\n    $or := function($v) { $exists($v) ? $v : null };\n    {\n      \"time\": $e.`@timestamp`,\n      \"elapsed\": ($e.`@timestamp` - $t0) / 1000,\n      \"event\": $e.event_name,\n      \"position\": $exists($d.position) ? $d.position / 1000 : null,\n      \"played\": $exists($d.playback_duration) and $d.playback_duration >= 0 and $d.playback_duration < 604800000 ? $d.playback_duration / 1000 : null,\n      \"buffer\": $or($d.buffered_duration),\n      \"bitrate\": $or($d.bitrate),\n      \"bandwidth\": $or($d.bandwidth),\n      \"stalls\": $or($d.stall.count),\n      \"stall_time\": $or($d.stall.duration),\n      \"frame_drops\": $or($d.frame_drops),\n      \"url\": $or($d.url)\n    }\n  ) })\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 500,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"aggs\": { \"start\": { \"min\": { \"field\": \"@timestamp\" } } }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Events",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "bandwidth": 7,
+              "bitrate": 6,
+              "buffer": 5,
+              "elapsed": 1,
+              "event": 2,
+              "frame_drops": 10,
+              "played": 4,
+              "position": 3,
+              "stall_time": 9,
+              "stalls": 8,
+              "time": 0,
+              "url": 11
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "cepet3yzpalfke"
+      },
+      "description": "Sessions, errors and error rate for all sessions that shares the media, player version, browser or device model, device or IP address. This session is included. Errors exclude blocked content, DRM_NOT_SUPPORTED and CONNECTION_ERROR; the most common error includes the last two.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
+          },
+          "noValue": "–",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "scope"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Group"
+              },
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "value"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Value"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sessions"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Sessions"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "errors"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Errors"
+              },
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "error_rate"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Error rate"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": 0
+                    },
+                    {
+                      "color": "red",
+                      "value": 0.05
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "top_error"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Most common error"
+              },
+              {
+                "id": "custom.width",
+                "value": 260
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 56
+      },
+      "id": 24,
+      "options": {
+        "cellHeight": "sm",
+        "enablePagination": false,
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "columns": [
+            {
+              "selector": "scope",
+              "text": "scope",
+              "type": "string"
+            },
+            {
+              "selector": "value",
+              "text": "value",
+              "type": "string"
+            },
+            {
+              "selector": "sessions",
+              "text": "sessions",
+              "type": "number"
+            },
+            {
+              "selector": "errors",
+              "text": "errors",
+              "type": "number"
+            },
+            {
+              "selector": "error_rate",
+              "text": "error_rate",
+              "type": "number"
+            },
+            {
+              "selector": "top_error",
+              "text": "top_error",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "cepet3yzpalfke"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "(\n  $rows := $each(aggregations.scopes.buckets, function($b, $k) { (\n    $p := $split($k, \"|\");\n    {\n      \"order\": $p[0],\n      \"scope\": $p[1],\n      \"value\": $p[2],\n      \"sessions\": $b.starts.doc_count,\n      \"errors\": $b.errors.doc_count,\n      \"error_rate\": $b.starts.doc_count > 0 ? $b.errors.doc_count / $b.starts.doc_count : null,\n      \"top_error\": $count($b.types.by_type.buckets) > 0 ? $b.types.by_type.buckets[0].key : null\n    }\n  ) });\n  $sort($rows, function($a, $b) { $a.order > $b.order })\n)",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 0,\n  \"query\": { \"bool\": { \"filter\": [\n    { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n    { \"terms\": { \"event_name\": [\"ERROR\", \"START\"] } }\n  ] } },\n  \"aggs\": {\n    \"scopes\": {\n      \"filters\": { \"filters\": ${session_scopes:raw} },\n      \"aggs\": {\n        \"starts\": { \"filter\": { \"term\": { \"event_name\": \"START\" } } },\n        \"errors\": { \"filter\": { \"bool\": {\n          \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": false } } ],\n          \"must_not\": [ { \"terms\": { \"data.error_type\": [\"DRM_NOT_SUPPORTED\", \"CONNECTION_ERROR\"] } } ]\n        } } },\n        \"types\": {\n          \"filter\": { \"bool\": { \"filter\": [ { \"term\": { \"event_name\": \"ERROR\" } }, { \"term\": { \"data.business_error\": false } } ] } },\n          \"aggs\": { \"by_type\": { \"terms\": { \"field\": \"data.error_type\", \"size\": 1 } } }\n        }\n      }\n    }\n  }\n}",
+            "method": "POST"
+          }
+        }
+      ],
+      "title": "Error rates in the selected time range",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "includeByName": {},
+            "indexByName": {
+              "error_rate": 4,
+              "errors": 3,
+              "scope": 0,
+              "sessions": 2,
+              "top_error": 5,
+              "value": 1
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "fegaynyd0mz9cc"
+      },
+      "description": "Latest 500 events as stored.",
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 64
+      },
+      "id": 34,
+      "options": {
+        "dedupStrategy": "none",
+        "detailsMode": "inline",
+        "enableInfiniteScrolling": false,
+        "enableLogDetails": true,
+        "fontSize": "small",
         "prettifyLogMessage": false,
         "showCommonLabels": false,
         "showControls": false,
         "showFieldSelector": false,
         "showLabels": false,
         "showLevel": false,
+        "showLogAttributes": false,
         "showTime": true,
         "sortOrder": "Ascending",
-        "syntaxHighlighting": false,
+        "syntaxHighlighting": true,
         "timestampResolution": "ms",
         "unwrappedColumns": false,
         "wrapLogMessage": false
       },
-      "pluginVersion": "13.2.2",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
-          "alias": "",
-          "bucketAggs": [],
-          "datasource": {
-            "type": "grafana-opensearch-datasource"
-          },
-          "metrics": [
+          "columns": [
             {
-              "id": "1",
-              "settings": {
-                "size": "500"
-              },
-              "type": "raw_data"
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "event",
+              "text": "event",
+              "type": "string"
             }
           ],
-          "query": "session_id:\"${session_id}\"",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "fegaynyd0mz9cc"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
           "refId": "A",
-          "timeField": "@timestamp"
-        }
-      ],
-      "title": "Event Log",
-      "transformations": [
-        {
-          "id": "filterFieldsByName",
-          "options": {
-            "include": {
-              "pattern": "[^_].*"
-            }
-          }
-        },
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {},
-            "includeByName": {},
-            "indexByName": {
-              "@timestamp": 0,
-              "data": 24,
-              "data.position": 2,
-              "data.url": 3,
-              "event_name": 1,
-              "session.device.id": 4,
-              "session.device.model": 5,
-              "session.device.type": 6,
-              "session.media.asset_url": 7,
-              "session.media.id": 8,
-              "session.media.metadata_url": 9,
-              "session.os.name": 10,
-              "session.os.version": 11,
-              "session.player.language": 12,
-              "session.player.name": 13,
-              "session.player.platform": 14,
-              "session.player.version": 15,
-              "session.qoe_timings.asset": 16,
-              "session.qoe_timings.metadata": 17,
-              "session.qoe_timings.total": 18,
-              "session.screen.height": 19,
-              "session.screen.width": 20,
-              "session_id": 21,
-              "user_ip": 22,
-              "version": 23
-            },
-            "renameByName": {}
+          "root_selector": "$map($reverse([hits.hits]), function($h) {\n  { \"time\": $h._source.`@timestamp`, \"event\": $string($h._source) }\n})",
+          "source": "url",
+          "type": "json",
+          "url": "",
+          "url_options": {
+            "body_content_type": "application/json",
+            "body_type": "raw",
+            "data": "{\n  \"size\": 500,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"aggs\": { \"start\": { \"min\": { \"field\": \"@timestamp\" } } }\n}",
+            "method": "POST"
           }
         }
       ],
+      "title": "Raw events",
       "type": "logs"
     }
   ],
@@ -1765,80 +2734,188 @@
         "type": "textbox"
       },
       {
-        "auto": true,
-        "auto_count": 30,
-        "auto_min": "5s",
+        "allowCustomValue": false,
         "current": {
-          "text": "$__auto",
-          "value": "$__auto"
+          "text": "urn:rts:video:1556295",
+          "value": "urn:rts:video:1556295"
         },
-        "hide": 0,
-        "name": "interval",
-        "options": [
-          {
-            "selected": false,
-            "text": "10s",
-            "value": "10s"
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "fegaynyd0mz9cc"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "media_id",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "$exists(hits.hits[0]._source.session.media.id) ? hits.hits[0]._source.session.media.id : \"urn:none\"",
+            "source": "url",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 1,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"aggs\": { \"start\": { \"min\": { \"field\": \"@timestamp\" } } }\n}",
+              "headers": [],
+              "method": "POST"
+            }
           },
-          {
-            "selected": false,
-            "text": "30s",
-            "value": "30s"
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 1,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": true,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "{\"1|Media|urn:rts:video:1556295\":{\"term\":{\"session.media.id\":\"urn:rts:video:1556295\"}},\"2|Media on this platform|Web\":{\"bool\":{\"filter\":[{\"term\":{\"session.media.id\":\"urn:rts:video:1556295\"}},{\"term\":{\"session.player.platform\":\"Web\"}}]}},\"3|Player version|Letterbox 3.38.1 (Web)\":{\"bool\":{\"filter\":[{\"term\":{\"session.player.name\":\"Letterbox\"}},{\"term\":{\"session.player.version\":\"3.38.1\"}},{\"term\":{\"session.player.platform\":\"Web\"}}]}},\"4|Browser version|Chrome 133.0.6943.141\":{\"bool\":{\"filter\":[{\"term\":{\"session.browser.name\":\"Chrome\"}},{\"term\":{\"session.browser.version\":\"133.0.6943.141\"}}]}},\"5|Device|b98469e1-4f63-4914-823e-6c6ca41e997f\":{\"term\":{\"session.device.id\":\"b98469e1-4f63-4914-823e-6c6ca41e997f\"}},\"6|IP address|202.46.62.111\":{\"term\":{\"user_ip\":\"202.46.62.111\"}}}",
+          "value": "{\"1|Media|urn:rts:video:1556295\":{\"term\":{\"session.media.id\":\"urn:rts:video:1556295\"}},\"2|Media on this platform|Web\":{\"bool\":{\"filter\":[{\"term\":{\"session.media.id\":\"urn:rts:video:1556295\"}},{\"term\":{\"session.player.platform\":\"Web\"}}]}},\"3|Player version|Letterbox 3.38.1 (Web)\":{\"bool\":{\"filter\":[{\"term\":{\"session.player.name\":\"Letterbox\"}},{\"term\":{\"session.player.version\":\"3.38.1\"}},{\"term\":{\"session.player.platform\":\"Web\"}}]}},\"4|Browser version|Chrome 133.0.6943.141\":{\"bool\":{\"filter\":[{\"term\":{\"session.browser.name\":\"Chrome\"}},{\"term\":{\"session.browser.version\":\"133.0.6943.141\"}}]}},\"5|Device|b98469e1-4f63-4914-823e-6c6ca41e997f\":{\"term\":{\"session.device.id\":\"b98469e1-4f63-4914-823e-6c6ca41e997f\"}},\"6|IP address|202.46.62.111\":{\"term\":{\"user_ip\":\"202.46.62.111\"}}}"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "fegaynyd0mz9cc"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "session_scopes",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "(\n  $h := hits.hits[0]._source;\n  $s := $h.session;\n  $term := function($f, $v) { { \"term\": { $f: $v } } };\n  $all := function($l) { { \"bool\": { \"filter\": $l } } };\n  $scope := function($k, $v, $q) { $exists($v) and $v != \"\" ? { \"k\": $k & \"|\" & $replace($string($v), \"|\", \"/\"), \"q\": $q } };\n  $web := $s.player.platform = \"Web\";\n  $list := [\n    $scope(\"1|Media\", $s.media.id, $term(\"session.media.id\", $s.media.id)),\n    $scope(\"2|Media on this platform\", $s.media.id and $s.player.platform ? $s.player.platform, $all([$term(\"session.media.id\", $s.media.id), $term(\"session.player.platform\", $s.player.platform)])),\n    $scope(\"3|Player version\", $s.player.version ? $s.player.name & \" \" & $s.player.version & \" (\" & $s.player.platform & \")\", $all([$term(\"session.player.name\", $s.player.name), $term(\"session.player.version\", $s.player.version), $term(\"session.player.platform\", $s.player.platform)])),\n    $web ? $scope(\"4|Browser version\", $s.browser.version ? $s.browser.name & \" \" & $s.browser.version, $all([$term(\"session.browser.name\", $s.browser.name), $term(\"session.browser.version\", $s.browser.version)]))\n         : $scope(\"4|Device model\", $s.device.model, $term(\"session.device.model\", $s.device.model)),\n    $scope(\"5|Device\", $s.device.id, $term(\"session.device.id\", $s.device.id)),\n    $scope(\"6|IP address\", $h.user_ip, $term(\"user_ip\", $h.user_ip))\n  ];\n  $count($list) > 0 ? $string($merge($list.{ k: q })) : \"{\\\"0|Session not found|\\\":{\\\"match_none\\\":{}}}\"\n)",
+            "source": "url",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 1,\n  \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ],\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"aggs\": { \"start\": { \"min\": { \"field\": \"@timestamp\" } } }\n}",
+              "headers": [],
+              "method": "POST"
+            }
           },
-          {
-            "selected": false,
-            "text": "1m",
-            "value": "1m"
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 1,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": true,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "no",
+          "value": "no"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "fegaynyd0mz9cc"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "has_playback",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "$count(aggregations.events.buckets[key in [\"HEARTBEAT\"]]) > 0 ? \"yes\" : \"no\"",
+            "source": "url",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 0,\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"aggs\": {\n    \"start\": { \"min\": { \"field\": \"@timestamp\" } },\n    \"end\": { \"max\": { \"field\": \"@timestamp\" } },\n    \"events\": {\n      \"terms\": { \"field\": \"event_name\", \"size\": 10 },\n      \"aggs\": { \"last\": { \"top_hits\": { \"size\": 1, \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ] } } }\n    },\n    \"status\": {\n      \"filter\": { \"terms\": { \"event_name\": [\"HEARTBEAT\", \"STOP\"] } },\n      \"aggs\": { \"last\": { \"top_hits\": { \"size\": 1, \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ] } } }\n    }\n  }\n}",
+              "headers": [],
+              "method": "POST"
+            }
           },
-          {
-            "selected": false,
-            "text": "10m",
-            "value": "10m"
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": true,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "yes",
+          "value": "yes"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "fegaynyd0mz9cc"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "has_error",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "$count(aggregations.events.buckets[key in [\"ERROR\"]]) > 0 ? \"yes\" : \"no\"",
+            "source": "url",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 0,\n  \"query\": { \"bool\": { \"filter\": [ { \"term\": { \"session_id\": \"${session_id}\" } } ] } },\n  \"aggs\": {\n    \"start\": { \"min\": { \"field\": \"@timestamp\" } },\n    \"end\": { \"max\": { \"field\": \"@timestamp\" } },\n    \"events\": {\n      \"terms\": { \"field\": \"event_name\", \"size\": 10 },\n      \"aggs\": { \"last\": { \"top_hits\": { \"size\": 1, \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ] } } }\n    },\n    \"status\": {\n      \"filter\": { \"terms\": { \"event_name\": [\"HEARTBEAT\", \"STOP\"] } },\n      \"aggs\": { \"last\": { \"top_hits\": { \"size\": 1, \"sort\": [ { \"@timestamp\": { \"order\": \"desc\" } } ] } } }\n    }\n  }\n}",
+              "headers": [],
+              "method": "POST"
+            }
           },
-          {
-            "selected": false,
-            "text": "30m",
-            "value": "30m"
-          },
-          {
-            "selected": false,
-            "text": "1h",
-            "value": "1h"
-          },
-          {
-            "selected": false,
-            "text": "6h",
-            "value": "6h"
-          },
-          {
-            "selected": false,
-            "text": "12h",
-            "value": "12h"
-          },
-          {
-            "selected": false,
-            "text": "1d",
-            "value": "1d"
-          },
-          {
-            "selected": false,
-            "text": "7d",
-            "value": "7d"
-          },
-          {
-            "selected": false,
-            "text": "14d",
-            "value": "14d"
-          },
-          {
-            "selected": false,
-            "text": "30d",
-            "value": "30d"
-          }
-        ],
-        "query": "10s,30s,1m,10m,30m,1h,6h,12h,1d,7d,14d,30d",
-        "skipUrlSync": false,
-        "type": "interval"
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": true,
+        "sort": 0,
+        "type": "query"
       }
     ]
   },
@@ -1863,5 +2940,5 @@
   "timezone": "browser",
   "title": "Session Breakdown",
   "uid": "bdrf82ou9416ob",
-  "version": 17
+  "version": 22
 }

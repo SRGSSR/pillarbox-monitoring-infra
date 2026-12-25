@@ -254,8 +254,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "description": "Green/red line: normal success rate. Dashed line: the same rate if HTTP 5xx (server/CDN side) errors were removed. If the dashed line stays flat at ~100% while the normal line dips, the dips are fully explained by server-side 5xx responses, not by the player.",
       "fieldConfig": {
@@ -1258,8 +1258,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "description": "HTTP errors of each status divided by sessions (START) in the same bucket. Normalises for traffic so spikes are real, not just more viewers.",
       "fieldConfig": {
@@ -1563,8 +1563,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "description": "504 errors / sessions per platform. If Android, Apple and Web spike at the same moments, the cause is upstream (CDN/origin), not the Android player. Note: Apple/Web may word 504s differently — check the Error inspection row and adjust the 'HTTP filter' variable.",
       "fieldConfig": {
@@ -2169,8 +2169,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "description": "Success rate over time per Letterbox version (top 10 versions by volume). If all versions dip together at the same moments, the drop is not version-specific.",
       "fieldConfig": {
@@ -2367,8 +2367,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "description": "Success rate over time per Pillarbox version (top 10 versions by volume). If all versions dip together at the same moments, the drop is not version-specific.",
       "fieldConfig": {
@@ -2565,8 +2565,8 @@
     },
     {
       "datasource": {
-        "type": "mixed",
-        "uid": "-- Mixed --"
+        "type": "grafana-opensearch-datasource",
+        "uid": "deoqp3q289nnkd"
       },
       "description": "504 errors / sessions per player version. Similar levels across versions (and players) point to a server-side cause.",
       "fieldConfig": {

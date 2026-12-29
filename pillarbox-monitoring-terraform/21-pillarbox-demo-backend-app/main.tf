@@ -71,12 +71,10 @@ data "aws_subnets" "private_subnets" {
   }
 }
 
-# Retrieve public subnets based on VPC and tags
-data "aws_subnets" "public_subnets" {
-  filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.main_vpc.id]
-  }
+# Public subnet of the availability zone that hosts the single-AZ workloads
+data "aws_subnet" "public_subnet" {
+  vpc_id            = data.aws_vpc.main_vpc.id
+  availability_zone = local.availability_zone
 
   tags = {
     Name = "*public*"
@@ -99,26 +97,4 @@ data "aws_route53_zone" "main_zone" {
 # Create ECS Cluster
 resource "aws_ecs_cluster" "demo_backend_ecs_cluster" {
   name = local.ecs_cluster_name
-}
-
-# -----------------------------------
-# AWS VPC Endpoints Setup
-# -----------------------------------
-
-# 1. Find the shared Security Group from the 12-pillarbox-monitoring-shared project
-data "aws_security_group" "shared_vpc_endpoints_sg" {
-  name   = "vpc-endpoints-sg"
-  vpc_id = data.aws_vpc.main_vpc.id
-}
-
-# 2. Add the new Backend Task SG as an authorized source
-resource "aws_security_group_rule" "allow_backend_to_shared_endpoints" {
-  type        = "ingress"
-  description = "Allow demo-backend to access ECR/Logs/SSM via shared endpoints"
-  from_port   = 443
-  to_port     = 443
-  protocol    = "tcp"
-
-  security_group_id        = data.aws_security_group.shared_vpc_endpoints_sg.id
-  source_security_group_id = aws_security_group.demo_backend_task_sg.id
 }

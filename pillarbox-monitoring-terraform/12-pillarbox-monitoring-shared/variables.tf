@@ -14,6 +14,11 @@ variable "vpc_ids" {
   type        = map(string)
 }
 
+variable "availability_zones" {
+  description = "Availability zone hosting the single-AZ workloads (instances and ECS tasks), by terraform workspace"
+  type        = map(string)
+}
+
 variable "bastion_public_key" {
   description = "Public key for the bastion host"
   type        = string

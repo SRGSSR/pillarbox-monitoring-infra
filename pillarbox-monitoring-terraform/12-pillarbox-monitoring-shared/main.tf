@@ -46,27 +46,13 @@ data "aws_vpc" "main_vpc" {
   id = local.vpc_id
 }
 
-# Retrieve public subnets based on VPC and tags
-data "aws_subnets" "public_subnets" {
-  filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.main_vpc.id]
-  }
+# Public subnet of the availability zone that hosts the single-AZ workloads
+data "aws_subnet" "public_subnet" {
+  vpc_id            = data.aws_vpc.main_vpc.id
+  availability_zone = local.availability_zone
 
   tags = {
     Name = "*public*"
-  }
-}
-
-# Retrieve private subnets based on VPC and tags
-data "aws_subnets" "private_subnets" {
-  filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.main_vpc.id]
-  }
-
-  tags = {
-    Name = "*private*"
   }
 }
 

@@ -131,13 +131,14 @@ The project is split into several Terraform configurations:
   Registry (ECR). **This is only applicable to the prod environment**, as the ECR repositories for
   the application are managed in the production account.
 - [12-pillarbox-monitoring-shared][shared]: This configuration holds the network resources shared
-  by the application stacks: the Bastion host and the VPC endpoints (ECR, CloudWatch Logs, SSM, S3)
-  with their security group. **This applies to both dev and prod environments** and must be applied
-  before the application stacks, which authorize their own security groups on it.
+  by the application stacks: the Bastion host and the S3 gateway endpoint. **This applies to both
+  dev and prod environments** and must be applied before the application stacks.
 - [20-pillarbox-monitoring-app][app]: This is the main configuration that deploys the Pillarbox
-  Monitoring infrastructure. **This applies to both dev and prod environments**. You can switch
-  between workspaces (as mentioned earlier) to deploy infrastructure in either the dev or prod
-  account.
+  Monitoring infrastructure, including the load balancer shared by every public service (dispatch,
+  Grafana, Quanthea and the demo backend). **This applies to both dev and prod environments**. You
+  can switch between workspaces (as mentioned earlier) to deploy infrastructure in either the dev
+  or prod account. It must be applied before 21-pillarbox-demo-backend-app, which adds its rule to
+  that load balancer.
 - [21-continuous-delivery][cd]: This configuration contains the definition of the IAM roles that
   allow access to GitHub Action for specific repositories and operations. **This applies to both
   dev and prod environments**. You can switch between workspaces (as mentioned earlier) to deploy

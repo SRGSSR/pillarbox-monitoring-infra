@@ -14,6 +14,11 @@ variable "vpc_ids" {
   type        = map(string)
 }
 
+variable "availability_zones" {
+  description = "Availability zone hosting the single-AZ workloads (instances and ECS tasks), by terraform workspace"
+  type        = map(string)
+}
+
 variable "pillarbox_domain_name" {
   description = "The public domain name of the service"
   type        = string

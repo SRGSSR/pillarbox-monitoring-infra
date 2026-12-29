@@ -1,7 +1,8 @@
 locals {
-  account_id = var.account_ids[terraform.workspace]
-  vpc_id     = var.vpc_ids[terraform.workspace]
-  is_prod    = terraform.workspace == "prod"
+  account_id        = var.account_ids[terraform.workspace]
+  vpc_id            = var.vpc_ids[terraform.workspace]
+  availability_zone = var.availability_zones[terraform.workspace]
+  is_prod           = terraform.workspace == "prod"
 
   ecs_cluster_name = "${var.application_name}-cluster"
   ecr_repository   = "${var.account_ids["prod"]}.dkr.ecr.${data.aws_region.current.name}.amazonaws.com"

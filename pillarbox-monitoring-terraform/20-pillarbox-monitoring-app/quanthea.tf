@@ -1,64 +1,4 @@
 # -----------------------------------
-# Security Group for Quanthea ALB
-# -----------------------------------
-
-resource "aws_security_group" "quanthea_alb_sg" {
-  count = local.is_prod ? 1 : 0
-
-  name   = "quanthea-alb-sg"
-  vpc_id = data.aws_vpc.main_vpc.id
-
-  # Allow HTTP access from the internet
-  ingress {
-    description = "Allow HTTP access from the internet"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # Allow HTTPS access from the internet
-  ingress {
-    description = "Allow HTTPS access from the internet"
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # Allow all outbound traffic
-  egress {
-    description = "Allow all outbound traffic"
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  tags = {
-    Name = "quanthea-alb-sg"
-  }
-}
-
-# -----------------------------------
-# Application Load Balancer for Quanthea
-# -----------------------------------
-
-resource "aws_alb" "quanthea_alb" {
-  count = local.is_prod ? 1 : 0
-
-  name                             = "quanthea-alb"
-  subnets                          = data.aws_subnets.public_subnets.ids
-  security_groups                  = [aws_security_group.quanthea_alb_sg[0].id]
-  enable_cross_zone_load_balancing = true
-  idle_timeout                     = 300 # Quanthea streams its answers as server-sent events
-
-  tags = {
-    Name = "quanthea-alb"
-  }
-}
-
-# -----------------------------------
 # Target Group for Quanthea
 # -----------------------------------
 
@@ -133,8 +73,8 @@ resource "aws_route53_record" "quanthea_alb_dns" {
   type     = "A"
 
   alias {
-    name                   = aws_alb.quanthea_alb[0].dns_name
-    zone_id                = aws_alb.quanthea_alb[0].zone_id
+    name                   = aws_alb.shared_alb.dns_name
+    zone_id                = aws_alb.shared_alb.zone_id
     evaluate_target_health = true
   }
 }
@@ -159,49 +99,37 @@ resource "aws_route53_record" "quanthea_cert_validation" {
 }
 
 # -----------------------------------
-# ALB Listeners for Quanthea
+# Shared ALB Rule for Quanthea
 # -----------------------------------
 
-# HTTP Listener to redirect traffic to HTTPS
-resource "aws_alb_listener" "quanthea_http_listener" {
+# Serve the Quanthea certificate on the shared HTTPS listener (SNI)
+resource "aws_lb_listener_certificate" "quanthea_certificate" {
   count = local.is_prod ? 1 : 0
 
-  load_balancer_arn = aws_alb.quanthea_alb[0].arn
-  port              = 80
-  protocol          = "HTTP"
-
-  default_action {
-    type = "redirect"
-    redirect {
-      protocol    = "HTTPS"
-      port        = "443"
-      status_code = "HTTP_301" # Permanent redirect
-    }
-  }
-
-  tags = {
-    Name = "quanthea-http-listener"
-  }
+  listener_arn    = aws_alb_listener.shared_https_listener.arn
+  certificate_arn = aws_acm_certificate_validation.quanthea_certificate_validation[0].certificate_arn
 }
 
-# HTTPS Listener for the ALB
-resource "aws_alb_listener" "quanthea_listener" {
+# Forward the Quanthea domain to its target group
+resource "aws_alb_listener_rule" "quanthea_rule" {
   count = local.is_prod ? 1 : 0
 
-  load_balancer_arn = aws_alb.quanthea_alb[0].arn
-  port              = 443
-  protocol          = "HTTPS"
+  listener_arn = aws_alb_listener.shared_https_listener.arn
+  priority     = 300
 
-  ssl_policy      = "ELBSecurityPolicy-2016-08"
-  certificate_arn = aws_acm_certificate_validation.quanthea_certificate_validation[0].certificate_arn
-
-  default_action {
+  action {
     type             = "forward"
     target_group_arn = aws_alb_target_group.quanthea_alb_tg[0].arn
   }
 
+  condition {
+    host_header {
+      values = [local.quanthea.domain_name]
+    }
+  }
+
   tags = {
-    Name = "quanthea-https-listener"
+    Name = "quanthea-https-rule"
   }
 }
 
@@ -255,7 +183,7 @@ resource "aws_instance" "quanthea" {
 
   ami                         = local.quanthea.ami
   instance_type               = local.quanthea.instance_type
-  subnet_id                   = data.aws_subnets.public_subnets.ids[0]
+  subnet_id                   = data.aws_subnet.public_subnet.id
   vpc_security_group_ids      = [aws_security_group.quanthea_sg[0].id]
   key_name                    = "bastion-keypair"
   associate_public_ip_address = true

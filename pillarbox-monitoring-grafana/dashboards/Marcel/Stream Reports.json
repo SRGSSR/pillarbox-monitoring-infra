@@ -70,8 +70,8 @@
                 "value": [
                   {
                     "targetBlank": true,
-                    "title": "See Error Breakdown ",
-                    "url": "/d/ae4i3rgkvpdkwd/error-breakdown-by-media?var-media_id=${__value.raw}&from=${__from}&to=${__to}&var-interval=${interval}&var-platform=${platform}"
+                    "title": "See URN Details",
+                    "url": "/d/mar4zm9/urn-details?from=now-6h&to=now&timezone=browser&var-urn=${__data.fields.Media}"
                   }
                 ]
               },
@@ -404,7 +404,7 @@
             "properties": [
               {
                 "id": "custom.width",
-                "value": 511
+                "value": 285
               }
             ]
           },
@@ -417,7 +417,7 @@
             "properties": [
               {
                 "id": "custom.width",
-                "value": 282
+                "value": 811
               }
             ]
           },
@@ -516,7 +516,7 @@
               },
               {
                 "id": "custom.width",
-                "value": 272
+                "value": 69
               },
               {
                 "id": "custom.filterable",
@@ -533,7 +533,33 @@
             "properties": [
               {
                 "id": "custom.width",
-                "value": 694
+                "value": 477
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Origin A",
+              "scope": "series"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 597
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "metadata thumbnail",
+              "scope": "series"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 171
               }
             ]
           }
@@ -598,6 +624,11 @@
               "selector": "media_origin.buckets.[0]",
               "text": "Origin",
               "type": "string"
+            },
+            {
+              "selector": "id.buckets.0.key",
+              "text": "ID",
+              "type": "string"
             }
           ],
           "datasource": {
@@ -616,7 +647,7 @@
           "url_options": {
             "body_content_type": "application/json",
             "body_type": "raw",
-            "data": "{\n  \"size\": 0,\n  \"query\": {\n    \"bool\": {\n      \"filter\": [\n        { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n        { \"wildcard\": { \"session.player.platform\": \"${platform}\" } },\n        { \"wildcard\": { \"session.media.bu\": \"${bu}\" } },\n        { \"wildcard\": { \"session.media.type\": \"${type}\" } },\n        { \"terms\": { \"event_name\": [\"ERROR\", \"START\"] } },\n        { \"terms\": { \"session.media.id\": ${live_ids:json} } }\n      ]\n    }\n  },\n  \"aggs\": {\n    \"by_media_id\": {\n      \"terms\": {\n        \"field\": \"session.media.id\",\n        \"size\": 500,\n        \"order\": { \"errors\": \"desc\" }\n      },\n      \"aggs\": {\n        \"asset_url\": {\n          \"terms\": { \"field\": \"session.media.asset_url\", \"size\": 1 }\n        },\n        \"media_origin\": {\n          \"terms\": { \"field\": \"session.media.origin\", \"size\": 1 }\n        },\n        \"errors\": {\n          \"filter\": {\n            \"bool\": {\n              \"filter\": [\n                { \"term\": { \"event_name\": \"ERROR\" } },\n                { \"term\": { \"data.business_error\": false } }\n              ],\n              \"must_not\": [\n                { \"terms\": { \"data.error_type\": [\"DRM_NOT_SUPPORTED\", \"CONNECTION_ERROR\"] } }\n              ]\n            }\n          }\n        },\n        \"starts\": {\n          \"filter\": { \"bool\": { \"must\": [ { \"term\": { \"event_name\": \"START\" } } ] } }\n        },\n        \"error_rate\": {\n          \"bucket_script\": {\n            \"buckets_path\": { \"err\": \"errors>_count\", \"sess\": \"starts>_count\" },\n            \"script\": \"params.sess > 0 ? params.err / params.sess : 0\"\n          }\n        },\n        \"p50_load_time\": {\n          \"filter\": { \"term\": { \"event_name\": \"START\" } },\n          \"aggs\": {\n            \"percentile\": {\n              \"percentiles\": { \"field\": \"session.qoe_timings.total\", \"percents\": [50] }\n            }\n          }\n        }\n      }\n    }\n  }\n}",
+            "data": "{\n  \"size\": 0,\n  \"query\": {\n    \"bool\": {\n      \"filter\": [\n        { \"range\": { \"@timestamp\": { \"gte\": \"${__from}\", \"lte\": \"${__to}\" } } },\n        { \"wildcard\": { \"session.player.platform\": \"${platform}\" } },\n        { \"wildcard\": { \"session.media.bu\": \"${bu}\" } },\n        { \"wildcard\": { \"session.media.type\": \"${type}\" } },\n        { \"terms\": { \"event_name\": [\"ERROR\", \"START\"] } },\n        { \"terms\": { \"session.media.id\": ${live_ids:json} } }\n      ]\n    }\n  },\n  \"aggs\": {\n    \"by_media_id\": {\n      \"terms\": {\n        \"field\": \"session.media.id\",\n        \"size\": 500,\n        \"order\": { \"errors\": \"desc\" }\n      },\n      \"aggs\": {\n        \"id\": {\n  \"terms\": {\n    \"script\": {\n      \"source\": \"def s = doc['session.media.id'].value; return s.substring(s.lastIndexOf(':') + 1);\",\n      \"lang\": \"painless\"\n    },\n    \"size\": 1\n  }\n},\n        \"asset_url\": {\n          \"terms\": { \"field\": \"session.media.asset_url\", \"size\": 1 }\n        },\n        \"media_origin\": {\n          \"terms\": { \"field\": \"session.media.origin\", \"size\": 1 }\n        },\n        \"errors\": {\n          \"filter\": {\n            \"bool\": {\n              \"filter\": [\n                { \"term\": { \"event_name\": \"ERROR\" } },\n                { \"term\": { \"data.business_error\": false } }\n              ],\n              \"must_not\": [\n                { \"terms\": { \"data.error_type\": [\"DRM_NOT_SUPPORTED\", \"CONNECTION_ERROR\"] } }\n              ]\n            }\n          }\n        },\n        \"starts\": {\n          \"filter\": { \"bool\": { \"must\": [ { \"term\": { \"event_name\": \"START\" } } ] } }\n        },\n        \"error_rate\": {\n          \"bucket_script\": {\n            \"buckets_path\": { \"err\": \"errors>_count\", \"sess\": \"starts>_count\" },\n            \"script\": \"params.sess > 0 ? params.err / params.sess : 0\"\n          }\n        },\n        \"p50_load_time\": {\n          \"filter\": { \"term\": { \"event_name\": \"START\" } },\n          \"aggs\": {\n            \"percentile\": {\n              \"percentiles\": { \"field\": \"session.qoe_timings.total\", \"percents\": [50] }\n            }\n          }\n        }\n      }\n    }\n  }\n}",
             "method": "POST"
           }
         },
@@ -675,6 +706,7 @@
           "id": "joinByField",
           "options": {
             "byField": "media_id",
+            "keepUnjoinedFrames": false,
             "mode": "outer"
           }
         },
@@ -724,7 +756,8 @@
             "excludeByName": {
               "0": true,
               "0 1": true,
-              "Origin A": true,
+              "ID A": true,
+              "Origin A": false,
               "URL A": true,
               "buckets": true,
               "doc_count": true,
@@ -735,29 +768,31 @@
             },
             "includeByName": {},
             "indexByName": {
-              "0": 12,
-              "0 1": 17,
-              "Origin A": 16,
-              "URL A": 11,
-              "demo metadata": 5,
-              "doc_count": 13,
-              "doc_count 1": 15,
-              "doc_count 2": 18,
-              "error_rate A": 10,
-              "errors A": 7,
-              "key": 14,
+              "0": 13,
+              "0 1": 18,
+              "ID A": 5,
+              "Origin A": 17,
+              "URL A": 12,
+              "demo metadata": 6,
+              "doc_count": 14,
+              "doc_count 1": 16,
+              "doc_count 2": 19,
+              "error_rate A": 11,
+              "errors A": 8,
+              "key": 15,
               "key 1": 4,
               "key 2": 2,
               "media_id": 3,
-              "p50 A": 9,
-              "sessions A": 8,
+              "p50 A": 10,
+              "sessions A": 9,
               "thumbnail metadata": 0,
               "title metadata": 1,
-              "validFrom metadata": 6
+              "validFrom metadata": 7
             },
             "orderByMode": "manual",
             "renameByName": {
               "Demo metadata": "Demo",
+              "ID A": "ID",
               "URL A": "",
               "demo": "Demo",
               "demo A": "Demo",
@@ -1061,6 +1096,105 @@
         "skipUrlSync": false,
         "sort": 0,
         "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "fegaynyd0mz9cc"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": true,
+        "multi": false,
+        "name": "ids",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [
+              {
+                "selector": "id.buckets.0.key",
+                "text": "ID",
+                "type": "string"
+              }
+            ],
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "aggregations.top_ids.buckets",
+            "source": "url",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 0,\n  \"query\": {\n    \"bool\": {\n      \"filter\": [\n        {\n          \"range\": {\n            \"@timestamp\": {\n              \"gte\": \"${__from}\",\n              \"lte\": \"${__to}\"\n            }\n          }\n        },\n        {\n          \"terms\": {\n            \"event_name\": [\n              \"HEARTBEAT\",\n              \"STOP\"\n            ]\n          }\n        },\n        {\n          \"terms\": {\n            \"session.player.platform\": [\n              \"Android\",\n              \"Apple\"\n            ]\n          }\n        },\n        {\n          \"wildcard\": {\n            \"session.media.bu\": \"${bu}\"\n          }\n        },\n        {\n          \"wildcard\": {\n            \"session.media.type\": \"${type}\"\n          }\n        },\n        {\n          \"term\": {\n            \"data.stream_type\": \"Live\"\n          }\n        }\n      ]\n    }\n  },\n  \"aggs\": {\n    \"top_ids\": {\n      \"terms\": {\n        \"field\": \"session.media.id\",\n        \"size\": 50\n      },\n      \"aggs\": {\n        \"id\": {\n          \"terms\": {\n            \"script\": {\n              \"source\": \"if (doc['session.media.id'].size() == 0) return null; def s = doc['session.media.id'].value; return s.substring(s.lastIndexOf(':') + 1);\",\n              \"lang\": \"painless\"\n            },\n            \"size\": 1\n          }\n        }\n      }\n    }\n  }\n}",
+              "headers": [],
+              "method": "POST"
+            }
+          },
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "3262320,3262363,3608506,3608517,1854644,rsc-fr,1858987,1858988,rsj,rsp,1854229,3262364,8841634,fcdbfa89a9f3467d9af7603c84a5277b,3262362,00b07708-8c59-4179-9bae-f51be02e2e86,1967124,5e4ac1ad-bf7d-4a64-8431-3c01f0821ce0,fcdbfa89-a9f3-467d-9af7-603c84a5277b,de069726-5d79-3ca0-a3e5-143d46a4bac7,517831ef-05fc-489c-b46a-7394d2d003cc,50a12088-a52d-321d-9d81-76655ab836da,1854643,0472decb-3957-35e5-9188-5b9aea3f57ad,41e4d332-c68f-45f9-92a3-7aeb1e863950,0a10299b-6dee-4ece-83b3-bd42ac6efbb1,a2731994-f358-30e0-b475-0f4d1b40c053",
+          "value": "3262320,3262363,3608506,3608517,1854644,rsc-fr,1858987,1858988,rsj,rsp,1854229,3262364,8841634,fcdbfa89a9f3467d9af7603c84a5277b,3262362,00b07708-8c59-4179-9bae-f51be02e2e86,1967124,5e4ac1ad-bf7d-4a64-8431-3c01f0821ce0,fcdbfa89-a9f3-467d-9af7-603c84a5277b,de069726-5d79-3ca0-a3e5-143d46a4bac7,517831ef-05fc-489c-b46a-7394d2d003cc,50a12088-a52d-321d-9d81-76655ab836da,1854643,0472decb-3957-35e5-9188-5b9aea3f57ad,41e4d332-c68f-45f9-92a3-7aeb1e863950,0a10299b-6dee-4ece-83b3-bd42ac6efbb1,a2731994-f358-30e0-b475-0f4d1b40c053"
+        },
+        "datasource": {
+          "type": "yesoreyeram-infinity-datasource",
+          "uid": "cef4oofzuaayof"
+        },
+        "definition": "",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "ids_str",
+        "options": [],
+        "query": {
+          "infinityQuery": {
+            "columns": [],
+            "data": "${ids:json}",
+            "filters": [],
+            "format": "table",
+            "parser": "backend",
+            "refId": "variable",
+            "root_selector": "$join($, \",\")",
+            "source": "inline",
+            "type": "json",
+            "url": "",
+            "url_options": {
+              "body_content_type": "application/json",
+              "body_type": "raw",
+              "data": "{\n  \"size\": 0,\n  \"query\": {\n    \"bool\": {\n      \"filter\": [\n        {\n          \"range\": {\n            \"@timestamp\": {\n              \"gte\": \"${__from}\",\n              \"lte\": \"${__to}\"\n            }\n          }\n        },\n        {\n          \"terms\": {\n            \"event_name\": [\"HEARTBEAT\", \"STOP\"]\n          }\n        },\n        {\n          \"terms\": {\n            \"session.player.platform\": [\"Android\", \"Apple\"]\n          }\n        },\n        {\n          \"term\": {\n            \"session.media.bu\": \"${bu}\"\n          }\n        },\n        {\n          \"wildcard\": {\n            \"session.media.type\": \"${type}\"\n          }\n        },\n        {\n          \"term\": {\n            \"data.stream_type\": \"Live\"\n          }\n        }\n      ]\n    }\n  },\n  \"aggs\": {\n    \"top_ids\": {\n      \"terms\": {\n        \"field\": \"session.media.id\",\n        \"size\": 50\n      }\n    }\n  }\n}\n",
+              "headers": [],
+              "method": "POST"
+            }
+          },
+          "query": "",
+          "queryType": "infinity",
+          "refId": "variable"
+        },
+        "refresh": 2,
+        "regex": "",
+        "regexApplyTo": "value",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
       }
     ]
   },
@@ -1085,5 +1219,5 @@
   "timezone": "Europe/Zurich",
   "title": "Stream Reports",
   "uid": "magckqn",
-  "version": 20
+  "version": 33
 }
